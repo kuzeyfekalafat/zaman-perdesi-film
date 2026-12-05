@@ -64,6 +64,9 @@ header{height:78px}.brand{font-size:12px;letter-spacing:.18em}.crest{width:54px;
 .portal-account a{padding:10px 7px;font-size:9px;letter-spacing:.10em}
 .portal-empty{padding:6px 16px 14px}
 }
+
+.poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.empty-film{grid-column:1/-1;padding:34px 20px;border:1px solid #ffffff18;background:#11131a;color:#a7a9b2;text-align:center;font-size:13px;letter-spacing:.04em}.film-card{display:block;min-width:0}.film-card .poster{height:auto;aspect-ratio:2/3}.film-card .poster img{display:block}.film-card .poster .label{left:14px;right:14px;bottom:14px}.film-card .poster h3{font-size:20px}
+@media(max-width:760px){.section{padding:48px 0}.head{display:block;margin-bottom:18px}.head p{margin-top:10px;font-size:12px}.rail{grid-auto-columns:minmax(155px,42vw);gap:11px}.rail .poster{height:245px}.poster-grid{gap:10px}.film-card .poster h3{font-size:16px}.film-card .poster .label{left:10px;right:10px;bottom:10px}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#top"><span class="crest"><img src="/file_00000000967081f48d531156f3523d7c.png" alt="Zaman Perdesi Evreni özel logosu"></span><span>ZAMAN PERDESİ<br>EVRENİ</span></a><button class="menu" id="menu" aria-expanded="false">MENÜ ☰</button></div></header>
 <div class="portal" id="portal" aria-hidden="true"><div class="portal-inner">
@@ -98,7 +101,10 @@ header{height:78px}.brand{font-size:12px;letter-spacing:.18em}.crest{width:54px;
 </div></div>
 <main id="top">
 <section class="hero" aria-label="Zaman Perdesi Evreni ana görseli"><div class="hero-in"><div class="buttons"><a class="btn gold" href="filmler.html">FİLMLERİ KEŞFET　 →</a><a class="btn" href="vanguard.html">VANGUARD EVRENİ</a></div></div></section>
-<div class="wrap quick"><div class="quickin"><a href="filmler.html"><small>01 / SİNEMA</small><strong>Uzun metraj filmler ↗</strong></a><a href="#diziler"><small>02 / DİZİ EVRENİ</small><strong>Bölüm bölüm hikâyeler ↗</strong></a><a href="vanguard.html"><small>03 / ORTAK EVREN</small><strong>VANGUARD ↗</strong></a></div></div>
+<section class="section" id="one-cikanlar"><div class="wrap"><div class="head"><div><div class="kicker">Şimdi yayında</div><h2>ÖNE ÇIKANLAR</h2></div><p>Yayına girmiş filmlerimiz.</p></div><div class="rail" id="featuredRail"></div></div></section>
+<section class="section" id="yakinda-one-cikanlar"><div class="wrap"><div class="head"><div><div class="kicker">Çok yakında</div><h2>YAKINDA ÖNE ÇIKANLAR</h2></div><p>Gösterim tarihi yaklaşan yeni filmler.</p></div><div class="rail" id="upcomingRail"></div></div></section>
+<section class="section" id="film-arsivleri"><div class="wrap"><div class="head"><div><div class="kicker">Koleksiyon</div><h2>FİLM ARŞİVLERİ</h2></div><p>Yayınlanmış tüm filmlerimiz.</p></div><div class="poster-grid" id="archiveGrid"></div></div></section>
+<section class="section" id="yakinda-film-arsivleri"><div class="wrap"><div class="head"><div><div class="kicker">Gelecek yapımlar</div><h2>YAKINDA FİLM ARŞİVİ FİLMLER</h2></div><p>Henüz yayınlanmamış filmlerimiz.</p></div><div class="poster-grid" id="upcomingArchiveGrid"></div></div></section>
 
 
 
@@ -108,6 +114,19 @@ header{height:78px}.brand{font-size:12px;letter-spacing:.18em}.crest{width:54px;
 <section class="closing" id="hakkimizda"><div class="kicker">Zaman Perdesi Prodüksiyon</div><h2>Perde açılıyor.</h2><p>Zaman Perdesi Evreni, kendi özgün film ve dizi yapımlarımız için oluşturulmuş bağımsız bir sinema dünyasıdır. Yeni projeler, fragmanlar ve resmî duyurular burada yer alacak.</p></section>
 </main><footer><div class="wrap foot"><span>© 2026 ZAMAN PERDESİ FİLM. TÜM HAKLARI SAKLIDIR.</span><span>YAPIM ŞİRKETİ: ZAMAN PERDESİ PRODÜKSİYON</span></div></footer><nav class="bottom-nav" aria-label="Alt gezinme"><a href="#top"><span class="nav-icon">⌂</span><span>Ana sayfa</span></a><a href="filmler.html"><span class="nav-icon">▣</span><span>Filmler</span></a><a href="vanguard.html"><span class="nav-icon">✧</span><span>VANGUARD</span></a><a href="evren.html"><span class="nav-icon">◇</span><span>Evrenler</span></a><a href="#hakkimizda"><span class="nav-icon">ⓘ</span><span>Stüdyo</span></a></nav>
 <script>
+// Tek film listesi: yayın tarihi gelince film otomatik olarak yayınlanmış bölümlere taşınır.
+const films = [
+  // Örnek kayıt: {title:"Film adı", poster:"/afis.jpg", releaseDate:"2027-01-15", href:"film-detay.html", description:"Kısa açıklama"}
+];
+function renderFilmCards(){
+ const today=new Date(); today.setHours(0,0,0,0);
+ const published=films.filter(f=>f.releaseDate && new Date(f.releaseDate+"T00:00:00")<=today);
+ const upcoming=films.filter(f=>!f.releaseDate || new Date(f.releaseDate+"T00:00:00")>today);
+ const card=f=>'<a class="film-card" href="'+(f.href||'filmler.html')+'"><article class="poster">'+(f.poster?'<img src="'+f.poster+'" alt="'+f.title.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+' afişi">':'')+'<div class="label"><small>'+(f.releaseDate?'VİZYON · '+f.releaseDate:'YAKINDA')+'</small><h3>'+f.title+'</h3><p>'+(f.description||'Zaman Perdesi Film yapımı')+'</p></div></article></a>';
+ const fill=(id,list,empty)=>{const el=document.getElementById(id);el.innerHTML=list.length?list.map(card).join(''):'<div class="empty-film">'+empty+'</div>'};
+ fill('featuredRail',published,'Yayına girmiş film henüz eklenmedi.');fill('upcomingRail',upcoming,'Yakında duyurulacak film bulunmuyor.');fill('archiveGrid',published,'Yayınlanmış film arşivi henüz boş.');fill('upcomingArchiveGrid',upcoming,'Yakında film arşivi henüz boş.');
+}
+renderFilmCards();
 const menuButton=document.getElementById('menu'),portal=document.getElementById('portal'),closeButton=document.getElementById('portalClose');
 function setPortal(open){portal.classList.toggle('open',open);portal.setAttribute('aria-hidden',String(!open));menuButton.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''}
 menuButton.addEventListener('click',()=>setPortal(!portal.classList.contains('open')));
