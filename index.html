@@ -113,20 +113,10 @@ header{height:78px}.brand{font-size:12px;letter-spacing:.18em}.crest{width:54px;
 
 <section class="closing" id="hakkimizda"><div class="kicker">Zaman Perdesi Prodüksiyon</div><h2>Perde açılıyor.</h2><p>Zaman Perdesi Evreni, kendi özgün film ve dizi yapımlarımız için oluşturulmuş bağımsız bir sinema dünyasıdır. Yeni projeler, fragmanlar ve resmî duyurular burada yer alacak.</p></section>
 </main><footer><div class="wrap foot"><span>© 2026 ZAMAN PERDESİ FİLM. TÜM HAKLARI SAKLIDIR.</span><span>YAPIM ŞİRKETİ: ZAMAN PERDESİ PRODÜKSİYON</span></div></footer><nav class="bottom-nav" aria-label="Alt gezinme"><a href="#top"><span class="nav-icon">⌂</span><span>Ana sayfa</span></a><a href="filmler.html"><span class="nav-icon">▣</span><span>Filmler</span></a><a href="vanguard.html"><span class="nav-icon">✧</span><span>VANGUARD</span></a><a href="evren.html"><span class="nav-icon">◇</span><span>Evrenler</span></a><a href="#hakkimizda"><span class="nav-icon">ⓘ</span><span>Stüdyo</span></a></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="/film-catalog.js"></script>
 <script>
-// Tek film listesi: yayın tarihi gelince film otomatik olarak yayınlanmış bölümlere taşınır.
-const films = [
-  // Örnek kayıt: {title:"Film adı", poster:"/afis.jpg", releaseDate:"2027-01-15", href:"film-detay.html", description:"Kısa açıklama"}
-];
-function renderFilmCards(){
- const today=new Date(); today.setHours(0,0,0,0);
- const published=films.filter(f=>f.releaseDate && new Date(f.releaseDate+"T00:00:00")<=today);
- const upcoming=films.filter(f=>!f.releaseDate || new Date(f.releaseDate+"T00:00:00")>today);
- const card=f=>'<a class="film-card" href="'+(f.href||'filmler.html')+'"><article class="poster">'+(f.poster?'<img src="'+f.poster+'" alt="'+f.title.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+' afişi">':'')+'<div class="label"><small>'+(f.releaseDate?'VİZYON · '+f.releaseDate:'YAKINDA')+'</small><h3>'+f.title+'</h3><p>'+(f.description||'Zaman Perdesi Film yapımı')+'</p></div></article></a>';
- const fill=(id,list,empty)=>{const el=document.getElementById(id);el.innerHTML=list.length?list.map(card).join(''):'<div class="empty-film">'+empty+'</div>'};
- fill('featuredRail',published,'Yayına girmiş film henüz eklenmedi.');fill('upcomingRail',upcoming,'Yakında duyurulacak film bulunmuyor.');fill('archiveGrid',published,'Yayınlanmış film arşivi henüz boş.');fill('upcomingArchiveGrid',upcoming,'Yakında film arşivi henüz boş.');
-}
-renderFilmCards();
+
 const menuButton=document.getElementById('menu'),portal=document.getElementById('portal'),closeButton=document.getElementById('portalClose');
 function setPortal(open){portal.classList.toggle('open',open);portal.setAttribute('aria-hidden',String(!open));menuButton.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''}
 menuButton.addEventListener('click',()=>setPortal(!portal.classList.contains('open')));
