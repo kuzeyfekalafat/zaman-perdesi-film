@@ -54,22 +54,64 @@ document.getElementById('signupTab').addEventListener('click', () => window.setM
 window.setMemberMode('login');
 </script>
 <script>
+(async function(){
 const SUPABASE_URL='https://dvfrptazyklbxnsxangv.supabase.co';
 const SUPABASE_KEY='sb_publishable_qjS-DPiB9vkkzn95IHooVA_duJjZytI';
-const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=id=>document.getElementById(id);let mode='login';
-function show(id){$(id).classList.remove('hidden')}function hide(id){$(id).classList.add('hidden')}
-function msg(id,text){$(id).textContent=text;show(id)}function clear(id){hide(id);$(id).textContent=''}
+const $=id=>document.getElementById(id);
+let client=null,mode='login';
+function show(id){$(id).classList.remove('hidden')}
+function hide(id){$(id).classList.add('hidden')}
+function msg(id,text){$(id).textContent=text;show(id)}
+function clear(id){hide(id);$(id).textContent=''}
 function setMode(next){mode=next;window.setMemberMode(next);clear('authMsg')}
-setMode('login');
-async function loadProfile(user){hide('authPanel');show('profilePanel');$('profileEmail').textContent=user.email||'';const fallback=user.user_metadata?.display_name||'';let {data,error}=await supabase.from('profiles').select('display_name,username,bio').eq('id',user.id).maybeSingle();if(error){msg('profileMsg','Profil yüklenemedi: '+error.message);return}if(!data){const created=await supabase.from('profiles').insert({id:user.id,display_name:fallback});if(created.error){msg('profileMsg','Profil hazırlanamadı: '+created.error.message);return}data={display_name:fallback,username:'',bio:''}}$('profileName').value=data.display_name||fallback;$('username').value=data.username||'';$('bio').value=data.bio||'';updateAvatar(data.display_name||user.email)}
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!client){msg('authMsg','Üyelik bağlantısı yüklenemedi. Sayfayı yenileyip tekrar dene.');return}
+ clear('authMsg');$('submitBtn').disabled=true;
+ try{
+  const email=$('email').value.trim(),password=$('password').value;
+  if(mode==='signup'){
+   const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:$('displayName').value.trim()},emailRedirectTo:location.origin+'/uye.html'}});
+   if(error)throw error;
+   if(data.session){await loadProfile(data.user)}
+   else{msg('authMsg','Hesap kaydı alındı. E-posta adresine doğrulama bağlantısı gönderildi. Gelen kutunu ve spam klasörünü kontrol et.')}
+  }else{
+   const {data,error}=await client.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   await loadProfile(data.user);
+  }
+ }catch(err){msg('authMsg','İşlem tamamlanamadı: '+(err.message||'Bilinmeyen hata'))}
+ finally{$('submitBtn').disabled=false}
+});
+async function loadProfile(user){
+ hide('authPanel');show('profilePanel');$('profileEmail').textContent=user.email||'';
+ const fallback=user.user_metadata?.display_name||'';
+ let {data,error}=await client.from('profiles').select('display_name,username,bio').eq('id',user.id).maybeSingle();
+ if(error){msg('profileMsg','Profil yüklenemedi: '+error.message);return}
+ if(!data){const created=await client.from('profiles').insert({id:user.id,display_name:fallback});if(created.error){msg('profileMsg','Profil hazırlanamadı: '+created.error.message);return}data={display_name:fallback,username:'',bio:''}}
+ $('profileName').value=data.display_name||fallback;$('username').value=data.username||'';$('bio').value=data.bio||'';updateAvatar(data.display_name||user.email)
+}
 function updateAvatar(name){$('avatarLetter').textContent=(name||'Z').trim().charAt(0).toLocaleUpperCase('tr');$('profileTitle').textContent=name||'Zaman Perdesi Üyesi'}
-$('authForm').addEventListener('submit',async e=>{e.preventDefault();clear('authMsg');$('submitBtn').disabled=true;try{const email=$('email').value.trim(),password=$('password').value;if(mode==='signup'){const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:$('displayName').value.trim()},emailRedirectTo:location.origin+'/uye.html'}});if(error)throw error;if(data.session){await loadProfile(data.user)}else{msg('authMsg','Hesabın oluşturulmak üzere. E-posta adresine gelen doğrulama bağlantısına tıklayarak üyeliğini etkinleştir. Sonra bu sayfadan giriş yapabilirsin.')}}else{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;await loadProfile(data.user)}}catch(err){msg('authMsg','İşlem tamamlanamadı: '+err.message)}finally{$('submitBtn').disabled=false}});
-$('forgotBtn').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){msg('authMsg','Önce e-posta adresini yaz.');return}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/uye.html'});if(error)msg('authMsg','Şifre sıfırlama e-postası gönderilemedi: '+error.message);else msg('authMsg','Şifre sıfırlama bağlantısı e-posta adresine gönderildi.')});
-$('profileForm').addEventListener('submit',async e=>{e.preventDefault();clear('profileMsg');$('saveProfile').disabled=true;try{const {data:{user}}=await supabase.auth.getUser();if(!user)throw new Error('Oturum bulunamadı. Yeniden giriş yap.');const payload={id:user.id,display_name:$('profileName').value.trim(),username:$('username').value.trim()||null,bio:$('bio').value.trim(),updated_at:new Date().toISOString()};const {error}=await supabase.from('profiles').upsert(payload,{onConflict:'id'});if(error)throw error;updateAvatar(payload.display_name);msg('profileMsg','Profil bilgilerin kaydedildi.')}catch(err){msg('profileMsg','Kaydedilemedi: '+err.message)}finally{$('saveProfile').disabled=false}});
-$('logoutBtn').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){msg('profileMsg','Çıkış yapılamadı: '+error.message);return}show('authPanel');hide('profilePanel');setMode('login')});
-supabase.auth.onAuthStateChange((event,session)=>{if(session?.user&&event==='SIGNED_IN')loadProfile(session.user)});
-supabase.auth.getSession().then(({data})=>{if(data.session?.user)loadProfile(data.session.user)});
-const params=new URLSearchParams(location.search);if(params.get('type')==='recovery'){msg('authMsg','E-posta bağlantısı doğrulandı. Yeni şifre belirleme adımı bu sürümde henüz etkin değil.')}
+$('forgotBtn').addEventListener('click',async()=>{
+ if(!client){msg('authMsg','Üyelik bağlantısı yüklenemedi. Sayfayı yenileyip tekrar dene.');return}
+ const email=$('email').value.trim();if(!email){msg('authMsg','Önce e-posta adresini yaz.');return}
+ const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/uye.html'});
+ if(error)msg('authMsg','Şifre sıfırlama e-postası gönderilemedi: '+error.message);else msg('authMsg','Şifre sıfırlama bağlantısı e-posta adresine gönderildi.')
+});
+$('profileForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!client)return;clear('profileMsg');$('saveProfile').disabled=true;
+ try{const {data:{user}}=await client.auth.getUser();if(!user)throw new Error('Oturum bulunamadı. Yeniden giriş yap.');
+ const payload={id:user.id,display_name:$('profileName').value.trim(),username:$('username').value.trim()||null,bio:$('bio').value.trim(),updated_at:new Date().toISOString()};
+ const {error}=await client.from('profiles').upsert(payload,{onConflict:'id'});if(error)throw error;updateAvatar(payload.display_name);msg('profileMsg','Profil bilgilerin kaydedildi.')
+ }catch(err){msg('profileMsg','Kaydedilemedi: '+err.message)}finally{$('saveProfile').disabled=false}
+});
+$('logoutBtn').addEventListener('click',async()=>{if(!client)return;const {error}=await client.auth.signOut();if(error){msg('profileMsg','Çıkış yapılamadı: '+error.message);return}show('authPanel');hide('profilePanel');setMode('login')});
+try{
+ const mod=await import('https://esm.sh/@supabase/supabase-js@2');
+ client=mod.createClient(SUPABASE_URL,SUPABASE_KEY);
+ client.auth.onAuthStateChange((event,session)=>{if(session?.user&&event==='SIGNED_IN')loadProfile(session.user)});
+ const {data}=await client.auth.getSession();if(data.session?.user)await loadProfile(data.session.user);
+}catch(err){msg('authMsg','Üyelik servisine bağlanılamadı: '+(err.message||'Bağlantı hatası'))}
+})();
 </script>
 </body></html>
