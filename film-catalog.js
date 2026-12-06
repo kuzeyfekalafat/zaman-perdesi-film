@@ -9,7 +9,7 @@ async function loadPublicFilms(){
  const films=data||[];
  const published=films.filter(f=>(f.status|| (f.is_published?'Yayında':'Yakında'))==='Yayında');
  const upcoming=films.filter(f=>(f.status|| (f.is_published?'Yayında':'Yakında'))==='Yakında');
- const card=f=>'<a class="film-card" href="film-detay.html?film='+encodeURIComponent(f.slug)+'"><article class="poster">'+(f.poster_path?'<img src="'+escapeFilmText(f.poster_path)+'" alt="'+escapeFilmText(f.title)+' afişi">':'')+'<div class="label"><small>'+(f.release_date?'VİZYON · '+escapeFilmText(f.release_date):'YAKINDA')+'</small><h3>'+escapeFilmText(f.title)+'</h3><p>'+escapeFilmText(f.synopsis||'Zaman Perdesi Film yapımı')+'</p></div></article></a>';
+ const card=f=>'<a class="film-card" href="film-detay.html?film='+encodeURIComponent(f.slug)+'"><article class="film-card-layout"><div class="film-poster">'+(f.poster_path?'<img src="'+escapeFilmText(f.poster_path)+'" alt="'+escapeFilmText(f.title)+' afişi">':'<div class="film-poster-empty">ZP</div>')+'</div><div class="film-info"><small>'+(f.release_date?'VİZYON · '+escapeFilmText(f.release_date.slice(0,4)):'YAKINDA')+'</small><h3>'+escapeFilmText(f.title)+'</h3><p>'+escapeFilmText(f.synopsis||'Zaman Perdesi Film yapımı')+'</p></div></article></a>';
  const fill=(id,list,empty)=>{const el=document.getElementById(id);el.innerHTML=list.length?list.map(card).join(''):'<div class="empty-film">'+empty+'</div>'};
  fill('featuredRail',published.filter(f=>f.is_featured),'Öne çıkan yayındaki film henüz eklenmedi.');
  fill('upcomingRail',upcoming.filter(f=>f.is_featured),'Yakında duyurulacak öne çıkan film bulunmuyor.');
