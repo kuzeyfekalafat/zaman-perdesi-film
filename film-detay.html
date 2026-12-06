@@ -59,7 +59,6 @@ async function loadFilm(){
  const synopsis=val(data.synopsis)?'<section class="synopsis-full"><details class="synopsis-accordion"><summary>FİLM KONUSU</summary><p class="synopsis">'+esc(data.synopsis)+'</p></details></section>':'';
  const tags=[m.genres,m.year,m.duration?m.duration+' dakika':'',m.country,m.language].filter(Boolean).map(x=>'<span class="pill">'+esc(x)+'</span>').join('');
  const credits=[
-  credit('SİNEMATİK EVREN',m.universe||'ZAMAN PERDESİ EVRENİ'),
   credit('YAPIM MARKASI',m.productionBrand||'ZAMAN PERDESİ FİLM'),
   credit('YAPIM ŞİRKETİ',m.productionCompany||'ZAMAN PERDESİ PRODÜKSİYON'),
   credit('YÖNETMEN',m.director),credit('YAPIMCI',m.producer),credit('SENARİST',m.screenwriter),
