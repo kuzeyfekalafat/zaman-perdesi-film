@@ -14,7 +14,7 @@
 <section id="authPanel" class="panel">
 <div class="eyebrow">ZAMAN PERDESİ EVRENİ</div><h1>Üyelik ve Kişisel Alan</h1>
 <p class="muted">Zaman Perdesi Film topluluğuna katıl. Hesabını oluştur, giriş yap ve kişisel profilini yönet.</p>
-<div class="tabs"><button id="loginTab" class="active" type="button" onclick="setMode('login')">ÜYE GİRİŞİ</button><button id="signupTab" type="button" onclick="setMode('signup')">ÜYE OL</button></div>
+<div class="tabs"><button id="loginTab" class="active" type="button" onclick="window.setMemberMode('login')">ÜYE GİRİŞİ</button><button id="signupTab" type="button" onclick="window.setMemberMode('signup')">ÜYE OL</button></div>
 <form id="authForm">
 <div class="field hidden" id="nameField"><label for="displayName">AD SOYAD / GÖRÜNEN İSİM</label><input id="displayName" maxlength="60" autocomplete="name" placeholder="Görünen adın"></div>
 <div class="field"><label for="email">E-POSTA</label><input id="email" type="email" required autocomplete="email" placeholder="ornek@eposta.com"></div>
@@ -40,6 +40,8 @@
 </main>
 <script>
 window.setMemberMode = function(next) {
+  window.memberMode = next;
+  window.dispatchEvent(new CustomEvent('member-mode-change', {detail: next}));
   const isSignup = next === 'signup';
   document.getElementById('loginTab').classList.toggle('active', !isSignup);
   document.getElementById('signupTab').classList.toggle('active', isSignup);
@@ -58,7 +60,8 @@ window.setMemberMode('login');
 const SUPABASE_URL='https://dvfrptazyklbxnsxangv.supabase.co';
 const SUPABASE_KEY='sb_publishable_qjS-DPiB9vkkzn95IHooVA_duJjZytI';
 const $=id=>document.getElementById(id);
-let client=null,mode='login';
+let client=null,mode=window.memberMode||'login';
+window.addEventListener('member-mode-change', event => { mode=event.detail; clear('authMsg'); });
 function show(id){$(id).classList.remove('hidden')}
 function hide(id){$(id).classList.add('hidden')}
 function msg(id,text){$(id).textContent=text;show(id)}
