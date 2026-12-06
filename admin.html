@@ -35,7 +35,7 @@
 
 <div class="field"><label for="theme">FİLM TEMASI</label><input id="theme"></div><div class="field"><label for="slogan">SLOGAN</label><input id="slogan" placeholder="Filmin sloganı"></div>
 </div>
-<div class="field"><label for="synopsis">FİLM KONUSU</label><textarea class="long" id="synopsis" placeholder="Filmin konusunun tamamını yaz..."></textarea></div>
+<details><summary>FİLM KONUSU</summary><div class="detail-body"><div class="field"><label for="synopsis">FİLM KONUSUNUN TAMAMI</label><textarea class="long" id="synopsis" placeholder="Filmin konusunun tamamını yaz..."></textarea></div></div></details>
 <details><summary>YAPIM VE EKİP KÜNYESİ</summary><div class="detail-body">
 <div class="field"><label for="universe">SİNEMATİK EVREN</label><input id="universe" value="ZAMAN PERDESİ EVRENİ" placeholder="ZAMAN PERDESİ EVRENİ"></div>
 <div class="formgrid">
@@ -46,9 +46,9 @@
 <div class="field"><label for="movieUrl">UZUN METRAJ FİLM — YOUTUBE BAĞLANTISI</label><input id="movieUrl" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
 </div></details>
 <div class="section-title">3 PERDE UZUN AKIŞ</div>
-<div class="field"><label for="act1">1. PERDE — SERİM / GİRİŞ</label><textarea id="act1" placeholder="Hikâyenin başlangıcı..."></textarea></div>
-<div class="field"><label for="act2">2. PERDE — GELİŞME / DÜĞÜM</label><textarea id="act2" placeholder="Hikâyenin gelişimi..."></textarea></div>
-<div class="field"><label for="act3">3. PERDE — ÇÖZÜM / FİNAL</label><textarea id="act3" placeholder="Hikâyenin finali..."></textarea></div>
+<details><summary>1. PERDE — SERİM / GİRİŞ</summary><div class="detail-body"><div class="field"><label for="act1">HİKÂYENİN BAŞLANGICI</label><textarea id="act1" placeholder="Hikâyenin başlangıcı..."></textarea></div></div></details>
+<details><summary>2. PERDE — GELİŞME / DÜĞÜM</summary><div class="detail-body"><div class="field"><label for="act2">HİKÂYENİN GELİŞİMİ</label><textarea id="act2" placeholder="Hikâyenin gelişimi..."></textarea></div></div></details>
+<details><summary>3. PERDE — ÇÖZÜM / FİNAL</summary><div class="detail-body"><div class="field"><label for="act3">HİKÂYENİN FİNALİ</label><textarea id="act3" placeholder="Hikâyenin finali..."></textarea></div></div></details>
 
 <div class="field"><label for="poster">AFİŞ (JPG, PNG veya WEBP · en fazla 10 MB)</label><input id="poster" type="file" accept="image/jpeg,image/png,image/webp"><div id="posterHint" class="filehint">Afiş seçilmezse mevcut afiş korunur.</div></div>
 <div class="formgrid"><div class="field"><label for="status">DURUM</label><select id="status"><option value="Planlama">Planlama</option><option value="Yayında">Yayında</option><option value="Yakında">Yakında</option></select></div><div class="field"><label for="featured">ÖNE ÇIKARILSIN MI?</label><select id="featured"><option value="false">Hayır</option><option value="true">Evet</option></select></div></div>
