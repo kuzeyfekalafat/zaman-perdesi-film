@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d"><title>Üyelik ve Kişisel Alan | Zaman Perdesi Film</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<style>
+:root{--bg:#08090d;--panel:#12151d;--line:#292e39;--gold:#c9a45d;--text:#f4f1e9;--muted:#a7a9b2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#191711 0,#08090d 52%);color:var(--text);font:15px Arial,sans-serif;min-height:100vh}a{color:var(--gold);text-decoration:none}.wrap{width:min(680px,calc(100% - 28px));margin:auto}.top{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:20px Georgia;color:var(--gold);letter-spacing:.12em}.top a{color:var(--muted);font-size:13px}.panel{margin:36px auto;background:rgba(18,21,29,.96);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 20px 60px #0008}.eyebrow{color:var(--gold);letter-spacing:.2em;font-size:10px;font-weight:bold}.panel h1{font:32px Georgia;margin:10px 0}.muted{color:var(--muted);line-height:1.65}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0}.tabs button,.btn{padding:13px;border-radius:8px;border:1px solid #45404a;background:#0b0e14;color:var(--text);font-weight:bold}.tabs button.active,.btn.primary{background:var(--gold);border-color:var(--gold);color:#17130b}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:11px;color:#d6cdbb;letter-spacing:.08em}.field input,.field textarea{width:100%;padding:14px;background:#090c12;border:1px solid #343b48;border-radius:8px;color:white;outline:none}.field textarea{min-height:90px;resize:vertical}.btn{width:100%;margin-top:8px;cursor:pointer}.btn:disabled{opacity:.55}.textbtn{display:block;background:none;border:0;color:var(--gold);padding:14px 0 0;cursor:pointer}.notice{padding:13px;border:1px solid #45404a;border-radius:8px;margin-top:16px;line-height:1.5;color:#e4d7bb}.hidden{display:none!important}.profilehead{display:flex;gap:15px;align-items:center;margin:20px 0}.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#2a2418;border:1px solid var(--gold);font:26px Georgia;color:var(--gold)}.email{font-size:12px;color:var(--muted);word-break:break-word}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions .btn{flex:1;min-width:130px}.foot{text-align:center;color:#777;font-size:11px;padding:0 0 30px}@media(max-width:520px){.panel{padding:20px;margin:22px auto}.panel h1{font-size:28px}.brand{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top wrap"><div class="brand">ZAMAN PERDESİ FİLM</div><a href="/">← Ana sayfaya dön</a></header>
+<main class="wrap">
+<section id="authPanel" class="panel">
+<div class="eyebrow">ZAMAN PERDESİ EVRENİ</div><h1>Üyelik ve Kişisel Alan</h1>
+<p class="muted">Zaman Perdesi Film topluluğuna katıl. Hesabını oluştur, giriş yap ve kişisel profilini yönet.</p>
+<div class="tabs"><button id="loginTab" class="active" type="button">ÜYE GİRİŞİ</button><button id="signupTab" type="button">ÜYE OL</button></div>
+<form id="authForm">
+<div class="field" id="nameField"><label for="displayName">AD SOYAD / GÖRÜNEN İSİM</label><input id="displayName" maxlength="60" autocomplete="name" placeholder="Görünen adın"></div>
+<div class="field"><label for="email">E-POSTA</label><input id="email" type="email" required autocomplete="email" placeholder="ornek@eposta.com"></div>
+<div class="field"><label for="password">ŞİFRE</label><input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="En az 8 karakter"></div>
+<button id="submitBtn" class="btn primary" type="submit">GİRİŞ YAP</button>
+</form>
+<button id="forgotBtn" class="textbtn" type="button">Şifremi unuttum</button>
+<div id="authMsg" class="notice hidden" role="status"></div>
+</section>
+<section id="profilePanel" class="panel hidden">
+<div class="eyebrow">KİŞİSEL HESABIN</div><h1>Profilim</h1>
+<div class="profilehead"><div class="avatar" id="avatarLetter">Z</div><div><strong id="profileTitle">Üye</strong><div class="email" id="profileEmail"></div></div></div>
+<form id="profileForm">
+<div class="field"><label for="profileName">GÖRÜNEN İSİM</label><input id="profileName" maxlength="60" required></div>
+<div class="field"><label for="username">KULLANICI ADI</label><input id="username" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" placeholder="ornek_kullanici"><small class="muted">3–24 karakter; harf, rakam ve alt çizgi kullan.</small></div>
+<div class="field"><label for="bio">HAKKIMDA</label><textarea id="bio" maxlength="240" placeholder="Kendinden kısaca bahset..."></textarea></div>
+<button class="btn primary" id="saveProfile" type="submit">PROFİLİMİ KAYDET</button>
+</form>
+<div class="actions"><button class="btn" id="logoutBtn" type="button">GÜVENLİ ÇIKIŞ</button><a class="btn" href="/" style="text-align:center">SİTEYE DÖN</a></div>
+<div id="profileMsg" class="notice hidden" role="status"></div>
+</section>
+<div class="foot">© 2026 ZAMAN PERDESİ FİLM. TÜM HAKLARI SAKLIDIR.</div>
+</main>
+<script>
+const SUPABASE_URL='https://dvfrptazyklbxnsxangv.supabase.co';
+const SUPABASE_KEY='sb_publishable_qjS-DPiB9vkkzn95IHooVA_duJjZytI';
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);let mode='login';
+function show(id){$(id).classList.remove('hidden')}function hide(id){$(id).classList.add('hidden')}
+function msg(id,text){$(id).textContent=text;show(id)}function clear(id){hide(id);$(id).textContent=''}
+function setMode(next){mode=next;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('nameField').classList.toggle('hidden',mode==='login');$('submitBtn').textContent=mode==='login'?'GİRİŞ YAP':'HESAP OLUŞTUR';$('forgotBtn').classList.toggle('hidden',mode==='signup');$('password').autocomplete=mode==='login'?'current-password':'new-password';clear('authMsg')}
+$('loginTab').addEventListener('click',()=>setMode('login'));$('signupTab').addEventListener('click',()=>setMode('signup'));
+async function loadProfile(user){hide('authPanel');show('profilePanel');$('profileEmail').textContent=user.email||'';const fallback=user.user_metadata?.display_name||'';let {data,error}=await supabase.from('profiles').select('display_name,username,bio').eq('id',user.id).maybeSingle();if(error){msg('profileMsg','Profil yüklenemedi: '+error.message);return}if(!data){const created=await supabase.from('profiles').insert({id:user.id,display_name:fallback});if(created.error){msg('profileMsg','Profil hazırlanamadı: '+created.error.message);return}data={display_name:fallback,username:'',bio:''}}$('profileName').value=data.display_name||fallback;$('username').value=data.username||'';$('bio').value=data.bio||'';updateAvatar(data.display_name||user.email)}
+function updateAvatar(name){$('avatarLetter').textContent=(name||'Z').trim().charAt(0).toLocaleUpperCase('tr');$('profileTitle').textContent=name||'Zaman Perdesi Üyesi'}
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();clear('authMsg');$('submitBtn').disabled=true;try{const email=$('email').value.trim(),password=$('password').value;if(mode==='signup'){const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:$('displayName').value.trim()},emailRedirectTo:location.origin+'/uye.html'}});if(error)throw error;if(data.session){await loadProfile(data.user)}else{msg('authMsg','Hesabın oluşturulmak üzere. E-posta adresine gelen doğrulama bağlantısına tıklayarak üyeliğini etkinleştir. Sonra bu sayfadan giriş yapabilirsin.')}}else{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;await loadProfile(data.user)}}catch(err){msg('authMsg','İşlem tamamlanamadı: '+err.message)}finally{$('submitBtn').disabled=false}});
+$('forgotBtn').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){msg('authMsg','Önce e-posta adresini yaz.');return}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/uye.html'});if(error)msg('authMsg','Şifre sıfırlama e-postası gönderilemedi: '+error.message);else msg('authMsg','Şifre sıfırlama bağlantısı e-posta adresine gönderildi.')});
+$('profileForm').addEventListener('submit',async e=>{e.preventDefault();clear('profileMsg');$('saveProfile').disabled=true;try{const {data:{user}}=await supabase.auth.getUser();if(!user)throw new Error('Oturum bulunamadı. Yeniden giriş yap.');const payload={id:user.id,display_name:$('profileName').value.trim(),username:$('username').value.trim()||null,bio:$('bio').value.trim(),updated_at:new Date().toISOString()};const {error}=await supabase.from('profiles').upsert(payload,{onConflict:'id'});if(error)throw error;updateAvatar(payload.display_name);msg('profileMsg','Profil bilgilerin kaydedildi.')}catch(err){msg('profileMsg','Kaydedilemedi: '+err.message)}finally{$('saveProfile').disabled=false}});
+$('logoutBtn').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){msg('profileMsg','Çıkış yapılamadı: '+error.message);return}show('authPanel');hide('profilePanel');setMode('login')});
+supabase.auth.onAuthStateChange((event,session)=>{if(session?.user&&event==='SIGNED_IN')loadProfile(session.user)});
+supabase.auth.getSession().then(({data})=>{if(data.session?.user)loadProfile(data.session.user)});
+const params=new URLSearchParams(location.search);if(params.get('type')==='recovery'){msg('authMsg','E-posta bağlantısı doğrulandı. Yeni şifre belirleme adımı bu sürümde henüz etkin değil.')}
+</script>
+</body></html>
