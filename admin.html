@@ -22,11 +22,8 @@
 <section class="editor"><h2 id="formTitle">Yeni film ekle</h2>
 <form id="filmForm">
 <input id="filmId" type="hidden">
-<div class="formgrid">
+<details><summary>FİLM BİLGİLERİ</summary><div class="detail-body">
 <div class="field"><label for="title">FİLM ADI *</label><input id="title" maxlength="120" required></div>
-</div>
-
-<div class="section-title">FİLM BİLGİLERİ</div>
 <div class="formgrid">
 <div class="field"><label for="genres">TÜR / KATEGORİLER</label><input id="genres" placeholder="Neo-Noir, Polisiye, Dram"></div>
 <div class="field"><label for="year">YAYIN YILI</label><input id="year" type="number" placeholder="2030"></div>
@@ -34,7 +31,7 @@
 <div class="field"><label for="country">ÜLKE</label><input id="country" placeholder="Türkiye"></div><div class="field"><label for="language">DİL</label><input id="language" placeholder="Türkçe"></div>
 
 <div class="field"><label for="theme">FİLM TEMASI</label><input id="theme"></div><div class="field"><label for="slogan">SLOGAN</label><input id="slogan" placeholder="Filmin sloganı"></div>
-</div>
+</div></div></details>
 <details><summary>FİLM KONUSU</summary><div class="detail-body"><div class="field"><label for="synopsis">FİLM KONUSUNUN TAMAMI</label><textarea class="long" id="synopsis" placeholder="Filmin konusunun tamamını yaz..."></textarea></div></div></details>
 <details><summary>YAPIM VE EKİP KÜNYESİ</summary><div class="detail-body">
 <div class="field"><label for="universe">SİNEMATİK EVREN</label><input id="universe" value="ZAMAN PERDESİ EVRENİ" placeholder="ZAMAN PERDESİ EVRENİ"></div>
