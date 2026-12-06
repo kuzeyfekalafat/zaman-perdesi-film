@@ -13,7 +13,7 @@ header{height:76px;border-bottom:1px solid #ffffff1c;background:#08090df2;displa
 .nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:700 13px Georgia,serif;letter-spacing:.2em;color:var(--white);line-height:1.45}.brand em{font-style:normal;color:var(--gold)}
 .back{color:var(--gold);font-size:11px;letter-spacing:.12em}
 main{padding:34px 0 90px}.state{padding:50px 20px;text-align:center;border:1px solid var(--line);background:var(--panel);color:var(--muted);line-height:1.7}
-.hero{display:grid;grid-template-columns:minmax(220px,350px) 1fr;gap:42px;align-items:start;padding:22px 0 22px}
+.hero{display:grid;grid-template-columns:minmax(220px,350px) 1fr;gap:42px;align-items:start;padding:22px 0 22px}.poster-column{min-width:0}.film-theme{margin-top:18px;padding:16px;background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--gold)}.film-theme label{display:block;color:var(--gold);font-size:9px;letter-spacing:.16em;margin-bottom:8px}.film-theme p{margin:0;color:#d8d8dc;font-size:14px;line-height:1.75;white-space:pre-line}
 .poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#151720;border:1px solid #ffffff20;box-shadow:0 22px 60px #0008}
 .kicker{color:var(--gold);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
 h1{font:500 clamp(38px,6vw,68px)/1.02 Georgia,serif;margin:15px 0 18px}
@@ -29,7 +29,7 @@ h1{font:500 clamp(38px,6vw,68px)/1.02 Georgia,serif;margin:15px 0 18px}
 .act{margin:12px 0;background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--gold)}.act summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 20px;cursor:pointer;list-style:none;color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:.14em}.act summary::-webkit-details-marker{display:none}.act summary:after{content:'+';font-size:20px;font-weight:400;color:var(--gold)}.act[open] summary:after{content:'−'}.act p{padding:0 20px 20px;color:#c8c9ce;line-height:1.85;white-space:pre-line;margin:0}.act summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}@media(max-width:700px){.act summary{padding:16px;font-size:10px}.act p{padding:0 16px 16px;font-size:13px;line-height:1.75}}
 .video{position:relative;width:100%;aspect-ratio:16/9;background:#11131a;border:1px solid var(--line);margin:12px 0 22px}.video iframe{width:100%;height:100%;border:0}.video-title{color:var(--muted);font-size:11px;letter-spacing:.14em;margin:20px 0 10px}
 footer{padding:24px 0;border-top:1px solid var(--line);color:#888b94;font-size:10px;letter-spacing:.08em;line-height:1.8}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:700px){header{height:66px}.hero{grid-template-columns: minmax(112px,38%) 1fr;gap:18px;padding:10px 0 30px;align-items:start}.hero h1{font-size:28px;line-height:1.08;margin:8px 0 12px}.slogan{font-size:15px;margin-bottom:10px}.synopsis{font-size:14px;line-height:1.75}.hero{display:block}.hero .poster{float:left;width:38%;height:auto;aspect-ratio:2/3;margin:0 18px 14px 0}.synopsis-full{display:block;clear:none;padding:18px 0 28px}.synopsis-full .synopsis{font-size:14px;line-height:1.8}.hero:after{content:'';display:block;clear:both}.pills{gap:6px;margin:12px 0}.pill{font-size:9px;padding:6px 8px}.actions{gap:7px;margin-top:14px}.btn{font-size:9px;padding:11px 10px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact{padding:13px}.fact strong{font-size:12px}.credits{grid-template-columns:1fr}.credit{padding:13px 0}.section{padding:26px 0}.section h2{font-size:25px}.act{padding:16px}.act p{font-size:13px}}
+@media(max-width:700px){header{height:66px}.hero{display:grid;grid-template-columns:minmax(112px,38%) 1fr;gap:18px;padding:10px 0 30px;align-items:start}.hero h1{font-size:28px;line-height:1.08;margin:8px 0 12px}.slogan{font-size:15px;margin-bottom:10px}.synopsis{font-size:14px;line-height:1.75}.hero .poster{width:100%;height:auto;aspect-ratio:2/3;margin:0}.film-theme{margin-top:12px;padding:12px}.film-theme p{font-size:12px;line-height:1.65}.synopsis-full{grid-column:1/-1;display:block;padding:18px 0 28px}.synopsis-full .synopsis{font-size:14px;line-height:1.8}.pills{gap:6px;margin:12px 0}.pill{font-size:9px;padding:6px 8px}.actions{gap:7px;margin-top:14px}.btn{font-size:9px;padding:11px 10px}.credits{grid-template-columns:1fr}.credit{padding:13px 0}.section{padding:26px 0}.section h2{font-size:25px}.act{padding:16px}.act p{font-size:13px}}
 </style>
 </head>
 <body>
@@ -55,19 +55,18 @@ async function loadFilm(){
  const m=data.metadata||{};
  const status=data.status||(data.is_published?'Yayında':'Yakında');
  const poster=data.poster_path?'<img class="poster" src="'+esc(data.poster_path)+'" alt="'+esc(data.title)+' afişi">':'<div class="poster"></div>';
+ const theme=val(m.theme)?'<div class="film-theme"><label>FİLM TEMASI</label><p>'+esc(m.theme)+'</p></div>':'';
  const synopsis=val(data.synopsis)?'<section class="synopsis-full"><p class="synopsis">'+esc(data.synopsis)+'</p></section>':'';
  const tags=[m.genres,m.year,m.duration?m.duration+' dakika':'',m.country,m.language].filter(Boolean).map(x=>'<span class="pill">'+esc(x)+'</span>').join('');
- const facts=[
-  fact('SİNEMATİK EVREN',m.universe||'ZAMAN PERDESİ EVRENİ'),
-  fact('YAPIM MARKASI',m.productionBrand||'ZAMAN PERDESİ FİLM'),
-  fact('YAPIM ŞİRKETİ',m.productionCompany||'ZAMAN PERDESİ PRODÜKSİYON'),
-  fact('YAYIN YILI',m.year),fact('TÜR / KATEGORİLER',m.genres),fact('SÜRE',m.duration?m.duration+' dakika':''),fact('ÜLKE',m.country),fact('DİL',m.language),fact('FİLM TEMASI',m.theme)
- ].join('');
  const credits=[
+  credit('SİNEMATİK EVREN',m.universe||'ZAMAN PERDESİ EVRENİ'),
+  credit('YAPIM MARKASI',m.productionBrand||'ZAMAN PERDESİ FİLM'),
+  credit('YAPIM ŞİRKETİ',m.productionCompany||'ZAMAN PERDESİ PRODÜKSİYON'),
   credit('YÖNETMEN',m.director),credit('YAPIMCI',m.producer),credit('SENARİST',m.screenwriter),
   credit('GÖRÜNTÜ YÖNETMENİ',m.cinematography),credit('KURGU',m.editing),credit('OYUNCULAR',m.cast),
   credit('MÜZİK',m.music),credit('WEB SİTESİ',m.website)
  ].join('');
+
  const acts=[
   ['1. PERDE — SERİM / GİRİŞ',m.act1],['2. PERDE — GELİŞME / DÜĞÜM',m.act2],['3. PERDE — ÇÖZÜM / FİNAL',m.act3]
  ].filter(x=>val(x[1])).map(x=>'<details class="act"><summary>'+x[0]+'</summary><p>'+esc(x[1])+'</p></details>').join('');
@@ -75,8 +74,8 @@ async function loadFilm(){
  const movie=videoBlock(m.movieUrl,'UZUN METRAJ FİLM');
  const external=(url,label)=>{const u=val(url);return /^https:\/\//i.test(u)?'<a class="btn secondary" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':''};
  root.className='';
- root.innerHTML='<section class="hero">'+poster+'<div class="hero-copy"><div class="kicker">'+esc(status)+' · ZAMAN PERDESİ EVRENİ</div><h1>'+esc(data.title)+'</h1>'+(val(m.slogan)?'<p class="slogan">'+esc(m.slogan)+'</p>':'')+'<div class="pills">'+tags+'</div><div class="actions">'+external(m.trailerUrl,'FRAGMANI İZLE')+external(m.movieUrl,'FİLMİ İZLE')+'</div></div>'+synopsis+'</section>'+
- (facts?'<section class="section"><details class="act detail-accordion"><summary>FİLM KÜNYESİ</summary><div class="facts">'+facts+'</div></details></section>':'')+
+ root.innerHTML='<section class="hero"><div class="poster-column">'+poster+theme+'</div><div class="hero-copy"><div class="kicker">'+esc(status)+' · ZAMAN PERDESİ EVRENİ</div><h1>'+esc(data.title)+'</h1>'+(val(m.slogan)?'<p class="slogan">'+esc(m.slogan)+'</p>':'')+'<div class="pills">'+tags+'</div><div class="actions">'+external(m.trailerUrl,'FRAGMANI İZLE')+external(m.movieUrl,'FİLMİ İZLE')+'</div></div>'+synopsis+'</section>'+
+
  (credits?'<section class="section"><details class="act detail-accordion"><summary>YAPIM VE EKİP KÜNYESİ</summary><div class="credits">'+credits+'</div></details></section>':'')+
  (acts?'<section class="section"><h2><small>HİKÂYE YAPISI</small>3 perde uzun akış</h2>'+acts+'</section>':'')+
  (trailer||movie?'<section class="section"><h2><small>VİDEO ARŞİVİ</small>Fragman ve film</h2>'+trailer+movie+'</section>':'');
