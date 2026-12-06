@@ -39,14 +39,28 @@
 <div class="foot">© 2026 ZAMAN PERDESİ FİLM. TÜM HAKLARI SAKLIDIR.</div>
 </main>
 <script>
+window.setMemberMode = function(next) {
+  const isSignup = next === 'signup';
+  document.getElementById('loginTab').classList.toggle('active', !isSignup);
+  document.getElementById('signupTab').classList.toggle('active', isSignup);
+  document.getElementById('nameField').classList.toggle('hidden', !isSignup);
+  document.getElementById('submitBtn').textContent = isSignup ? 'HESAP OLUŞTUR' : 'GİRİŞ YAP';
+  document.getElementById('forgotBtn').classList.toggle('hidden', isSignup);
+  document.getElementById('password').autocomplete = isSignup ? 'new-password' : 'current-password';
+  document.getElementById('authMsg').classList.add('hidden');
+};
+document.getElementById('loginTab').addEventListener('click', () => window.setMemberMode('login'));
+document.getElementById('signupTab').addEventListener('click', () => window.setMemberMode('signup'));
+window.setMemberMode('login');
+</script>
+<script>
 const SUPABASE_URL='https://dvfrptazyklbxnsxangv.supabase.co';
 const SUPABASE_KEY='sb_publishable_qjS-DPiB9vkkzn95IHooVA_duJjZytI';
 const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);let mode='login';
 function show(id){$(id).classList.remove('hidden')}function hide(id){$(id).classList.add('hidden')}
 function msg(id,text){$(id).textContent=text;show(id)}function clear(id){hide(id);$(id).textContent=''}
-function setMode(next){mode=next;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('nameField').classList.toggle('hidden',mode==='login');$('submitBtn').textContent=mode==='login'?'GİRİŞ YAP':'HESAP OLUŞTUR';$('forgotBtn').classList.toggle('hidden',mode==='signup');$('password').autocomplete=mode==='login'?'current-password':'new-password';clear('authMsg')}
-$('loginTab').addEventListener('click',()=>setMode('login'));$('signupTab').addEventListener('click',()=>setMode('signup'));
+function setMode(next){mode=next;window.setMemberMode(next);clear('authMsg')}
 setMode('login');
 async function loadProfile(user){hide('authPanel');show('profilePanel');$('profileEmail').textContent=user.email||'';const fallback=user.user_metadata?.display_name||'';let {data,error}=await supabase.from('profiles').select('display_name,username,bio').eq('id',user.id).maybeSingle();if(error){msg('profileMsg','Profil yüklenemedi: '+error.message);return}if(!data){const created=await supabase.from('profiles').insert({id:user.id,display_name:fallback});if(created.error){msg('profileMsg','Profil hazırlanamadı: '+created.error.message);return}data={display_name:fallback,username:'',bio:''}}$('profileName').value=data.display_name||fallback;$('username').value=data.username||'';$('bio').value=data.bio||'';updateAvatar(data.display_name||user.email)}
 function updateAvatar(name){$('avatarLetter').textContent=(name||'Z').trim().charAt(0).toLocaleUpperCase('tr');$('profileTitle').textContent=name||'Zaman Perdesi Üyesi'}
