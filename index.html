@@ -103,46 +103,20 @@ header{height:78px}.brand{font-size:12px;letter-spacing:.18em}.crest{width:54px;
   #archiveGrid,#upcomingArchiveGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
 
-/* MOBİLDE KAYDIRMA VE ARŞİV DÜZENİ İPUÇLARI */
+/* MOBİL ARŞİV BİLGİLENDİRMESİ — yatay kaydırma rozeti kaldırıldı */
 @media(max-width:760px){
-  #one-cikanlar .head::after,
-  #yakinda-one-cikanlar .head::after{
-    content:"← YANA KAYDIR →";
-    display:inline-block;
-    margin-top:13px;
-    padding:7px 11px;
-    border:1px solid #c9a45d66;
-    color:var(--gold);
-    font-size:9px;
-    letter-spacing:.18em;
-  }
   #film-arsivleri .head::after,
   #yakinda-film-arsivleri .head::after{
     content:"2 SÜTUNLU AFİŞ DÜZENİ  ·  AŞAĞI KAYDIR";
-    display:inline-block;
-    margin-top:13px;
-    padding:7px 11px;
-    border:1px solid #ffffff25;
-    color:#b9bbc3;
-    font-size:9px;
-    letter-spacing:.1em;
-  }
-  #featuredRail,#upcomingRail{
-    grid-auto-columns:minmax(0,62vw);
-    padding-right:18vw;
-    scroll-padding-inline:2px;
-  }
-  #featuredRail .film-card,#upcomingRail .film-card{width:100%;min-width:0}
-  #archiveGrid,#upcomingArchiveGrid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    align-items:start;
+    display:inline-block;margin-top:13px;padding:7px 11px;
+    border:1px solid #ffffff25;color:#b9bbc3;font-size:9px;letter-spacing:.1em;
   }
 }
 
 /* YATAY FİLM ŞERİTLERİ: büyük afiş + sonraki afişten ipucu */
 @media(max-width:760px){
   #featuredRail,#upcomingRail{
-    grid-auto-columns:minmax(0,78vw);
+    grid-auto-columns:minmax(0,64vw);
     gap:14px;
     padding-right:22vw;
     padding-left:2px;
@@ -165,7 +139,7 @@ header{height:78px}.brand{font-size:12px;letter-spacing:.18em}.crest{width:54px;
     display:grid !important;
     grid-auto-flow:column !important;
     grid-template-columns:none !important;
-    grid-auto-columns:78vw !important;
+    grid-auto-columns:64vw !important;
     column-gap:14px !important;
     overflow-x:auto !important;
     overflow-y:hidden !important;
@@ -175,9 +149,9 @@ header{height:78px}.brand{font-size:12px;letter-spacing:.18em}.crest{width:54px;
   .rail#featuredRail > a.film-card,
   .rail#upcomingRail > a.film-card{
     display:block !important;
-    width:78vw !important;
-    min-width:78vw !important;
-    max-width:78vw !important;
+    width:64vw !important;
+    min-width:64vw !important;
+    max-width:64vw !important;
     scroll-snap-align:start !important;
   }
   .rail#featuredRail .film-poster,
