@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d"><title>Kişisel Alan | Zaman Perdesi Film</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<style>
+:root{--bg:#08090d;--panel:#11141d;--line:#292e39;--gold:#c9a45d;--text:#f4f1e9;--muted:#a7a9b2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#191711 0,#08090d 55%);color:var(--text);font:15px Arial,sans-serif;min-height:100vh;padding-bottom:40px}a{color:inherit;text-decoration:none}.wrap{width:min(900px,calc(100% - 30px));margin:auto}.top{padding:24px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}.brand{font:18px Georgia;color:var(--gold);letter-spacing:.12em}.top a{color:var(--gold)}main{padding:32px 0}.eyebrow{color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:.22em}.title{font:42px Georgia;margin:10px 0 12px}.muted{color:var(--muted);line-height:1.7}.panel{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:22px 0}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:22px 0}.tabs a{padding:13px 12px;border:1px solid #354052;border-radius:9px;background:#171f2e;color:#d7dbe4;font-size:13px}.tabs a.active{border-color:var(--gold);color:var(--gold);background:#211d14}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{min-width:0;display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0b0e14}.poster{width:90px;aspect-ratio:2/3;object-fit:cover;border-radius:5px;background:#171922}.item h2{font:18px Georgia;margin:2px 0 8px;line-height:1.25}.small{color:var(--muted);font-size:12px;line-height:1.55}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.btn,button{border:1px solid #514b3e;border-radius:7px;padding:9px 11px;background:#17130b;color:#e5cb8b;font-weight:bold;font-size:11px;cursor:pointer}.btn.secondary,button.secondary{background:transparent;border-color:#414653;color:#ddd}.empty,.notice{padding:20px;border:1px dashed #45404a;border-radius:10px;text-align:center;color:var(--muted);line-height:1.6}.notice{border-style:solid;text-align:left;margin:14px 0}.field{display:grid;gap:7px;margin:15px 0}.field label{color:#d6cdbb;font-size:11px;letter-spacing:.08em}.field input,.field textarea{width:100%;padding:13px;background:#090c12;border:1px solid #343b48;border-radius:8px;color:white}.unread{border-color:#9c7a39}.stars{color:var(--gold);font-size:17px}@media(max-width:620px){.title{font-size:35px}.list{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.item{grid-template-columns:82px 1fr}.poster{width:82px}}
+</style></head><body>
+<header class="top wrap"><div class="brand">ZAMAN PERDESİ FİLM</div><a href="index.html">← Ana sayfaya dön</a></header>
+<main class="wrap"><div class="eyebrow">KİŞİSEL HESABIN</div><h1 class="title" id="heading">Kişisel Alan</h1><p class="muted" id="description">Üyelik bilgilerin ve film etkinliklerin.</p>
+<nav class="tabs">
+<a data-tab="watchlist" href="?tab=watchlist">📋 İzleme Listem</a><a data-tab="history" href="?tab=history">🕒 İzleme Geçmişim</a>
+<a data-tab="ratings" href="?tab=ratings">⭐ Puan Verdiklerim</a><a data-tab="comments" href="?tab=comments">💬 Yorumlarım</a>
+<a data-tab="notifications" href="?tab=notifications">🔔 Bildirimler</a><a data-tab="settings" href="?tab=settings">⚙️ Hesap Ayarları</a>
+<a href="uye.html">🙋 Profilimi Yönet</a><a href="favoriler.html">❤️ Favorilerim</a>
+</nav><div id="content" class="panel">Yükleniyor…</div></main>
+<script>
+(async()=>{
+const URL='https://dvfrptazyklbxnsxangv.supabase.co',KEY='sb_publishable_qjS-DPiB9vkkzn95IHooVA_duJjZytI';
+const db=window.supabase.createClient(URL,KEY),root=document.getElementById('content'),tab=new URLSearchParams(location.search).get('tab')||'watchlist';
+const names={watchlist:['İzleme Listem','Daha sonra izlemek istediğin filmler burada.'],history:['İzleme Geçmişim','İzlediğin filmleri ve son ziyaretlerini burada görebilirsin.'],ratings:['Puan Verdiklerim','Filmlere verdiğin puanlar burada listelenir.'],comments:['Yorumlarım','Film sayfalarında paylaştığın yorumlar burada görünür.'],notifications:['Bildirimler','Hesabınla ilgili bildirimleri burada görebilirsin.'],settings:['Hesap Ayarları','E-posta ve şifre güvenliğini yönet.']};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=t=>root.innerHTML='<div class="notice">'+esc(t)+'</div>';
+document.querySelectorAll('[data-tab]').forEach(a=>a.classList.toggle('active',a.dataset.tab===tab));
+if(!names[tab]){msg('Bu bölüm bulunamadı.');return}
+document.getElementById('heading').textContent=names[tab][0];document.getElementById('description').textContent=names[tab][1];
+const {data:{user}}=await db.auth.getUser();
+if(!user){root.innerHTML='<div class="empty">Bu alanı kullanmak için hesabına giriş yapmalısın.<br><a class="btn" href="uye.html">ÜYE GİRİŞİ</a></div>';return}
+const filmCard=(row,kind)=>{const f=row.films||row.film||{};return '<article class="item"><img class="poster" src="'+esc(f.poster_path||'')+'" alt=""><div><h2>'+esc(f.title||'Film')+'</h2><div class="small">'+esc(f.status||'')+'</div>'+ (kind==='ratings'?'<div class="stars">'+('★'.repeat(row.rating||0))+('☆'.repeat(5-(row.rating||0)))+'</div>':'')+(kind==='comments'?'<p class="small">'+esc(row.body)+'</p>':'')+'<div class="actions"><a class="btn secondary" href="film-detay.html?film='+encodeURIComponent(f.slug||'')+'">Filmi aç</a><button data-remove="'+esc(row.film_id||row.id)+'" data-kind="'+kind+'">Kaldır</button></div></div></article>'};
+try{
+ if(tab==='watchlist'||tab==='history'||tab==='ratings'||tab==='comments'){
+  const cfg={watchlist:['watchlist','created_at'],history:['watch_history','watched_at'],ratings:['ratings','updated_at'],comments:['comments','created_at']}[tab];
+  const cols=tab==='comments'?'id,film_id,body,created_at,films(title,slug,poster_path,status)':tab==='ratings'?'film_id,rating,updated_at,films(title,slug,poster_path,status)':'film_id,'+cfg[1]+',films(title,slug,poster_path,status)';
+  const {data,error}=await db.from(cfg[0]).select(cols).eq('user_id',user.id).order(cfg[1],{ascending:false});
+  if(error)throw error;
+  root.innerHTML=data?.length?'<div class="list">'+data.map(x=>filmCard(x,tab)).join('')+'</div>':'<div class="empty">Bu bölümde henüz kayıt yok.</div>';
+ }else if(tab==='notifications'){
+  const {data,error}=await db.from('member_notifications').select('*').eq('user_id',user.id).order('created_at',{ascending:false});
+  if(error)throw error;
+  root.innerHTML=data?.length?data.map(n=>'<article class="panel '+(!n.read_at?'unread':'')+'"><b>'+esc(n.title)+'</b><p class="small">'+esc(n.body)+'</p><div class="actions"><span class="small">'+new Date(n.created_at).toLocaleString('tr-TR')+'</span>'+(!n.read_at?'<button data-read="'+n.id+'">Okundu işaretle</button>':'<span class="small">Okundu</span>')+'</div></article>').join(''):'<div class="empty">Henüz bildirimin yok.</div>';
+ }else if(tab==='settings'){
+  root.innerHTML='<form id="settingsForm"><div class="field"><label>HESAP E-POSTASI</label><input value="'+esc(user.email)+'" disabled></div><div class="field"><label>YENİ ŞİFRE</label><input id="newPassword" type="password" minlength="8" placeholder="En az 8 karakter"></div><div class="field"><label>YENİ ŞİFRE TEKRARI</label><input id="confirmPassword" type="password" minlength="8" placeholder="Şifreni tekrar yaz"></div><button type="submit">ŞİFREYİ GÜNCELLE</button><p class="small">E-posta adresini değiştirmek için güvenlik doğrulaması ve e-posta onayı gerekir; bu işlem şimdilik bu ekrandan kapalıdır.</p></form>';
+  document.getElementById('settingsForm').addEventListener('submit',async e=>{e.preventDefault();const p=document.getElementById('newPassword').value,c=document.getElementById('confirmPassword').value;if(p.length<8){msg('Şifre en az 8 karakter olmalı.');return}if(p!==c){msg('Şifreler eşleşmiyor.');return}const {error}=await db.auth.updateUser({password:p});if(error)msg('Şifre güncellenemedi: '+error.message);else msg('Şifren başarıyla güncellendi.')});
+ }
+ root.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-remove]');if(b){const kind=b.dataset.kind,id=b.dataset.remove,table={watchlist:'watchlist',history:'watch_history',ratings:'ratings',comments:'comments'}[kind];const key=kind==='comments'?'id':'film_id';const {error}=await db.from(table).delete().eq('user_id',user.id).eq(key,id);if(error){msg('Kayıt kaldırılamadı: '+error.message);return}location.reload()}
+  const r=e.target.closest('[data-read]');if(r){const {error}=await db.from('member_notifications').update({read_at:new Date().toISOString()}).eq('id',r.dataset.read).eq('user_id',user.id);if(error){msg('Bildirim güncellenemedi: '+error.message);return}location.reload()}
+ });
+}catch(err){msg('Bu bölüm yüklenemedi: '+err.message)}
+})();
+</script></body></html>
