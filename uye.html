@@ -26,7 +26,7 @@
 </section>
 <section id="profilePanel" class="panel hidden">
 <div class="eyebrow">KİŞİSEL HESABIN</div><h1>Profilim</h1>
-<div class="profilehead"><div class="avatar" id="avatarLetter">Z</div><div><strong id="profileTitle">Üye</strong><div class="email" id="profileEmail"></div></div></div><div class="field"><label for="avatarFile">PROFİL FOTOĞRAFI</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="file-note">JPG, PNG veya WebP. En fazla 3 MB. Fotoğrafın profilinde herkese açık görünür.</small></div><div class="photo-tools"><button class="btn" id="removeAvatar" type="button">FOTOĞRAFI KALDIR</button></div>
+<div class="profilehead"><div class="avatar" id="avatarLetter">Z</div><div><strong id="profileTitle">Üye</strong></div></div><div class="field"><label for="avatarFile">PROFİL FOTOĞRAFI</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="file-note">JPG, PNG veya WebP. En fazla 3 MB. Fotoğrafın profilinde herkese açık görünür.</small></div><div class="photo-tools"><button class="btn" id="removeAvatar" type="button">FOTOĞRAFI KALDIR</button></div>
 <form id="profileForm">
 <div class="field"><label for="profileName">GÖRÜNEN İSİM</label><input id="profileName" maxlength="60" required></div>
 <div class="field"><label for="username">KULLANICI ADI</label><input id="username" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" placeholder="ornek_kullanici"><small class="muted">3–24 karakter; harf, rakam ve alt çizgi kullan.</small></div>
@@ -87,7 +87,7 @@ $('authForm').addEventListener('submit',async e=>{
  finally{$('submitBtn').disabled=false}
 });
 async function loadProfile(user){
- hide('authPanel');show('profilePanel');$('profileEmail').textContent=user.email||'';
+ hide('authPanel');show('profilePanel');
  const fallback=user.user_metadata?.display_name||'';
  let {data,error}=await client.from('profiles').select('display_name,username,bio,avatar_url').eq('id',user.id).maybeSingle();
  if(error){msg('profileMsg','Profil yüklenemedi: '+error.message);return}
