@@ -44,7 +44,7 @@ const root=document.getElementById('content');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const val=v=>String(v??'').trim();
 function youtubeId(url){try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1);if(u.searchParams.get('v'))return u.searchParams.get('v');const m=u.pathname.match(/\/embed\/([^/]+)/);return m?m[1]:''}catch{return ''}}
-function videoBlock(url,title){const id=youtubeId(url);if(!id)return '';return '<div class="video-title">'+title+'</div><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="'+title+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'}
+function videoBlock(url,title,kind){const id=youtubeId(url);if(!id)return '';return '<div class="video-title">'+title+'</div><div class="video"><iframe id="player-'+kind+'" data-video-kind="'+kind+'" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="'+title+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'}
 function fact(label,value){return val(value)?'<div class="fact"><label>'+label+'</label><strong>'+esc(value)+'</strong></div>':''}
 function credit(label,value){return val(value)?'<div class="credit"><span>'+label+'</span><strong>'+esc(value)+'</strong></div>':''}
 async function loadFilm(){
@@ -52,6 +52,7 @@ async function loadFilm(){
  if(!slug){root.textContent='Film bağlantısı eksik. Film arşivine dönüp yeniden deneyebilirsin.';return}
  const {data,error}=await db.from('films').select('*').eq('slug',slug).maybeSingle();
  if(error||!data){root.textContent='Bu film bulunamadı veya henüz herkese açık değil.';return}
+ window.currentFilmId=data.id;
  const m=data.metadata||{};
  const status=data.status||(data.is_published?'Yayında':'Yakında');
  const poster=data.poster_path?'<img class="poster" src="'+esc(data.poster_path)+'" alt="'+esc(data.title)+' afişi">':'<div class="poster"></div>';
@@ -70,8 +71,8 @@ async function loadFilm(){
  const acts=[
   ['1. PERDE — SERİM / GİRİŞ',m.act1],['2. PERDE — GELİŞME / DÜĞÜM',m.act2],['3. PERDE — ÇÖZÜM / FİNAL',m.act3]
  ].filter(x=>val(x[1])).map(x=>'<details class="act"><summary>'+x[0]+'</summary><p>'+esc(x[1])+'</p></details>').join('');
- const trailer=videoBlock(m.trailerUrl,'RESMÎ FRAGMAN');
- const movie=videoBlock(m.movieUrl,'UZUN METRAJ FİLM');
+ const trailer=videoBlock(m.trailerUrl,'RESMÎ FRAGMAN','trailer');
+ const movie=videoBlock(m.movieUrl,'UZUN METRAJ FİLM','movie');
  const external=(url,label)=>{const u=val(url);return /^https:\/\//i.test(u)?'<a class="btn secondary" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':''};
  root.className='';
  root.innerHTML='<section class="hero"><div class="poster-column">'+poster+theme+'</div><div class="hero-copy"><div class="kicker">'+esc(status)+' · ZAMAN PERDESİ EVRENİ</div><h1>'+esc(data.title)+'</h1>'+(val(m.slogan)?'<p class="slogan">'+esc(m.slogan)+'</p>':'')+'<div class="pills">'+tags+'</div><div class="actions">'+external(m.trailerUrl,'FRAGMANI İZLE')+external(m.movieUrl,'FİLMİ İZLE')+'</div></div>'+synopsis+'</section>'+
@@ -80,6 +81,38 @@ async function loadFilm(){
  (acts?'<section class="section"><h2><small>HİKÂYE YAPISI</small>3 perde uzun akış</h2>'+acts+'</section>':'')+
  (trailer||movie?'<section class="section"><h2><small>VİDEO ARŞİVİ</small>Fragman ve film</h2>'+trailer+movie+'</section>':'');
 }
-loadFilm();
+async function saveWatchHistory(completed=false){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user||!window.currentFilmId)return;
+ const {error}=await db.from('watch_history').upsert({
+  user_id:user.id,film_id:window.currentFilmId,
+  watched_at:new Date().toISOString(),completed
+ },{onConflict:'user_id,film_id'});
+ if(error)console.warn('İzleme geçmişi kaydedilemedi:',error.message);
+}
+function connectVideoTracking(){
+ const frames=[...document.querySelectorAll('iframe[data-video-kind]')];
+ if(!frames.length)return;
+ const setup=()=>{
+  if(!window.YT||!YT.Player)return;
+  frames.forEach(frame=>{
+   if(frame.dataset.trackingReady==='1')return;
+   frame.dataset.trackingReady='1';
+   new YT.Player(frame,{events:{onStateChange:event=>{
+    if(event.data===YT.PlayerState.PLAYING)saveWatchHistory(false);
+    if(event.data===YT.PlayerState.ENDED&&frame.dataset.videoKind==='movie')saveWatchHistory(true);
+   }}});
+  });
+ };
+ if(window.YT&&window.YT.Player){setup();return}
+ const previous=window.onYouTubeIframeAPIReady;
+ window.onYouTubeIframeAPIReady=()=>{if(typeof previous==='function')previous();setup()};
+ if(!document.querySelector('script[data-youtube-iframe-api]')){
+  const script=document.createElement('script');
+  script.src='https://www.youtube.com/iframe_api';script.dataset.youtubeIframeApi='1';
+  document.head.appendChild(script);
+ }
+}
+loadFilm().then(connectVideoTracking);
 </script>
 </body></html>
