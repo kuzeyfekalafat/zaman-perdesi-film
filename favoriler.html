@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d"><title>Favorilerim | Zaman Perdesi Film</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<style>
+:root{--bg:#08090d;--panel:#11141d;--line:#292e39;--gold:#c9a45d;--text:#f4f1e9;--muted:#a7a9b2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#191711 0,#08090d 55%);color:var(--text);font:15px Arial,sans-serif;min-height:100vh;padding-bottom:45px}a{color:inherit;text-decoration:none}.wrap{width:min(900px,calc(100% - 30px));margin:auto}.top{padding:24px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}.brand{font:20px Georgia;color:var(--gold);letter-spacing:.12em}.top a{color:var(--gold)}main{padding:32px 0}.eyebrow{color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:.22em}.title{font:42px Georgia;margin:10px 0 12px}.muted{color:var(--muted);line-height:1.7}.message{padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:22px 0;color:#ddd}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.item{position:relative;display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.poster{aspect-ratio:2/3;background:#181b23}.poster img{width:100%;height:100%;object-fit:cover;display:block}.info{padding:14px}.info h2{font:22px Georgia;margin:0 0 8px}.status{font-size:11px;color:var(--gold)}.remove{margin-top:12px;width:100%;padding:12px;border:1px solid #5b3c45;border-radius:8px;background:#1a1017;color:#f0c4cc;font-weight:bold;cursor:pointer}.empty{text-align:center;padding:35px 20px;border:1px dashed #45404a;border-radius:12px;color:var(--muted)}.btn{display:inline-block;margin-top:14px;padding:13px 18px;background:var(--gold);color:#17130b;border-radius:8px;font-weight:bold}@media(max-width:560px){.title{font-size:34px}.grid{gap:10px}.info{padding:10px}.info h2{font-size:17px}.brand{font-size:16px}}
+</style></head><body>
+<header class="top wrap"><div class="brand">ZAMAN PERDESİ FİLM</div><a href="/">← Ana sayfaya dön</a></header>
+<main class="wrap"><div class="eyebrow">KİŞİSEL HESABIN</div><h1 class="title">Favorilerim</h1><p class="muted">Kalp simgesiyle eklediğin filmler burada saklanır.</p>
+<div id="message" class="message">Favorilerin yükleniyor…</div><div id="grid" class="grid"></div></main>
+<script>
+(async()=>{
+const URL='https://dvfrptazyklbxnsxangv.supabase.co';
+const KEY='sb_publishable_qjS-DPiB9vkkzn95IHooVA_duJjZytI';
+const db=window.supabase.createClient(URL,KEY),message=document.getElementById('message'),grid=document.getElementById('grid');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const {data:{user}}=await db.auth.getUser();
+if(!user){message.innerHTML='Favorilerini görmek için önce hesabına giriş yapmalısın.<br><a class="btn" href="uye.html">ÜYE GİRİŞİ YAP</a>';return}
+const {data,error}=await db.from('favorites').select('film_id,created_at,films(id,title,slug,poster_path,status)').eq('user_id',user.id).order('created_at',{ascending:false});
+if(error){message.textContent='Favoriler yüklenemedi: '+error.message;return}
+const items=(data||[]).filter(x=>x.films).map(x=>x.films);
+message.textContent=items.length+' film favorilerinde.';
+if(!items.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">Henüz favori film eklemedin.<br><a class="btn" href="filmler.html">FİLMLERİ KEŞFET</a></div>';return}
+grid.innerHTML=items.map(f=>'<article class="item" data-id="'+esc(f.id)+'"><a href="film-detay.html?film='+encodeURIComponent(f.slug)+'"><div class="poster">'+(f.poster_path?'<img src="'+esc(f.poster_path)+'" alt="'+esc(f.title)+' afişi">':'')+'</div><div class="info"><h2>'+esc(f.title)+'</h2><div class="status">'+esc(f.status||'Film')+'</div></div></a><button class="remove" type="button" data-id="'+esc(f.id)+'">♥ FAVORİLERİMDEN ÇIKAR</button></article>').join('');
+grid.addEventListener('click',async e=>{const b=e.target.closest('.remove');if(!b)return;b.disabled=true;const {error}=await db.from('favorites').delete().eq('user_id',user.id).eq('film_id',b.dataset.id);if(error){b.disabled=false;alert('Kaldırılamadı: '+error.message);return}b.closest('.item').remove();const count=grid.querySelectorAll('.item').length;message.textContent=count+' film favorilerinde.';if(!count)grid.innerHTML='<div class="empty" style="grid-column:1/-1">Favori listen şu anda boş.<br><a class="btn" href="filmler.html">FİLMLERİ KEŞFET</a></div>'});
+})();
+</script></body></html>
