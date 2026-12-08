@@ -244,14 +244,30 @@ async function loadFilmComments(){
  const {data:{user},error:authError}=await db.auth.getUser();
  if(authError){notice.textContent='Hesap bilgisi alınamadı. Sayfayı yenileyip tekrar dene.';return}
  if(user){form.style.display='block';notice.style.display='none'}
- else{notice.innerHTML='Yorumları okuyabilir, yorum yazmak için <a href="uye.html?mode=auth" style="color:var(--gold);text-decoration:underline">üye girişi yapabilirsin</a>.'}
+ else{notice.innerHTML='Yorumları okuyabilir, yorum yapmak ve beğenmek için <a href="uye.html?mode=auth" style="color:var(--gold);text-decoration:underline">üye girişi yapabilirsin</a>.'}
  const {data:rows,error}=await db.from('comments').select('id,film_id,user_id,body,created_at').eq('film_id',window.currentFilmId).order('created_at',{ascending:false}).limit(100);
  if(error){list.innerHTML='<div class="state">Yorumlar yüklenemedi: '+esc(error.message)+'</div>';return}
  if(!rows?.length){list.innerHTML='<div class="state">Henüz yorum yok. İlk yorumu sen paylaşabilirsin.</div>';return}
- const ids=[...new Set(rows.map(x=>x.user_id))];
- const {data:profiles}=await db.from('profiles').select('id,display_name,username,avatar_url').in('id',ids);
- const pm=Object.fromEntries((profiles||[]).map(p=>[p.id,p]));
- list.innerHTML=rows.map(c=>{const p=pm[c.user_id]||{};const avatar=p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)">':'<span style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#252b38;color:var(--gold)">'+esc((p.display_name||'Ü').slice(0,1))+'</span>';return '<article style="display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)">'+avatar+'<div style="min-width:0;flex:1"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>'+esc(p.display_name||'Topluluk üyesi')+'</strong><small style="color:var(--muted)">'+new Date(c.created_at).toLocaleString('tr-TR')+'</small></div>'+(p.username?'<small style="color:var(--muted)">@'+esc(p.username)+'</small>':'')+'<p style="margin:9px 0 0;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere">'+esc(c.body)+'</p>'+(user?.id===c.user_id?'<button type="button" data-delete-film-comment="'+esc(c.id)+'" class="btn secondary" style="margin-top:10px;padding:8px 11px;font-size:10px">YORUMUMU SİL</button>':'')+'</div></article>'}).join('');
+ const ids=rows.map(x=>x.id),userIds=[...new Set(rows.map(x=>x.user_id))];
+ const [{data:profiles},{data:likes,error:likeError},{data:replies,error:replyError}]=await Promise.all([
+  db.from('profiles').select('id,display_name,username,avatar_url').in('id',userIds),
+  db.from('comment_likes').select('comment_id,user_id').in('comment_id',ids),
+  db.from('comment_replies').select('id,comment_id,user_id,body,created_at').in('comment_id',ids).order('created_at',{ascending:true})
+ ]);
+ if(likeError||replyError){list.innerHTML='<div class="state">Beğeni veya yanıtlar yüklenemedi. Lütfen sayfayı yenile.</div>';return}
+ const replyUserIds=[...new Set((replies||[]).map(x=>x.user_id))].filter(x=>!userIds.includes(x));
+ let extraProfiles=[];
+ if(replyUserIds.length){const result=await db.from('profiles').select('id,display_name,username,avatar_url').in('id',replyUserIds);extraProfiles=result.data||[]}
+ const pm=Object.fromEntries([...(profiles||[]),...extraProfiles].map(p=>[p.id,p]));
+ const likeCounts={},likedByMe=new Set();
+ (likes||[]).forEach(x=>{likeCounts[x.comment_id]=(likeCounts[x.comment_id]||0)+1;if(user?.id===x.user_id)likedByMe.add(x.comment_id)});
+ const replyGroups={};(replies||[]).forEach(x=>(replyGroups[x.comment_id]??=[]).push(x));
+ const avatar=p=>p?.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)">':'<span style="width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:#252b38;color:var(--gold)">'+esc((p?.display_name||'Ü').slice(0,1))+'</span>';
+ list.innerHTML=rows.map(c=>{
+  const p=pm[c.user_id]||{},mine=user?.id===c.user_id,commentReplies=replyGroups[c.id]||[];
+  const replyHtml=commentReplies.map(r=>{const rp=pm[r.user_id]||{};return '<div style="display:flex;gap:9px;margin:12px 0 0 18px;padding:12px;border-left:2px solid var(--gold);background:#0b0d13">'+avatar(rp)+'<div style="min-width:0;flex:1"><strong>'+esc(rp.display_name||'Topluluk üyesi')+'</strong><small style="display:block;color:var(--muted)">'+new Date(r.created_at).toLocaleString('tr-TR')+(rp.username?' · @'+esc(rp.username):'')+'</small><p style="margin:7px 0;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere">'+esc(r.body)+'</p>'+(user?.id===r.user_id?'<button type="button" data-delete-comment-reply="'+esc(r.id)+'" class="btn secondary" style="padding:6px 9px;font-size:9px">YANITI SİL</button>':'')+'</div></div>'}).join('');
+  return '<article style="padding:16px 0;border-bottom:1px solid var(--line)"><div style="display:flex;gap:12px">'+avatar(p)+'<div style="min-width:0;flex:1"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>'+esc(p.display_name||'Topluluk üyesi')+'</strong><small style="color:var(--muted)">'+new Date(c.created_at).toLocaleString('tr-TR')+'</small></div>'+(p.username?'<small style="color:var(--muted)">@'+esc(p.username)+'</small>':'')+'<p style="margin:9px 0 0;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere">'+esc(c.body)+'</p><div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px">'+(user?'<button type="button" data-like-comment="'+esc(c.id)+'" class="btn secondary" style="padding:8px 11px;font-size:10px">'+(likedByMe.has(c.id)?'♥ Beğendin':'♡ Beğen')+' · '+(likeCounts[c.id]||0)+'</button><button type="button" data-reply-toggle="'+esc(c.id)+'" class="btn secondary" style="padding:8px 11px;font-size:10px">YANITLA</button>':'<span style="color:var(--muted);font-size:11px">♡ '+(likeCounts[c.id]||0)+' beğeni</span>')+(mine?'<button type="button" data-delete-film-comment="'+esc(c.id)+'" class="btn secondary" style="padding:8px 11px;font-size:10px">YORUMUMU SİL</button>':'')+'</div>'+(user?'<form data-reply-form="'+esc(c.id)+'" style="display:none;margin-top:12px"><textarea name="reply" maxlength="1000" required placeholder="Bu yoruma yanıt yaz…" style="width:100%;min-height:76px;padding:11px;background:#080c13;border:1px solid #343946;color:var(--white);font:14px Arial"></textarea><button class="btn" type="submit" style="margin-top:8px;padding:9px 12px">YANITI PAYLAŞ</button></form>':'')+replyHtml+'</div></div></article>';
+ }).join('');
 }
 document.addEventListener('submit',async e=>{
  if(e.target.id!=='film-comment-form')return;
@@ -265,6 +281,38 @@ document.addEventListener('submit',async e=>{
  if(error){message.textContent='Yorum gönderilemedi: '+error.message;button.disabled=false;return}
  input.value='';message.textContent='Yorumun paylaşıldı.';button.disabled=false;await loadFilmComments();
 });
+
+document.addEventListener('click',async e=>{
+ const like=e.target.closest('[data-like-comment]');
+ if(like){
+  const {data:{user}}=await db.auth.getUser();if(!user){alert('Beğenmek için giriş yapmalısın.');return}
+  like.disabled=true;const commentId=like.dataset.likeComment;
+  const {data:existing,error:findError}=await db.from('comment_likes').select('id').eq('comment_id',commentId).eq('user_id',user.id).maybeSingle();
+  if(findError){alert('Beğeni kontrol edilemedi.');like.disabled=false;return}
+  const result=existing?await db.from('comment_likes').delete().eq('id',existing.id):await db.from('comment_likes').insert({comment_id:commentId,user_id:user.id});
+  if(result.error)alert('Beğeni kaydedilemedi: '+result.error.message);
+  await loadFilmComments();return;
+ }
+ const toggle=e.target.closest('[data-reply-toggle]');
+ if(toggle){const form=document.querySelector('[data-reply-form="'+toggle.dataset.replyToggle+'"]');if(form)form.style.display=form.style.display==='none'?'block':'none';return}
+ const delReply=e.target.closest('[data-delete-comment-reply]');
+ if(delReply){
+  if(!confirm('Yanıtını silmek istiyor musun?'))return;
+  const {data:{user}}=await db.auth.getUser();if(!user)return;
+  const {error}=await db.from('comment_replies').delete().eq('id',delReply.dataset.deleteCommentReply).eq('user_id',user.id);
+  if(error){alert('Yanıt silinemedi: '+error.message);return}await loadFilmComments();
+ }
+});
+document.addEventListener('submit',async e=>{
+ const replyForm=e.target.closest('form[data-reply-form]');if(!replyForm)return;
+ e.preventDefault();const {data:{user}}=await db.auth.getUser();if(!user){alert('Yanıt yazmak için giriş yapmalısın.');return}
+ const input=replyForm.querySelector('textarea[name="reply"]'),body=input.value.trim(),button=replyForm.querySelector('button[type="submit"]');
+ if(!body)return;button.disabled=true;button.textContent='GÖNDERİLİYOR…';
+ const {error}=await db.from('comment_replies').insert({comment_id:replyForm.dataset.replyForm,user_id:user.id,body});
+ if(error){alert('Yanıt gönderilemedi: '+error.message);button.disabled=false;button.textContent='YANITI PAYLAŞ';return}
+ await loadFilmComments();
+});
+
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-delete-film-comment]');if(!b)return;
  if(!confirm('Yorumunu silmek istiyor musun?'))return;
