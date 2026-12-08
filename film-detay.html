@@ -80,6 +80,7 @@ async function loadFilm(){
  (credits?'<section class="section"><details class="act detail-accordion"><summary>YAPIM VE EKİP KÜNYESİ</summary><div class="credits">'+credits+'</div></details></section>':'')+
  (acts?'<section class="section"><h2><small>HİKÂYE YAPISI</small>3 perde uzun akış</h2>'+acts+'</section>':'')+
  (trailer||movie?'<section class="section"><h2><small>VİDEO ARŞİVİ</small>Fragman ve film</h2>'+trailer+movie+'</section>':'');
+ +'<section class="section" id="film-sohbeti"><h2><small>TOPLULUK</small>Film Sohbeti</h2><p style="color:var(--muted);line-height:1.7">Bu film hakkındaki düşüncelerini paylaş, diğer sinemaseverlerin yorumlarına katıl.</p><div id="film-comment-auth" class="state" style="padding:18px;margin:14px 0">Yorumlar yükleniyor…</div><div id="film-comments"></div><form id="film-comment-form" style="display:none;margin:18px 0;padding:18px;background:var(--panel);border:1px solid var(--line)"><label for="film-comment-body" style="display:block;color:var(--gold);font-size:10px;letter-spacing:.16em;margin-bottom:10px">YORUMUN</label><textarea id="film-comment-body" maxlength="2000" required placeholder="Film hakkında ne düşünüyorsun?" style="width:100%;min-height:110px;padding:13px;background:#080c13;border:1px solid #343946;color:var(--white);font:14px Arial;resize:vertical"></textarea><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap"><small style="color:var(--muted)">En fazla 2000 karakter</small><button class="btn" id="film-comment-submit" type="submit">YORUMU PAYLAŞ</button></div><p id="film-comment-message" style="color:var(--muted);font-size:12px"></p></form></section>';
 }
 async function initWatchlistButton(){
  const button=document.getElementById('watchlist-toggle');
@@ -237,6 +238,41 @@ async function connectVideoTracking(){
   document.head.appendChild(script);
  }
 }
-loadFilm().then(()=>{initWatchlistButton();connectVideoTracking()});
+async function loadFilmComments(){
+ const list=document.getElementById('film-comments'),notice=document.getElementById('film-comment-auth'),form=document.getElementById('film-comment-form');
+ if(!list||!window.currentFilmId)return;
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError){notice.textContent='Hesap bilgisi alınamadı. Sayfayı yenileyip tekrar dene.';return}
+ if(user){form.style.display='block';notice.style.display='none'}
+ else{notice.innerHTML='Yorumları okuyabilir, yorum yazmak için <a href="uye.html?mode=auth" style="color:var(--gold);text-decoration:underline">üye girişi yapabilirsin</a>.'}
+ const {data:rows,error}=await db.from('comments').select('id,film_id,user_id,body,created_at').eq('film_id',window.currentFilmId).order('created_at',{ascending:false}).limit(100);
+ if(error){list.innerHTML='<div class="state">Yorumlar yüklenemedi: '+esc(error.message)+'</div>';return}
+ if(!rows?.length){list.innerHTML='<div class="state">Henüz yorum yok. İlk yorumu sen paylaşabilirsin.</div>';return}
+ const ids=[...new Set(rows.map(x=>x.user_id))];
+ const {data:profiles}=await db.from('profiles').select('id,display_name,username,avatar_url').in('id',ids);
+ const pm=Object.fromEntries((profiles||[]).map(p=>[p.id,p]));
+ list.innerHTML=rows.map(c=>{const p=pm[c.user_id]||{};const avatar=p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)">':'<span style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#252b38;color:var(--gold)">'+esc((p.display_name||'Ü').slice(0,1))+'</span>';return '<article style="display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)">'+avatar+'<div style="min-width:0;flex:1"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>'+esc(p.display_name||'Topluluk üyesi')+'</strong><small style="color:var(--muted)">'+new Date(c.created_at).toLocaleString('tr-TR')+'</small></div>'+(p.username?'<small style="color:var(--muted)">@'+esc(p.username)+'</small>':'')+'<p style="margin:9px 0 0;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere">'+esc(c.body)+'</p>'+(user?.id===c.user_id?'<button type="button" data-delete-film-comment="'+esc(c.id)+'" class="btn secondary" style="margin-top:10px;padding:8px 11px;font-size:10px">YORUMUMU SİL</button>':'')+'</div></article>'}).join('');
+}
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='film-comment-form')return;
+ e.preventDefault();
+ const input=document.getElementById('film-comment-body'),message=document.getElementById('film-comment-message'),button=document.getElementById('film-comment-submit'),body=input.value.trim();
+ if(!body)return;
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError||!user){message.textContent='Yorum yazmak için giriş yapmalısın.';return}
+ button.disabled=true;message.textContent='Yorum gönderiliyor…';
+ const {error}=await db.from('comments').insert({film_id:window.currentFilmId,user_id:user.id,body});
+ if(error){message.textContent='Yorum gönderilemedi: '+error.message;button.disabled=false;return}
+ input.value='';message.textContent='Yorumun paylaşıldı.';button.disabled=false;await loadFilmComments();
+});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-delete-film-comment]');if(!b)return;
+ if(!confirm('Yorumunu silmek istiyor musun?'))return;
+ const {data:{user}}=await db.auth.getUser();if(!user)return;
+ const {error}=await db.from('comments').delete().eq('id',b.dataset.deleteFilmComment).eq('user_id',user.id);
+ if(error){alert('Yorum silinemedi: '+error.message);return}await loadFilmComments();
+});
+
+loadFilm().then(()=>{initWatchlistButton();connectVideoTracking();loadFilmComments()});
 </script>
 </body></html>
