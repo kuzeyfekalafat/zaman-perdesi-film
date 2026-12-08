@@ -60,6 +60,7 @@ window.setMemberMode('login');
 const SUPABASE_URL='https://dvfrptazyklbxnsxangv.supabase.co';
 const SUPABASE_KEY='sb_publishable_qjS-DPiB9vkkzn95IHooVA_duJjZytI';
 const $=id=>document.getElementById(id);
+ const forceAuthView=new URLSearchParams(location.search).get('mode')==='auth';
 let client=null,mode=window.memberMode||'login',currentAvatarUrl='';
 window.addEventListener('member-mode-change', event => { mode=event.detail; clear('authMsg'); });
 function show(id){$(id).classList.remove('hidden')}
@@ -115,7 +116,7 @@ try{
  const mod=await import('https://esm.sh/@supabase/supabase-js@2');
  client=mod.createClient(SUPABASE_URL,SUPABASE_KEY);
  client.auth.onAuthStateChange((event,session)=>{if(session?.user&&event==='SIGNED_IN')loadProfile(session.user)});
- const {data}=await client.auth.getSession();if(data.session?.user)await loadProfile(data.session.user);
+ const {data}=await client.auth.getSession();if(data.session?.user&&!forceAuthView)await loadProfile(data.session.user);else{show('authPanel');hide('profilePanel');}
 }catch(err){msg('authMsg','Üyelik servisine bağlanılamadı: '+(err.message||'Bağlantı hatası'))}
 })();
 </script>
