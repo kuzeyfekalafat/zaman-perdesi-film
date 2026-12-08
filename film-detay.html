@@ -75,11 +75,58 @@ async function loadFilm(){
  const movie=videoBlock(m.movieUrl,'UZUN METRAJ FİLM','movie');
  const external=(url,label)=>{const u=val(url);return /^https:\/\//i.test(u)?'<a class="btn secondary" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':''};
  root.className='';
- root.innerHTML='<section class="hero"><div class="poster-column">'+poster+theme+'</div><div class="hero-copy"><div class="kicker">'+esc(status)+' · ZAMAN PERDESİ EVRENİ</div><h1>'+esc(data.title)+'</h1>'+(val(m.slogan)?'<p class="slogan">'+esc(m.slogan)+'</p>':'')+'<div class="pills">'+tags+'</div><div class="actions">'+external(m.trailerUrl,'FRAGMANI İZLE')+external(m.movieUrl,'FİLMİ İZLE')+'</div></div>'+synopsis+'</section>'+
+ root.innerHTML='<section class="hero"><div class="poster-column">'+poster+theme+'</div><div class="hero-copy"><div class="kicker">'+esc(status)+' · ZAMAN PERDESİ EVRENİ</div><h1>'+esc(data.title)+'</h1>'+(val(m.slogan)?'<p class="slogan">'+esc(m.slogan)+'</p>':'')+'<div class="pills">'+tags+'</div><div class="actions"><button class="btn secondary" id="watchlist-toggle" type="button">İZLEME LİSTEME EKLE</button>'+external(m.trailerUrl,'FRAGMANI İZLE')+external(m.movieUrl,'FİLMİ İZLE')+'</div></div>'+synopsis+'</section>'+
 
  (credits?'<section class="section"><details class="act detail-accordion"><summary>YAPIM VE EKİP KÜNYESİ</summary><div class="credits">'+credits+'</div></details></section>':'')+
  (acts?'<section class="section"><h2><small>HİKÂYE YAPISI</small>3 perde uzun akış</h2>'+acts+'</section>':'')+
  (trailer||movie?'<section class="section"><h2><small>VİDEO ARŞİVİ</small>Fragman ve film</h2>'+trailer+movie+'</section>':'');
+}
+async function initWatchlistButton(){
+ const button=document.getElementById('watchlist-toggle');
+ if(!button||!window.currentFilmId)return;
+ button.disabled=true;
+ button.textContent='KONTROL EDİLİYOR…';
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError){button.disabled=false;button.textContent='İZLEME LİSTEME EKLE';return}
+ if(!user){
+  button.disabled=false;
+  button.textContent='İZLEME LİSTEME EKLE';
+  button.addEventListener('click',()=>alert('İzleme listeni kullanmak için önce hesabına giriş yapmalısın.'));
+  return;
+ }
+ const loadSaved=async()=>{
+  const {data,error}=await db.from('watchlist').select('film_id').eq('user_id',user.id).eq('film_id',window.currentFilmId).maybeSingle();
+  if(error)throw error;
+  return !!data;
+ };
+ let saved=false;
+ try{saved=await loadSaved()}catch(error){
+  console.warn('İzleme listesi kontrol edilemedi:',error.message);
+  button.textContent='TEKRAR DENE';
+  button.disabled=false;
+  return;
+ }
+ const paint=()=>{button.textContent=saved?'✓ İZLEME LİSTEMDE · ÇIKAR':'＋ İZLEME LİSTEME EKLE';button.disabled=false};
+ paint();
+ button.addEventListener('click',async()=>{
+  button.disabled=true;
+  try{
+   if(saved){
+    const {error}=await db.from('watchlist').delete().eq('user_id',user.id).eq('film_id',window.currentFilmId);
+    if(error)throw error;
+    saved=false;
+   }else{
+    const {error}=await db.from('watchlist').insert({user_id:user.id,film_id:window.currentFilmId});
+    if(error)throw error;
+    saved=true;
+   }
+   paint();
+  }catch(error){
+   console.error('İzleme listesi güncellenemedi:',error);
+   alert('İşlem tamamlanamadı. Lütfen tekrar dene.');
+   paint();
+  }
+ });
 }
 async function saveWatchHistory(completed=false){
  const {data:{user}}=await db.auth.getUser();
@@ -113,6 +160,6 @@ function connectVideoTracking(){
   document.head.appendChild(script);
  }
 }
-loadFilm().then(connectVideoTracking);
+loadFilm().then(()=>{initWatchlistButton();connectVideoTracking()});
 </script>
 </body></html>
