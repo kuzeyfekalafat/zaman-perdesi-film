@@ -128,27 +128,96 @@ async function initWatchlistButton(){
   }
  });
 }
-async function saveWatchHistory(completed=false){
- const {data:{user}}=await db.auth.getUser();
- if(!user||!window.currentFilmId)return;
+let watchProgress = {
+ userId:null, completed:false, watchedSeconds:0,
+ lastPositionSeconds:0, durationSeconds:0, lastSavedAt:0
+};
+async function saveWatchHistory(forceCompleted=false){
+ if(!watchProgress.userId||!window.currentFilmId)return;
+ if(watchProgress.watchedSeconds<56&&!watchProgress.completed&&!forceCompleted)return;
+ const completed=watchProgress.completed||forceCompleted;
  const {error}=await db.from('watch_history').upsert({
-  user_id:user.id,film_id:window.currentFilmId,
-  watched_at:new Date().toISOString(),completed
+  user_id:watchProgress.userId,
+  film_id:window.currentFilmId,
+  watched_at:new Date().toISOString(),
+  completed,
+  watched_seconds:Math.floor(watchProgress.watchedSeconds),
+  last_position_seconds:Math.floor(watchProgress.lastPositionSeconds),
+  duration_seconds:watchProgress.durationSeconds||null
  },{onConflict:'user_id,film_id'});
  if(error)console.warn('İzleme geçmişi kaydedilemedi:',error.message);
+ else{watchProgress.completed=completed;watchProgress.lastSavedAt=Date.now()}
 }
-function connectVideoTracking(){
+async function connectVideoTracking(){
  const frames=[...document.querySelectorAll('iframe[data-video-kind]')];
  if(!frames.length)return;
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError||!user)return;
+ watchProgress.userId=user.id;
+ const {data:history,error}=await db.from('watch_history')
+  .select('completed,watched_seconds,last_position_seconds,duration_seconds')
+  .eq('user_id',user.id).eq('film_id',window.currentFilmId).maybeSingle();
+ if(error)console.warn('İzleme ilerlemesi alınamadı:',error.message);
+ if(history){
+  watchProgress.completed=!!history.completed;
+  watchProgress.watchedSeconds=Number(history.watched_seconds)||0;
+  watchProgress.lastPositionSeconds=Number(history.last_position_seconds)||0;
+  watchProgress.durationSeconds=Number(history.duration_seconds)||0;
+ }
  const setup=()=>{
   if(!window.YT||!YT.Player)return;
   frames.forEach(frame=>{
    if(frame.dataset.trackingReady==='1')return;
    frame.dataset.trackingReady='1';
-   new YT.Player(frame,{events:{onStateChange:event=>{
-    if(event.data===YT.PlayerState.PLAYING)saveWatchHistory(false);
-    if(event.data===YT.PlayerState.ENDED&&frame.dataset.videoKind==='movie')saveWatchHistory(true);
-   }}});
+   let previousTime=null;
+   let player=null;
+   let poll=null;
+   player=new YT.Player(frame,{events:{
+    onReady:event=>{
+     const actualDuration=Math.floor(event.target.getDuration()||0);
+     if(actualDuration>0)watchProgress.durationSeconds=actualDuration;
+     const resumeAt=watchProgress.lastPositionSeconds;
+     if(frame.dataset.videoKind==='movie'&&!watchProgress.completed&&resumeAt>5&&(!actualDuration||resumeAt<actualDuration-10)){
+      event.target.seekTo(resumeAt,true);
+     }
+     previousTime=event.target.getCurrentTime()||0;
+     if(poll)clearInterval(poll);
+     poll=setInterval(()=>{
+      if(!player||player.getPlayerState()!==YT.PlayerState.PLAYING)return;
+      const current=player.getCurrentTime()||0;
+      const delta=current-(previousTime??current);
+      // Büyük zaman sıçramaları ileri/geri sarma kabul edilir; izlenmiş süreye eklenmez.
+      if(delta>0&&delta<=1.8)watchProgress.watchedSeconds+=delta;
+      previousTime=current;
+      watchProgress.lastPositionSeconds=Math.max(0,current);
+      const duration=Math.floor(player.getDuration()||0);
+      if(duration>0)watchProgress.durationSeconds=duration;
+      if(Date.now()-watchProgress.lastSavedAt>=10000)saveWatchHistory(false);
+     },1000);
+    },
+    onStateChange:event=>{
+     if(event.data===YT.PlayerState.PLAYING){
+      previousTime=player.getCurrentTime()||0;
+     }
+     if(event.data===YT.PlayerState.PAUSED){
+      if(player){watchProgress.lastPositionSeconds=Math.max(0,player.getCurrentTime()||0);saveWatchHistory(false)}
+     }
+     if(event.data===YT.PlayerState.ENDED&&frame.dataset.videoKind==='movie'){
+      const duration=Math.floor(player.getDuration()||watchProgress.durationSeconds||0);
+      if(duration>0)watchProgress.durationSeconds=duration;
+      // Sona sarma tek başına tamamlandı sayılmaz: gerçek oynatılan toplam süre filmin
+      // neredeyse tamamına ulaşmış olmalı.
+      const genuinelyWatched=duration>0&&watchProgress.watchedSeconds>=duration-30;
+      if(genuinelyWatched){
+       watchProgress.lastPositionSeconds=duration;
+       saveWatchHistory(true);
+      }else{
+       watchProgress.lastPositionSeconds=Math.max(0,player.getCurrentTime()||0);
+       saveWatchHistory(false);
+      }
+     }
+    }
+   }});
   });
  };
  if(window.YT&&window.YT.Player){setup();return}
