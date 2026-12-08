@@ -130,7 +130,7 @@ async function initWatchlistButton(){
 }
 let watchProgress = {
  userId:null, completed:false, watchedSeconds:0,
- lastPositionSeconds:0, durationSeconds:0, lastSavedAt:0
+ lastPositionSeconds:0, durationSeconds:0, lastSavedAt:0, lastSampleAt:0
 };
 async function saveWatchHistory(forceCompleted=false){
  if(!watchProgress.userId||!window.currentFilmId)return;
@@ -181,14 +181,20 @@ async function connectVideoTracking(){
       event.target.seekTo(resumeAt,true);
      }
      previousTime=event.target.getCurrentTime()||0;
+     watchProgress.lastSampleAt=Date.now();
      if(poll)clearInterval(poll);
      poll=setInterval(()=>{
       if(frame.dataset.videoKind!=='movie'||!player||player.getPlayerState()!==YT.PlayerState.PLAYING)return;
       const current=player.getCurrentTime()||0;
+      const now=Date.now();
+      const elapsed=Math.max(0,(now-(watchProgress.lastSampleAt||now))/1000);
       const delta=current-(previousTime??current);
-      // Büyük zaman sıçramaları ileri/geri sarma kabul edilir; izlenmiş süreye eklenmez.
-      if(delta>0&&delta<=1.8)watchProgress.watchedSeconds+=delta;
+      // Yalnızca gerçek oynatma akışıyla uyumlu küçük ilerlemeleri say.
+      // Mobil tarayıcı zamanlayıcısı gecikse bile küçük gecikmeleri tolere et;
+      // ileri/geri sarma sıçramalarını izlenmiş süreye ekleme.
+      if(delta>0&&delta<=elapsed+1.5)watchProgress.watchedSeconds+=Math.min(delta,elapsed+1.5);
       previousTime=current;
+      watchProgress.lastSampleAt=now;
       watchProgress.lastPositionSeconds=Math.max(0,current);
       const duration=Math.floor(player.getDuration()||0);
       if(duration>0)watchProgress.durationSeconds=duration;
@@ -199,6 +205,7 @@ async function connectVideoTracking(){
      if(frame.dataset.videoKind!=='movie')return;
      if(event.data===YT.PlayerState.PLAYING){
       previousTime=player.getCurrentTime()||0;
+      watchProgress.lastSampleAt=Date.now();
      }
      if(event.data===YT.PlayerState.PAUSED){
       if(player){watchProgress.lastPositionSeconds=Math.max(0,player.getCurrentTime()||0);saveWatchHistory(false)}
@@ -208,7 +215,7 @@ async function connectVideoTracking(){
       if(duration>0)watchProgress.durationSeconds=duration;
       // Sona sarma tek başına tamamlandı sayılmaz: gerçek oynatılan toplam süre filmin
       // neredeyse tamamına ulaşmış olmalı.
-      const genuinelyWatched=duration>0&&watchProgress.watchedSeconds>=duration-30;
+      const genuinelyWatched=duration>0&&watchProgress.watchedSeconds>=duration*0.9;
       if(genuinelyWatched){
        watchProgress.lastPositionSeconds=duration;
        saveWatchHistory(true);
