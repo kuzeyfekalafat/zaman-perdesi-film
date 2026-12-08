@@ -28,7 +28,7 @@ const filmCard=(row,kind)=>{const f=row.films||row.film||{};const historyLabel=k
 try{
  if(tab==='watchlist'||tab==='history'||tab==='ratings'||tab==='comments'){
   const cfg={watchlist:['watchlist','created_at'],history:['watch_history','watched_at'],ratings:['ratings','updated_at'],comments:['comments','created_at']}[tab];
-  const cols=tab==='comments'?'id,film_id,body,created_at,films(title,slug,poster_path,status)':tab==='ratings'?'film_id,rating,updated_at,films(title,slug,poster_path,status)':'film_id,'+cfg[1]+',films(title,slug,poster_path,status)';
+  const cols=tab==='comments'?'id,film_id,body,created_at,films(title,slug,poster_path,status)':tab==='ratings'?'film_id,rating,updated_at,films(title,slug,poster_path,status)':tab==='history'?'film_id,watched_at,completed,films(title,slug,poster_path,status)':'film_id,'+cfg[1]+',films(title,slug,poster_path,status)';
   const {data,error}=await db.from(cfg[0]).select(cols).eq('user_id',user.id).order(cfg[1],{ascending:false});
   if(error)throw error;
   root.innerHTML=data?.length?'<div class="list">'+data.map(x=>filmCard(x,tab)).join('')+'</div>':'<div class="empty">Bu bölümde henüz kayıt yok.</div>';
