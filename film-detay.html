@@ -183,7 +183,7 @@ async function connectVideoTracking(){
      previousTime=event.target.getCurrentTime()||0;
      if(poll)clearInterval(poll);
      poll=setInterval(()=>{
-      if(!player||player.getPlayerState()!==YT.PlayerState.PLAYING)return;
+      if(frame.dataset.videoKind!=='movie'||!player||player.getPlayerState()!==YT.PlayerState.PLAYING)return;
       const current=player.getCurrentTime()||0;
       const delta=current-(previousTime??current);
       // Büyük zaman sıçramaları ileri/geri sarma kabul edilir; izlenmiş süreye eklenmez.
@@ -196,6 +196,7 @@ async function connectVideoTracking(){
      },1000);
     },
     onStateChange:event=>{
+     if(frame.dataset.videoKind!=='movie')return;
      if(event.data===YT.PlayerState.PLAYING){
       previousTime=player.getCurrentTime()||0;
      }
