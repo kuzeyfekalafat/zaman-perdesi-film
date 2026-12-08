@@ -291,22 +291,8 @@ document.addEventListener('click',async e=>{
   if(findError){alert('Beğeni kontrol edilemedi.');like.disabled=false;return}
   const result=existing?await db.from('comment_likes').delete().eq('id',existing.id):await db.from('comment_likes').insert({comment_id:commentId,user_id:user.id});
   if(result.error){alert('Beğeni kaydedilemedi: '+result.error.message);like.disabled=false;return}
-  if(!existing){
-   try{
-    const {data:comment,error:commentError}=await db.from('comments').select('user_id,film_id').eq('id',commentId).single();
-    if(commentError)throw commentError;
-    if(comment?.user_id&&comment.user_id!==user.id){
-     const {data:film,error:filmError}=await db.from('films').select('title').eq('id',comment.film_id).single();
-     if(filmError)throw filmError;
-     const {error:notificationError}=await db.from('member_notifications').insert({
-      user_id:comment.user_id,
-      title:'Yorumun beğenildi',
-      body:(film?.title||'Bir film')+' hakkındaki yorumun beğenildi.'
-     });
-     if(notificationError)throw notificationError;
-    }
-   }catch(notificationError){console.warn('Beğeni bildirimi oluşturulamadı:',notificationError);alert('Beğeni kaydedildi ancak bildirim oluşturulamadı.')}
-  }
+  // Beğeni bildirimi veritabanındaki on_comment_like_created_notify_author tetikleyicisiyle oluşturulur.
+  // İstemciden ayrıca member_notifications INSERT yapmak RLS nedeniyle hataya yol açıyordu.
   await loadFilmComments();return;
  }
  const toggle=e.target.closest('[data-reply-toggle]');
