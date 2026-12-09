@@ -57,9 +57,19 @@ async function loadPublicFilms(){
  const genreRoot=document.getElementById('genreResults');
  if(genreRoot){
   const selectedGenre=new URLSearchParams(location.search).get('genre')||'';
-  const normalizeGenre=value=>String(value||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  const normalizeGenre=value=>String(value||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
   const wanted=normalizeGenre(selectedGenre);
-  const matches=films.filter(f=>String(f.metadata?.genres||'').split(',').some(g=>normalizeGenre(g)===wanted));
+  const genreSection=genreRoot.closest('.genre-panel');
+  const landingSection=document.getElementById('filmler');
+  if(selectedGenre){
+   if(landingSection)landingSection.hidden=true;
+   if(genreSection)genreSection.classList.add('genre-filter-active');
+  }
+  const matches=films.filter(f=>{
+   const raw=f.metadata?.genres??f.metadata?.genre??f.metadata?.categories??'';
+   const genres=Array.isArray(raw)?raw:String(raw).split(',');
+   return genres.some(g=>normalizeGenre(g)===wanted);
+  });
   const title=document.getElementById('genreTitle');
   const count=document.getElementById('genreCount');
   if(title)title.textContent=selectedGenre||'Tüm Filmler';
