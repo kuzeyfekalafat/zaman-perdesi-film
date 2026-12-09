@@ -31,7 +31,7 @@ async function toggleFavorite(button){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.favorite-toggle');if(b){e.preventDefault();e.stopPropagation();toggleFavorite(b)}});
 async function loadPublicFilms(){
- const {data,error}=await publicDb.from('films').select('id,title,slug,synopsis,poster_path,release_date,is_published,status,is_featured,sort_order').order('sort_order',{ascending:true}).order('release_date',{ascending:true});
+ const {data,error}=await publicDb.from('films').select('id,title,slug,synopsis,poster_path,release_date,is_published,status,is_featured,sort_order,metadata').order('sort_order',{ascending:true}).order('release_date',{ascending:true});
  if(error){console.error('Film arşivi yüklenemedi:',error.message);return}
  const films=data||[];
  const {data:ratingRows,error:ratingError}=await publicDb.from('film_rating_stats_public').select('film_id,average_rating,total_ratings');
@@ -53,5 +53,18 @@ async function loadPublicFilms(){
  fill('archiveGrid',published,'Yayınlanmış film arşivi henüz boş.');
  fill('upcomingArchiveGrid',upcoming,'Yakında film arşivi henüz boş.');
  await refreshFavoriteState();
+
+ const genreRoot=document.getElementById('genreResults');
+ if(genreRoot){
+  const selectedGenre=new URLSearchParams(location.search).get('genre')||'';
+  const normalizeGenre=value=>String(value||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  const wanted=normalizeGenre(selectedGenre);
+  const matches=films.filter(f=>String(f.metadata?.genres||'').split(',').some(g=>normalizeGenre(g)===wanted));
+  const title=document.getElementById('genreTitle');
+  const count=document.getElementById('genreCount');
+  if(title)title.textContent=selectedGenre||'Tüm Filmler';
+  if(count)count.textContent=matches.length+' film bulundu';
+  genreRoot.innerHTML=matches.length?matches.map(card).join(''):'<div class="empty-film">Bu türde henüz film bulunmuyor.</div>';
+ }
 }
 loadPublicFilms();
