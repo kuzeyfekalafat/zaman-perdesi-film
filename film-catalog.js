@@ -34,7 +34,7 @@ async function loadPublicFilms(){
  const {data,error}=await publicDb.from('films').select('id,title,slug,synopsis,poster_path,release_date,is_published,status,is_featured,sort_order').order('sort_order',{ascending:true}).order('release_date',{ascending:true});
  if(error){console.error('Film arşivi yüklenemedi:',error.message);return}
  const films=data||[];
- const {data:ratingRows,error:ratingError}=await publicDb.from('film_rating_stats').select('film_id,average_rating,total_ratings');
+ const {data:ratingRows,error:ratingError}=await publicDb.rpc('get_film_rating_stats');
  const ratingByFilm=new Map();
  if(ratingError)console.error('Film puanları alınamadı:',ratingError.message);
  else (ratingRows||[]).forEach(row=>ratingByFilm.set(String(row.film_id),row));
