@@ -28,6 +28,8 @@ h1{font:500 clamp(38px,6vw,68px)/1.02 Georgia,serif;margin:15px 0 18px}
 .credits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.credit{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid #242832}.credit span{color:var(--muted);font-size:11px;letter-spacing:.08em}.credit strong{text-align:right;font-size:13px;font-weight:500;line-height:1.5}
 .act{margin:12px 0;background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--gold)}.act summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 20px;cursor:pointer;list-style:none;color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:.14em}.act summary::-webkit-details-marker{display:none}.act summary:after{content:'+';font-size:20px;font-weight:400;color:var(--gold)}.act[open] summary:after{content:'−'}.act p{padding:0 20px 20px;color:#c8c9ce;line-height:1.85;white-space:pre-line;margin:0}.act summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}@media(max-width:700px){.act summary{padding:16px;font-size:10px}.act p{padding:0 16px 16px;font-size:13px;line-height:1.75}}
 .video{position:relative;width:100%;aspect-ratio:16/9;background:#11131a;border:1px solid var(--line);margin:12px 0 22px}.video iframe{width:100%;height:100%;border:0}.video-title{color:var(--muted);font-size:11px;letter-spacing:.14em;margin:20px 0 10px}
+
+.rating-panel{padding:22px;background:linear-gradient(135deg,#17150f,#11131a 62%);border:1px solid #6c5935;border-radius:12px;display:grid;gap:14px}.rating-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.rating-score{font:500 34px Georgia;color:var(--gold)}.rating-meta{color:var(--muted);font-size:12px}.rating-stars{display:flex;gap:7px;flex-wrap:wrap}.rating-star{width:44px;height:44px;border:1px solid #5a4b30;border-radius:8px;background:#0b0d13;color:#777;font-size:25px;cursor:pointer}.rating-star.active,.rating-star:hover{color:var(--gold);border-color:var(--gold)}.rating-star:disabled{opacity:.5;cursor:wait}.rating-message{min-height:18px;color:var(--muted);font-size:12px}.rating-login{color:var(--gold);text-decoration:underline}
 footer{padding:24px 0;border-top:1px solid var(--line);color:#888b94;font-size:10px;letter-spacing:.08em;line-height:1.8}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:700px){header{height:66px}.hero{display:grid;grid-template-columns:minmax(112px,38%) 1fr;gap:18px;padding:10px 0 30px;align-items:start}.hero h1{font-size:28px;line-height:1.08;margin:8px 0 12px}.slogan{font-size:15px;margin-bottom:10px}.synopsis{font-size:14px;line-height:1.75}.hero .poster{width:100%;height:auto;aspect-ratio:2/3;margin:0}.film-theme{margin-top:12px;padding:12px}.film-theme p{font-size:12px;line-height:1.65}.synopsis-full{grid-column:1/-1;display:block;padding:18px 0 28px}.synopsis-accordion summary{padding:16px;font-size:10px}.synopsis-accordion .synopsis{padding:0 16px 16px;font-size:14px;line-height:1.8}.pills{gap:6px;margin:12px 0}.pill{font-size:9px;padding:6px 8px}.actions{gap:7px;margin-top:14px}.btn{font-size:9px;padding:11px 10px}.credits{grid-template-columns:1fr}.credit{padding:13px 0}.section{padding:26px 0}.section h2{font-size:25px}.act{padding:16px}.act p{font-size:13px}}
 </style>
@@ -53,6 +55,7 @@ async function loadFilm(){
  const {data,error}=await db.from('films').select('*').eq('slug',slug).maybeSingle();
  if(error||!data){root.textContent='Bu film bulunamadı veya henüz herkese açık değil.';return}
  window.currentFilmId=data.id;
+ window.currentFilmStatus=data.status||(data.is_published?'Yayında':'Yakında');
  const m=data.metadata||{};
  const status=data.status||(data.is_published?'Yayında':'Yakında');
  const poster=data.poster_path?'<img class="poster" src="'+esc(data.poster_path)+'" alt="'+esc(data.title)+' afişi">':'<div class="poster"></div>';
@@ -77,10 +80,25 @@ async function loadFilm(){
  root.className='';
  root.innerHTML='<section class="hero"><div class="poster-column">'+poster+theme+'</div><div class="hero-copy"><div class="kicker">'+esc(status)+' · ZAMAN PERDESİ EVRENİ</div><h1>'+esc(data.title)+'</h1>'+(val(m.slogan)?'<p class="slogan">'+esc(m.slogan)+'</p>':'')+'<div class="pills">'+tags+'</div><div class="actions"><button class="btn secondary" id="watchlist-toggle" type="button">İZLEME LİSTEME EKLE</button>'+external(m.trailerUrl,'FRAGMANI İZLE')+external(m.movieUrl,'FİLMİ İZLE')+'</div></div>'+synopsis+'</section>'+
 
+ '<section class="section" id="film-rating"><h2><small>SİNEMASEVER PUANLARI</small>Bu filme puan ver</h2><div class="rating-panel"><div class="rating-top"><div><div class="rating-score" id="rating-average">— / 5</div><div class="rating-meta" id="rating-count">Henüz puan yok</div></div><div class="rating-meta" id="my-rating-label">Puanın yükleniyor…</div></div><div class="rating-stars" id="rating-stars" aria-label="1 ile 5 arasında puan ver"></div><div class="rating-message" id="rating-message" aria-live="polite"></div></div></section>' +
  (credits?'<section class="section"><details class="act detail-accordion"><summary>YAPIM VE EKİP KÜNYESİ</summary><div class="credits">'+credits+'</div></details></section>':'')+
  (acts?'<section class="section"><h2><small>HİKÂYE YAPISI</small>3 perde uzun akış</h2>'+acts+'</section>':'')+
  (trailer||movie?'<section class="section"><h2><small>VİDEO ARŞİVİ</small>Fragman ve film</h2>'+trailer+movie+'</section>':'')+
  '<section class="section" id="film-sohbeti"><h2><small>TOPLULUK</small>Film Sohbeti</h2><p style="color:var(--muted);line-height:1.7">Bu film hakkındaki düşüncelerini paylaş, diğer sinemaseverlerin yorumlarına katıl.</p><div id="film-comment-auth" class="state" style="padding:18px;margin:14px 0">Yorumlar yükleniyor…</div><div id="film-comments"></div><form id="film-comment-form" style="display:none;margin:18px 0;padding:18px;background:var(--panel);border:1px solid var(--line)"><label for="film-comment-body" style="display:block;color:var(--gold);font-size:10px;letter-spacing:.16em;margin-bottom:10px">YORUMUN</label><textarea id="film-comment-body" maxlength="2000" required placeholder="Film hakkında ne düşünüyorsun?" style="width:100%;min-height:110px;padding:13px;background:#080c13;border:1px solid #343946;color:var(--white);font:14px Arial;resize:vertical"></textarea><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap"><small style="color:var(--muted)">En fazla 2000 karakter</small><button class="btn" id="film-comment-submit" type="submit">YORUMU PAYLAŞ</button></div><p id="film-comment-message" style="color:var(--muted);font-size:12px"></p></form></section>';
+}
+async function initFilmRating(){
+ const section=document.getElementById('film-rating'),stars=document.getElementById('rating-stars');
+ const average=document.getElementById('rating-average'),count=document.getElementById('rating-count');
+ const mine=document.getElementById('my-rating-label'),message=document.getElementById('rating-message');
+ if(!section||!window.currentFilmId)return;
+ if(String(window.currentFilmStatus||'').toLocaleLowerCase('tr')!=='yayında'){section.style.display='none';return}
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError){message.textContent='Hesap bilgisi alınamadı. Puanlama şu anda kullanılamıyor.';return}
+ const renderStars=(selected=0,disabled=false)=>{stars.innerHTML=[1,2,3,4,5].map(n=>'<button type="button" class="rating-star '+(n<=selected?'active':'')+'" data-rating="'+n+'" aria-label="'+n+' yıldız" '+(disabled?'disabled':'')+'>★</button>').join('')};
+ const loadStats=async()=>{const {data,error}=await db.from('film_rating_stats').select('average_rating,total_ratings').eq('film_id',window.currentFilmId).maybeSingle();if(error)throw error;average.textContent=data?Number(data.average_rating).toFixed(1).replace('.',',')+' / 5':'— / 5';count.textContent=data?Number(data.total_ratings)+' değerlendirme':'Henüz puan yok'};
+ let myRating=0;
+ try{await loadStats();if(user){const {data,error}=await db.from('ratings').select('rating').eq('user_id',user.id).eq('film_id',window.currentFilmId).maybeSingle();if(error)throw error;myRating=Number(data?.rating)||0;mine.textContent=myRating?'Senin puanın: '+myRating+'/5':'Henüz puan vermedin';renderStars(myRating)}else{mine.innerHTML='<a class="rating-login" href="uye.html?mode=auth">Puan vermek için giriş yap</a>';renderStars(0,true)}}catch(error){console.warn('Film puanları yüklenemedi:',error);message.textContent='Puanlar şu anda yüklenemedi. Daha sonra tekrar deneyebilirsin.';renderStars(myRating,true)}
+ stars.addEventListener('click',async e=>{const button=e.target.closest('[data-rating]');if(!button)return;if(!user){message.innerHTML='Puan vermek için <a class="rating-login" href="uye.html?mode=auth">giriş yapmalısın</a>.';return}const value=Number(button.dataset.rating);if(value<1||value>5)return;renderStars(myRating,true);message.textContent='Puanın kaydediliyor…';const {error}=await db.from('ratings').upsert({user_id:user.id,film_id:window.currentFilmId,rating:value,updated_at:new Date().toISOString()},{onConflict:'user_id,film_id'});if(error){message.textContent='Puan kaydedilemedi. Lütfen tekrar dene.';renderStars(myRating);return}myRating=value;mine.textContent='Senin puanın: '+myRating+'/5';message.textContent='Puanın kaydedildi. İstediğin zaman değiştirebilirsin.';renderStars(myRating);try{await loadStats()}catch(err){console.warn('Puan özeti yenilenemedi:',err)}});
 }
 async function initWatchlistButton(){
  const button=document.getElementById('watchlist-toggle');
@@ -323,6 +341,6 @@ document.addEventListener('click',async e=>{
  if(error){alert('Yorum silinemedi: '+error.message);return}await loadFilmComments();
 });
 
-loadFilm().then(()=>{initWatchlistButton();connectVideoTracking();loadFilmComments()});
+loadFilm().then(()=>{initWatchlistButton();initFilmRating();connectVideoTracking();loadFilmComments()});
 </script>
 </body></html>
