@@ -61,7 +61,8 @@ async function loadFilm(){
  const poster=data.poster_path?'<img class="poster" src="'+esc(data.poster_path)+'" alt="'+esc(data.title)+' afişi">':'<div class="poster"></div>';
  const theme=val(m.theme)?'<div class="film-theme"><label>FİLM TEMASI</label><p>'+esc(m.theme)+'</p></div>':'';
  const synopsis=val(data.synopsis)?'<section class="synopsis-full"><details class="synopsis-accordion"><summary>FİLM KONUSU</summary><p class="synopsis">'+esc(data.synopsis)+'</p></details></section>':'';
- const tags=[m.genres,m.year,m.duration?m.duration+' dakika':'',m.country,m.language].filter(Boolean).map(x=>'<span class="pill">'+esc(x)+'</span>').join('');
+ const genreTags=val(m.genres).split(',').map(x=>x.trim()).filter(Boolean).map(g=>'<a class="pill genre-pill" href="filmler.html?genre='+encodeURIComponent(g)+'">'+esc(g)+'</a>').join('');
+  const tags=[genreTags,m.year,m.duration?m.duration+' dakika':'',m.country,m.language].filter(Boolean).join('');
  const credits=[
   credit('YAPIM MARKASI',m.productionBrand||'ZAMAN PERDESİ FİLM'),
   credit('YAPIM ŞİRKETİ',m.productionCompany||'ZAMAN PERDESİ PRODÜKSİYON'),
