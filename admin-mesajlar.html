@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d"><title>İletişim Mesajları | Zaman Perdesi</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<style>
+:root{--bg:#08090d;--panel:#12151d;--line:#292e39;--gold:#c9a45d;--text:#f4f1e9;--muted:#a7a9b2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Arial,sans-serif}.wrap{width:min(1000px,calc(100% - 30px));margin:auto}.top{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.top strong{color:var(--gold);letter-spacing:.12em}.top a{color:var(--muted);text-decoration:none;font-size:12px}.main{padding:30px 0 70px}h1{font:34px Georgia;margin:0 0 8px}.muted{color:var(--muted);line-height:1.6}.list{display:grid;gap:13px;margin-top:24px}.item{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:10px}.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.item h2{font:21px Georgia;margin:14px 0 8px}.email{color:#d7bd7d}.message{white-space:pre-wrap;line-height:1.7;color:#d2d3d8;margin:14px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{background:#202633;border:1px solid #465064;color:#eee;padding:9px 12px;border-radius:6px}.actions button.active{border-color:var(--gold);color:var(--gold)}.notice{margin-top:18px;color:#cbd6e4;line-height:1.6}
+</style></head><body><header class="top wrap"><strong>ZAMAN PERDESİ · MESAJLAR</strong><a href="admin.html">← Yönetim paneli</a></header>
+<main class="wrap main"><h1>İletişim Kutusu</h1><p class="muted">Ziyaretçilerin gönderdiği mesajlar yalnızca yönetici hesabında görüntülenir.</p><div id="status" class="notice">Yönetici oturumu kontrol ediliyor…</div><div id="list" class="list"></div></main>
+<script>
+const db=window.supabase.createClient('https://dvfrptazyklbxnsxangv.supabase.co','sb_publishable_qjS-DPiB9vkkzn95IHooVA_duJjZytI');
+const ADMIN='zamanperdesifilm@gmail.com';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session||session.user.email?.toLowerCase()!==ADMIN){document.getElementById('status').textContent='Bu sayfayı görüntülemek için yönetici hesabıyla giriş yapmalısın.';return}
+ document.getElementById('status').textContent='Mesajlar yükleniyor…';
+ const {data,error}=await db.from('contact_messages').select('*').order('created_at',{ascending:false});
+ if(error){document.getElementById('status').textContent='Mesajlar alınamadı: '+error.message;return}
+ document.getElementById('status').textContent=data.length?data.length+' mesaj bulundu.':'Henüz gönderilmiş mesaj yok.';
+ document.getElementById('list').innerHTML=data.map(m=>'<article class="item"><div class="meta"><span>'+esc(m.subject)+' · '+new Date(m.created_at).toLocaleString('tr-TR')+'</span><span>'+({'new':'Yeni','read':'Okundu','replied':'Yanıtlandı'}[m.status]||esc(m.status))+'</span></div><h2>'+esc(m.name)+'</h2><a class="email" href="mailto:'+encodeURIComponent(m.email)+'">'+esc(m.email)+'</a><p class="message">'+esc(m.message)+'</p><div class="actions"><button data-id="'+m.id+'" data-status="read" class="'+(m.status==='read'?'active':'')+'">Okundu</button><button data-id="'+m.id+'" data-status="replied" class="'+(m.status==='replied'?'active':'')+'">Yanıtlandı</button><a class="email" href="mailto:'+encodeURIComponent(m.email)+'?subject='+encodeURIComponent('Zaman Perdesi - '+m.subject)+'">E-posta ile yanıtla ↗</a></div></article>').join('');
+ document.querySelectorAll('button[data-id]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;const {error}=await db.from('contact_messages').update({status:b.dataset.status}).eq('id',b.dataset.id);if(error){alert('Durum güncellenemedi: '+error.message);b.disabled=false;return}await load()}));
+}
+db.auth.onAuthStateChange(()=>load());load();
+</script></body></html>
