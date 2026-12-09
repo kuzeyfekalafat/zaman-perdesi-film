@@ -17,7 +17,18 @@ header{height:76px;border-bottom:1px solid #ffffff18;background:#08090dcc;displa
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.social{min-height:83px;padding:14px;background:#090b10;border:1px solid #ffffff19;display:flex;flex-direction:column;justify-content:center;gap:7px;transition:.2s}.social:hover{border-color:var(--gold);transform:translateY(-2px)}.social b{font-size:12px;letter-spacing:.04em}.social span{font-size:11px;color:#b7b9c1;overflow-wrap:anywhere}.social em{font-style:normal;color:var(--gold);font-size:9px;letter-spacing:.12em;text-transform:uppercase}.social.disabled{opacity:.55;border-style:dashed}.note{margin:15px 0 0;color:#a7a9b2;font-size:11px;line-height:1.7}
 footer{border-top:1px solid #ffffff18;padding:24px 0;color:#858893;font-size:10px;letter-spacing:.1em}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:680px){.hero{padding:48px 0 28px}.group{padding:19px 15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.social{min-height:76px;padding:11px}.social b{font-size:11px}.social span{font-size:10px}.group-head{align-items:flex-start}.tag{font-size:8px;padding:6px 7px}}
-</style>
+
+/* SOSYAL MEDYA KARTLARI: kutusuz, ikonlu ve ferah satır düzeni */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.social{min-height:76px;padding:15px 4px;background:transparent;border:0;border-bottom:1px solid #ffffff18;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:15px;transition:color .2s,transform .2s}
+.social:hover{border-color:#c9a45d;background:transparent;transform:translateX(3px)}
+.social-icon{width:34px;min-width:34px;height:34px;display:grid;place-items:center;color:var(--gold);font-size:25px;font-weight:700;line-height:1}
+.social-copy{min-width:0;display:flex;flex-direction:column;gap:6px}
+.social-copy em{font-style:normal;color:var(--gold);font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.social-copy b{font-size:12px;letter-spacing:.02em;overflow-wrap:anywhere;word-break:break-word}
+.social.disabled{opacity:.55;border-bottom:1px dashed #ffffff25}
+@media(max-width:680px){.cards{grid-template-columns:1fr;gap:0}.social{min-height:68px;padding:12px 2px}.social-icon{width:32px;min-width:32px;font-size:24px}.social-copy b{font-size:12px}}
+\n</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html">ZAMAN PERDESİ<br>FİLM &amp; EVRENİ</a><a class="back" href="index.html">← ANA SAYFA</a></div></header>
@@ -48,7 +59,7 @@ footer{border-top:1px solid #ffffff18;padding:24px 0;color:#858893;font-size:10p
 <section class="group" aria-labelledby="universe"><div class="group-head"><div><div class="kicker">Bağlantılı hikâyeler</div><h2 id="universe">Zaman Perdesi Evreni</h2></div><span class="tag">RESMÎ HESAPLAR</span></div>
 <div class="cards">
 <a class="social" href="https://youtube.com/@ZamanPerdesiEvreni" target="_blank" rel="noopener"><em>YouTube</em><b>@ZamanPerdesiEvreni</b></a>
-<div class="social disabled"><em>Instagram</em><b>Hesap yakında açılacak</b></div>
+<div class="social disabled"><span class="social-icon" aria-hidden="true">◎</span><span class="social-copy"><em>Instagram</em><b>Hesap yakında açılacak</b></span></div>
 <a class="social" href="mailto:zamanperdesievreni@gmail.com"><em>E-posta</em><b>zamanperdesievreni@gmail.com</b></a>
 </div><p class="note">Zaman Perdesi Evreni Instagram hesabı açıldığında bağlantısı bu bölüme eklenecektir.</p></section>
 </div>
