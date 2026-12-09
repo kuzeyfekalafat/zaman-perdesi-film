@@ -34,9 +34,19 @@ async function loadPublicFilms(){
  const {data,error}=await publicDb.from('films').select('id,title,slug,synopsis,poster_path,release_date,is_published,status,is_featured,sort_order').order('sort_order',{ascending:true}).order('release_date',{ascending:true});
  if(error){console.error('Film arşivi yüklenemedi:',error.message);return}
  const films=data||[];
+ const {data:ratingRows,error:ratingError}=await publicDb.from('film_rating_stats').select('film_id,average_rating,total_ratings');
+ const ratingByFilm=new Map();
+ if(ratingError)console.error('Film puanları alınamadı:',ratingError.message);
+ else (ratingRows||[]).forEach(row=>ratingByFilm.set(String(row.film_id),row));
  const published=films.filter(f=>(f.status||(f.is_published?'Yayında':'Yakında'))==='Yayında');
  const upcoming=films.filter(f=>(f.status||(f.is_published?'Yayında':'Yakında'))==='Yakında');
- const card=f=>'<article class="film-card"><a class="film-card-link" href="film-detay.html?film='+encodeURIComponent(f.slug)+'" aria-label="'+escapeFilmText(f.title)+' film detaylarını aç"><div class="film-card-layout"><div class="film-poster">'+(f.poster_path?'<img src="'+escapeFilmText(f.poster_path)+'" alt="'+escapeFilmText(f.title)+' afişi">':'<div class="film-poster-empty">ZP</div>')+'</div></div></a><button class="favorite-toggle" type="button" data-film-id="'+escapeFilmText(f.id)+'" aria-label="'+escapeFilmText(f.title)+' filmini favorilere ekle" aria-pressed="false">♡</button></article>';
+ const card=f=>{
+  const rating=ratingByFilm.get(String(f.id));
+  const ratingBadge=rating&&Number(rating.total_ratings)>0
+   ? '<span class="film-rating-badge" aria-label="Ortalama puan '+escapeFilmText(Number(rating.average_rating).toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1}))+' / 5, '+escapeFilmText(rating.total_ratings)+' değerlendirme">★ '+escapeFilmText(Number(rating.average_rating).toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1}))+' <small>('+escapeFilmText(rating.total_ratings)+')</small></span>'
+   : '';
+  return '<article class="film-card"><a class="film-card-link" href="film-detay.html?film='+encodeURIComponent(f.slug)+'" aria-label="'+escapeFilmText(f.title)+' film detaylarını aç"><div class="film-card-layout"><div class="film-poster">'+(f.poster_path?'<img src="'+escapeFilmText(f.poster_path)+'" alt="'+escapeFilmText(f.title)+' afişi">':'<div class="film-poster-empty">ZP</div>')+ratingBadge+'</div></div></a><button class="favorite-toggle" type="button" data-film-id="'+escapeFilmText(f.id)+'" aria-label="'+escapeFilmText(f.title)+' filmini favorilere ekle" aria-pressed="false">♡</button></article>';
+ };
  const fill=(id,list,empty)=>{const el=document.getElementById(id);if(el)el.innerHTML=list.length?list.map(card).join(''):'<div class="empty-film">'+empty+'</div>'};
  fill('featuredRail',published.filter(f=>f.is_featured),'Öne çıkan yayındaki film henüz eklenmedi.');
  fill('upcomingRail',upcoming.filter(f=>f.is_featured),'Yakında duyurulacak öne çıkan film bulunmuyor.');
