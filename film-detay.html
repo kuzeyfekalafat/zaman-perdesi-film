@@ -91,7 +91,7 @@ async function initFilmRating(){
  const average=document.getElementById('rating-average'),count=document.getElementById('rating-count');
  const mine=document.getElementById('my-rating-label'),message=document.getElementById('rating-message');
  if(!section||!window.currentFilmId)return;
- if(String(window.currentFilmStatus||'').toLocaleLowerCase('tr')!=='yayında'){section.style.display='none';return}
+ const ratingStatus=String(window.currentFilmStatus||'').toLocaleLowerCase('tr');if(!['yayında','yakında'].includes(ratingStatus)){section.style.display='none';return}
  const {data:{user},error:authError}=await db.auth.getUser();
  if(authError){message.textContent='Hesap bilgisi alınamadı. Puanlama şu anda kullanılamıyor.';return}
  const renderStars=(selected=0,disabled=false)=>{stars.innerHTML=[1,2,3,4,5].map(n=>'<button type="button" class="rating-star '+(n<=selected?'active':'')+'" data-rating="'+n+'" aria-label="'+n+' yıldız" '+(disabled?'disabled':'')+'>★</button>').join('')};
