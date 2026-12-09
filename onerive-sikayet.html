@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="Zaman Perdesi Film & Evreni için öneri ve şikâyetlerinizi bize iletin.">
+<title>Öneri ve Şikâyet | Zaman Perdesi Film &amp; Evreni</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<style>
+:root{--bg:#08090d;--gold:#c9a45d;--muted:#a7a9b2;--white:#f4f1e9;--line:#282a31}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding-bottom:84px}a{color:inherit;text-decoration:none}.wrap{width:min(900px,calc(100% - 38px));margin:auto}
+header{height:78px;position:sticky;top:0;z-index:5;background:#07080df2;border-bottom:1px solid #ffffff20;backdrop-filter:blur(14px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font:700 11px Georgia,serif;letter-spacing:.16em;line-height:1.35}.brand img{width:52px;height:52px;object-fit:contain;border-radius:50%;box-shadow:0 0 18px #c9a45d30}
+.back{font-size:10px;letter-spacing:.13em;color:var(--gold);white-space:nowrap}
+main{padding:62px 0 76px}.kicker{font-size:10px;letter-spacing:.32em;color:var(--gold)}h1{font:500 clamp(42px,8vw,76px)/1 Georgia,serif;margin:17px 0}
+.lead{max-width:700px;color:#b9bbc3;font:17px/1.8 Georgia,serif;margin:0 0 34px}
+.panel{background:linear-gradient(145deg,#171922,#101118);border:1px solid #ffffff1c;padding:clamp(20px,5vw,38px)}
+.field{display:grid;gap:8px;margin:0 0 18px}.field label{font-size:10px;letter-spacing:.14em;color:#d5c69d}
+input,select,textarea{width:100%;border:1px solid #343b48;border-radius:7px;background:#090c12;color:#f4f1e9;padding:14px;font:14px Arial;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:180px;resize:vertical;line-height:1.6}
+button{width:100%;border:1px solid var(--gold);background:var(--gold);color:#15120b;padding:16px;font-weight:700;letter-spacing:.14em;cursor:pointer;border-radius:6px}button:disabled{opacity:.55;cursor:wait}
+.note{color:#8f929d;font-size:11px;line-height:1.7;margin-top:16px}.notice{display:none;margin-top:18px;padding:14px;border:1px solid #50644f;background:#111b15;color:#d8ead5;line-height:1.6}.notice.error{border-color:#754348;background:#211114;color:#f3c9ce}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.bottom{position:fixed;z-index:30;bottom:0;left:0;right:0;height:78px;background:#07080df2;border-top:1px solid #ffffff20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));backdrop-filter:blur(16px)}
+.bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#a99b70;font-size:10px;letter-spacing:.04em;white-space:nowrap}.bottom span{font-size:22px;line-height:1}
+@media(max-width:620px){main{padding-top:46px}.brand{font-size:9px}.brand img{width:46px;height:46px}.back{font-size:9px}.lead{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="index.html"><img src="/file_00000000967081f48d531156f3523d7c.png" alt="Zaman Perdesi özel logosu"><span>ZAMAN PERDESİ<br>FİLM &amp; EVRENİ</span></a>
+<a class="back" href="index.html">← ANA SAYFA</a>
+</div></header>
+<main class="wrap">
+<div class="kicker">GÖRÜŞLERİNİZ BİZİM İÇİN DEĞERLİ</div><h1>Öneri ve Şikâyet</h1>
+<p class="lead">Platformumuzu geliştirmemize yardımcı olmak veya yaşadığınız bir sorunu bildirmek için bize yazabilirsiniz. Mesajınız doğrudan yönetici panelindeki iletişim kutusuna iletilir.</p>
+<section class="panel">
+<form id="feedbackForm">
+<div class="field"><label for="name">ADINIZ *</label><input id="name" maxlength="100" autocomplete="name" required placeholder="Adınız soyadınız"></div>
+<div class="field"><label for="email">E-POSTA ADRESİNİZ *</label><input id="email" type="email" maxlength="254" autocomplete="email" required placeholder="ornek@eposta.com"></div>
+<div class="field"><label for="subject">BİLDİRİM TÜRÜ *</label><select id="subject" required><option value="">Seçim yapın</option><option value="Öneri">Öneri</option><option value="Şikâyet">Şikâyet</option></select></div>
+<div class="field"><label for="message">MESAJINIZ *</label><textarea id="message" minlength="10" maxlength="3000" required placeholder="Önerinizi veya yaşadığınız sorunu ayrıntılı olarak yazın..."></textarea></div>
+<div class="hp" aria-hidden="true"><label for="website">Web sitesi</label><input id="website" tabindex="-1" autocomplete="off"></div>
+<button id="sendButton" type="submit">BİLDİRİMİ GÖNDER</button>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<p class="note">Bilgileriniz yalnızca bildiriminizi değerlendirmek ve gerekirse sizinle iletişime geçmek amacıyla kullanılır. Lütfen mesajınıza şifre veya hassas kişisel bilgi eklemeyin.</p>
+</form>
+</section>
+</main>
+<nav class="bottom" aria-label="Alt menü">
+<a href="index.html"><span>⌂</span>Ana Sayfa</a><a href="filmler.html"><span>▣</span>Filmler</a><a href="evren.html"><span>✧</span>Evrenimiz</a><a href="topluluk.html"><span>♧</span>Topluluk</a><a href="uye.html"><span>◎</span>Hesabım</a>
+</nav>
+<script>
+const db=window.supabase.createClient('https://dvfrptazyklbxnsxangv.supabase.co','sb_publishable_qjS-DPiB9vkkzn95IHooVA_duJjZytI');
+const form=document.getElementById('feedbackForm'),button=document.getElementById('sendButton'),notice=document.getElementById('notice');
+form.addEventListener('submit',async event=>{
+ event.preventDefault();if(document.getElementById('website').value)return;
+ button.disabled=true;button.textContent='GÖNDERİLİYOR…';notice.style.display='none';notice.className='notice';
+ const payload={name:document.getElementById('name').value.trim(),email:document.getElementById('email').value.trim(),subject:document.getElementById('subject').value,message:document.getElementById('message').value.trim()};
+ try{const {error}=await db.from('contact_messages').insert(payload);if(error)throw error;
+ notice.textContent='Bildiriminiz başarıyla alındı. Geri bildiriminiz için teşekkür ederiz.';notice.style.display='block';form.reset();
+ }catch(error){console.error('Feedback form error:',error);notice.textContent='Bildiriminiz şu anda gönderilemedi. Lütfen birkaç dakika sonra tekrar deneyin.';notice.classList.add('error');notice.style.display='block';
+ }finally{button.disabled=false;button.textContent='BİLDİRİMİ GÖNDER'}
+});
+</script>
+</body></html>
