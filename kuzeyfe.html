@@ -135,6 +135,37 @@ footer{padding:38px 0;border-top:1px solid #c9a45b55;color:#a8b3be;font-size:12p
 
 /* Uppercase section titles as requested */
 .section h2,.section h3{text-transform:uppercase!important;letter-spacing:.045em!important}
+
+/* Compact mobile layout — desktop styling remains untouched */
+@media screen and (max-width:760px){
+ .wrap{width:calc(100% - 24px)!important}
+ header{height:58px!important}.nav{height:58px!important}.brand{font-size:10px!important;letter-spacing:.16em!important}.brand span{font-size:8px!important}.back{font-size:9px!important}
+ .hero{padding:10px 0 4px!important}.hero-panel{grid-template-columns:1fr!important;min-height:0!important}
+ .hero-art{min-height:210px!important;height:210px!important;padding:15px!important}
+ .hero-art:before{width:165px!important}.hero-art:after{width:110px!important}.hero-art .sigil{font-size:8px!important;letter-spacing:.16em!important;padding-top:8px!important}
+ .hero-copy{padding:20px 17px 22px!important}.kicker{font-size:8px!important;letter-spacing:.16em!important}
+ .hero h1{font-size:clamp(36px,9vw,46px)!important;line-height:.94!important;margin:14px 0 10px!important}
+ .subtitle{font-size:10px!important;letter-spacing:.14em!important}.tagline{font-size:15px!important;line-height:1.5!important;margin:14px 0!important}
+ .badge{font-size:8px!important;padding:7px 9px!important}
+ .navchips{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:10px 0 0!important}
+ .navchips a{font-size:11px!important;line-height:1.35!important;padding:10px 6px!important;text-align:center!important}
+ .section{padding:34px 0 2px!important}
+ .section h2{font-size:26px!important;line-height:1.2!important;margin-bottom:16px!important;padding-bottom:10px!important}
+ .section h3{font-size:17px!important;line-height:1.3!important;margin:15px 0 9px!important}
+ .section p,.section li{font-size:14px!important;line-height:1.65!important}
+ .section li{padding:3px 0!important}
+ .panel{padding:16px 14px!important}
+ .grid{grid-template-columns:1fr!important}
+ .data{border-spacing:0 6px!important}
+ .data tr{padding:9px 11px!important;margin-bottom:7px!important}
+ .data td{font-size:14px!important;line-height:1.5!important;padding:2px 0!important}
+ .data td:first-child{font-size:11px!important;padding-bottom:3px!important}
+ .data th{font-size:10px!important;padding:10px 8px!important}
+ .callout{font-size:13px!important;line-height:1.65!important;padding:12px 13px!important}
+ .status{font-size:9px!important;padding:6px 9px!important}
+ .bottom{height:56px!important}.bottom a{font-size:8px!important;gap:3px!important}.bottom b{font-size:15px!important}
+ body{padding-bottom:56px!important}
+}
 </style>
 </head>
 <body>
