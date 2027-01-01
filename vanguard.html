@@ -61,8 +61,8 @@ header{height:78px;position:sticky;top:0;z-index:20;background:#050a12ed;border-
 }
 @media(max-width:380px){
   .hero-inner{padding-top:205px}
-  .actions{grid-template-columns:1fr}
-  .actions .btn{width:100%}
+  .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .actions .btn{width:100%;min-height:44px;padding:9px 5px;font-size:8px;letter-spacing:.035em}
   .hero-meta{font-size:7.5px}
 }
 
