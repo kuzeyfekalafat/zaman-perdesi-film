@@ -18,83 +18,27 @@ header{height:78px;position:sticky;top:0;z-index:20;background:#050a12ed;border-
 .principle{padding:28px 30px;border-left:2px solid var(--blue);background:linear-gradient(100deg,#102238,#0a1420);color:#c8d8e8;font:italic 21px Georgia;line-height:1.5}
 .footer{padding:28px 0;color:#8494a7;font-size:10px;letter-spacing:.1em}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;height:78px;background:#05080ff2;border-top:1px solid #ffffff20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));backdrop-filter:blur(14px)}.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#a99b70;font-size:10px;letter-spacing:.08em}.nav-icon{font-size:22px;line-height:1}
-@media(max-width:760px){.wrap{width:calc(100% - 34px)}header{height:68px}.brand{font-size:10px;letter-spacing:.12em}.crest{width:36px;height:36px}.navlinks{display:none}.hero{min-height:560px}.hero-inner{padding:78px 0 100px}.hero h1{font-size:clamp(54px,15vw,82px)}.hero p{font-size:13px;max-width:95%}.hero:before{right:-15%;top:43%;font-size:330px}.hero:after{width:300px;height:300px;right:-20%;top:43%}.hero-meta{font-size:9px}.stats-grid{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #8ccaff20}.stat{padding:16px 8px}.stat strong{font-size:26px}.section{padding:64px 0}.section-head{display:block}.section-head p{margin-top:14px}.generation{grid-template-columns:1fr}.hero-grid{grid-template-columns:repeat(2,1fr)}.hero-card{min-height:125px;padding:14px}.hero-card strong{font-size:20px}.film-list{grid-template-columns:1fr}.film{grid-template-columns:48px 1fr;padding:13px}.film h3{font-size:17px}.principle{font-size:18px;padding:22px}.bottom-nav{height:78px}}
+@media(max-width:760px){.wrap{width:calc(100% - 34px)}header{height:68px}.brand{font-size:10px;letter-spacing:.12em}.crest{width:36px;height:36px}.navlinks{display:none}.hero{min-height:640px;background-position:center 34%}.hero-inner{padding:360px 0 58px}.hero h1{font-size:clamp(54px,15vw,82px)}.hero p{font-size:13px;max-width:95%}.hero:before{right:-15%;top:43%;font-size:330px}.hero:after{width:300px;height:300px;right:-20%;top:43%}.hero-meta{font-size:9px}.stats-grid{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #8ccaff20}.stat{padding:16px 8px}.stat strong{font-size:26px}.section{padding:64px 0}.section-head{display:block}.section-head p{margin-top:14px}.generation{grid-template-columns:1fr}.hero-grid{grid-template-columns:repeat(2,1fr)}.hero-card{min-height:125px;padding:14px}.hero-card strong{font-size:20px}.film-list{grid-template-columns:1fr}.film{grid-template-columns:48px 1fr;padding:13px}.film h3{font-size:17px}.principle{font-size:18px;padding:22px}.bottom-nav{height:78px}}
 
-/* VANGUARD HERO — daha güçlü, sinematik açılış */
+/* VANGUARD cinematic cover: shared by both generations */
 .hero{
   isolation:isolate;
-  background-image:
-    radial-gradient(circle at 72% 28%,#8ccaff16 0 1px,transparent 2px),
-    radial-gradient(circle at 84% 62%,#b9e2ff22 0 1px,transparent 2px),
-    radial-gradient(circle at 61% 76%,#8ccaff20 0 1px,transparent 2px),
-    radial-gradient(ellipse at 78% 38%,#1b70ad78 0%,transparent 38%),
-    radial-gradient(ellipse at 70% 70%,#0d477466 0%,transparent 44%),
-    linear-gradient(125deg,#040914 5%,#091b30 55%,#06101c);
+  background-image:linear-gradient(180deg,rgba(3,8,16,.02) 34%,rgba(3,8,16,.28) 57%,#050a12 100%),url('vanguard-universe-hero.png');
+  background-size:cover;
+  background-position:center 42%;
 }
-.hero:before{
-  right:8%;top:50%;
-  color:transparent;
-  background:linear-gradient(145deg,#eaf7ff 8%,#7ebce9 34%,#dceeff 51%,#397cb4 76%,#c7e6ff 94%);
-  -webkit-background-clip:text;background-clip:text;
-  opacity:.19;
-  text-shadow:0 0 42px #55b8ff44,0 0 90px #368dd833;
-}
-.hero:after{
-  width:min(54vw,680px);height:min(54vw,680px);
-  border:1px solid #9bd7ff55;
-  background:radial-gradient(circle,transparent 58%,#75caff0a 59%,transparent 66%);
-  box-shadow:0 0 22px #54baff30,0 0 65px #268bd52b,
-    inset 0 0 30px #55baff12,
-    0 0 0 18px #8bcaff0b,0 0 0 42px #8bcaff08,
-    0 0 0 76px #8bcaff04;
-}
-.hero-inner{filter:drop-shadow(0 8px 28px #0008)}\n.hero-inner>.eyebrow{display:none}
-.hero h1{ text-shadow:0 2px 0 #56738d,0 8px 32px #63baff42,0 0 70px #3d9ee51c }
-.hero .eyebrow{color:#a9d9ff;text-shadow:0 0 16px #62baff55}
+.hero:before,.hero:after{display:none}
+.hero-inner{filter:drop-shadow(0 8px 28px #0008)}
+.hero-inner>.eyebrow{display:none}
+.hero h1{display:none}
+.hero p{max-width:650px;text-shadow:0 2px 12px #000}
 .hero .btn.primary{box-shadow:0 0 24px #5aaeff30,inset 0 1px #ffffff70}
 .hero .btn:not(.primary){background:#071321a8;backdrop-filter:blur(8px)}
 @media(max-width:760px){
-  .hero:before{right:-12%;top:43%;font-size:330px;opacity:.17}
-  .hero:after{display:none;width: min(82vw,390px);height:min(82vw,390px);right:-12%;top:43%}
+  .hero{min-height:640px;background-position:center 34%}
+  .hero-inner{padding:360px 0 58px}
+  .hero p{font-size:13px}
 }
-
-
-/* YENİ NESİL VANGUARD — ayrı ve belirgin kimlik */
-.generation-mark{
-  display:inline-block;
-  margin:0 0 5px 5px;
-  padding:9px 15px 8px;
-  border:1px solid #7de8ff9c;
-  background:linear-gradient(100deg,#06243aaf,#0b3b50a8);
-  color:#8cecff;
-  font-size:clamp(11px,1.3vw,15px);
-  font-weight:800;
-  letter-spacing:.48em;
-  text-shadow:0 0 14px #54dfff99;
-  box-shadow:0 0 20px #28cfff24,inset 0 0 16px #28cfff12;
-}
-.hero h1{
-  background:linear-gradient(180deg,#f4fbff 0%,#c7e2f2 42%,#789bb5 72%,#edf8ff 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 5px 24px #4acfff30);
-}
-.hero h1 span{color:#75ddff;text-shadow:0 0 18px #37cfff55}
-.hero:after{
-  border-color:#6ce6ff70;
-  box-shadow:0 0 25px #27d7ff45,0 0 75px #159bd844,
-    inset 0 0 45px #20cfff1c,
-    0 0 0 20px #48dcff10,0 0 0 46px #48dcff08,
-    0 0 0 82px #48dcff05;
-}
-.hero:before{
-  background:linear-gradient(145deg,#f2fdff 8%,#7eeaff 34%,#e1faff 51%,#298bb2 76%,#c5f6ff 94%);
-  -webkit-background-clip:text;background-clip:text;
-  text-shadow:0 0 48px #28d9ff55,0 0 100px #159bd844;
-}
-@media(max-width:760px){
-  .generation-mark{margin-left:2px;margin-bottom:8px;padding:7px 10px;letter-spacing:.34em;font-size:10px}
-}
-
 </style>
 </head>
 <body>
