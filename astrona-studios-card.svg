@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#050914"/><stop offset=".52" stop-color="#101b31"/><stop offset="1" stop-color="#03060d"/></linearGradient>
+ <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".35" stop-color="#aebdd0"/><stop offset=".7" stop-color="#53657d"/><stop offset="1" stop-color="#e9f2ff"/></linearGradient>
+ <linearGradient id="blue" x2="1" y2="0"><stop stop-color="#238dff" stop-opacity="0"/><stop offset=".5" stop-color="#61c5ff"/><stop offset="1" stop-color="#238dff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#1c78d0" stop-opacity=".42"/><stop offset="1" stop-color="#071020" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<ellipse cx="800" cy="430" rx="680" ry="370" fill="url(#glow)"/>
+<g fill="#d9e8ff" opacity=".75">
+ <circle cx="125" cy="130" r="2"/><circle cx="260" cy="280" r="1.5"/><circle cx="1420" cy="180" r="2"/><circle cx="1310" cy="700" r="1.5"/><circle cx="420" cy="720" r="2"/><circle cx="1060" cy="110" r="1.5"/><circle cx="930" cy="760" r="1.5"/><circle cx="1500" cy="470" r="1.5"/><circle cx="180" cy="590" r="1.5"/>
+</g>
+<ellipse cx="800" cy="390" rx="480" ry="155" fill="none" stroke="#8cb8e8" stroke-width="3" opacity=".65" transform="rotate(-18 800 390)"/>
+<ellipse cx="800" cy="390" rx="480" ry="155" fill="none" stroke="#258ce9" stroke-width="12" opacity=".16" filter="url(#soft)" transform="rotate(-18 800 390)"/>
+<path d="M800 130 L650 560 L735 560 L800 365 L865 560 L950 560 Z" fill="url(#silver)" stroke="#dbeaff" stroke-width="3"/>
+<path d="M690 455 L910 455" stroke="#1d9aff" stroke-width="7" opacity=".9"/>
+<circle cx="1120" cy="270" r="9" fill="#9edbff"/><circle cx="1120" cy="270" r="24" fill="#5bbaff" opacity=".25" filter="url(#soft)"/>
+<path d="M250 650 H1350" stroke="url(#blue)" stroke-width="2"/>
+<text x="800" y="690" text-anchor="middle" fill="url(#silver)" font-family="Georgia,serif" font-size="112" letter-spacing="13">ASTRONA</text>
+<text x="800" y="770" text-anchor="middle" fill="#dce8f6" font-family="Arial,sans-serif" font-size="38" letter-spacing="22">STUDIOS</text>
+<text x="800" y="835" text-anchor="middle" fill="#82bce9" font-family="Arial,sans-serif" font-size="18" letter-spacing="8">CINEMATIC UNIVERSES</text>
+</svg>
