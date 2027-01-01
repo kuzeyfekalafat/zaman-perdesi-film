@@ -5,25 +5,31 @@
 <meta name="description" content="VANGUARD EVRENİ — Kuzeyfe Kalafat, Aurelion Prensi. Karakter dosyası.">
 <title>Kuzeyfe Kalafat | VANGUARD EVRENİ — ASTRONA STUDIOS</title>
 <style>
-:root{--bg:#070a12;--panel:#101a2a;--panel2:#0b1320;--gold:#d9b66c;--blue:#55baff;--text:#f2f5fa;--muted:#bac5d3;--line:#29415b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#17345a 0%,#070a12 48%);color:var(--text);font-family:Arial,Helvetica,sans-serif;padding-bottom:76px}
-a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
-header{height:70px;position:sticky;top:0;z-index:20;background:#070a12ed;border-bottom:1px solid #ffffff1b;backdrop-filter:blur(14px)}
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font:700 12px Georgia,serif;letter-spacing:.17em;line-height:1.5}.back{color:var(--gold);font-size:10px;letter-spacing:.12em}
-.hero{padding:38px 0 28px}.hero-panel{position:relative;overflow:hidden;min-height:360px;border:1px solid #52759a;background:linear-gradient(110deg,#0b1627,#10233a 58%,#080e1b);display:grid;grid-template-columns:1fr 1fr;align-items:center}
-.hero-art{height:100%;min-height:360px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#2b5c8a88,transparent 55%),linear-gradient(145deg,#0d2038,#08101d)}
-.hero-art .sigil{font:500 clamp(100px,20vw,210px) Georgia;color:#d8b66c;text-shadow:0 0 32px #4db8ff88}
-.hero-copy{padding:34px}.kicker{color:var(--blue);font-size:10px;letter-spacing:.28em;text-transform:uppercase}.hero h1{font:500 clamp(36px,5.5vw,66px)/1 Georgia,serif;color:var(--gold);margin:16px 0 10px}.subtitle{font:18px Georgia;color:#e5edf8;letter-spacing:.14em}.tagline{color:#d8e0eb;font:italic 17px Georgia;line-height:1.6;margin:22px 0}
-.badges{display:flex;flex-wrap:wrap;gap:8px}.badge{border:1px solid #b9944c;color:#f2d58f;border-radius:30px;padding:8px 12px;font-size:10px;letter-spacing:.08em}
-main section{scroll-margin-top:88px}.section{padding:26px 0}.section h2{font:500 clamp(25px,4vw,36px) Georgia;color:var(--gold);margin:0 0 18px}.section h3{font:600 17px Georgia;color:#e8d39d;margin:20px 0 10px}.section p,.section li{color:#d4dce7;line-height:1.8;font-size:14px}.section ul,.section ol{padding-left:21px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{background:linear-gradient(145deg,#111d2e,#0b1320);border:1px solid var(--line);padding:20px;border-radius:10px}.panel p:last-child,.panel ul:last-child{margin-bottom:0}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}.data{width:100%;border-collapse:collapse;min-width:440px}.data th,.data td{text-align:left;padding:12px 14px;border-bottom:1px solid #26384c;font-size:13px;line-height:1.55}.data th{color:var(--gold);background:#142239}.data td:first-child{color:#a9c5df;width:36%}.data tr:last-child td{border-bottom:0}
-.navchips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.navchips a{border:1px solid #315475;border-radius:30px;padding:8px 11px;color:#cce6fa;font-size:11px}
-.callout{border-left:3px solid var(--blue);background:#0d1a2a;padding:16px 18px;color:#d8e5f2;line-height:1.8;font-size:13px;margin:16px 0}
-.status{display:inline-block;color:#e5d49d;background:#3a2c12;border:1px solid #8d6d2f;border-radius:20px;padding:5px 9px;font-size:10px}
-footer{padding:26px 0;border-top:1px solid #ffffff18;color:#8795a7;font-size:10px;letter-spacing:.08em}
-.bottom{position:fixed;z-index:30;bottom:0;left:0;right:0;height:76px;background:#070a12f2;border-top:1px solid #ffffff20;display:grid;grid-template-columns:repeat(4,1fr);backdrop-filter:blur(14px)}
-.bottom a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:#c6b078;font-size:10px}.bottom b{font-size:19px;font-weight:400}
-@media(max-width:700px){.hero{padding-top:18px}.hero-panel{grid-template-columns:1fr}.hero-art{min-height:190px;height:190px}.hero-art .sigil{font-size:120px}.hero-copy{padding:22px}.grid{grid-template-columns:1fr}.section{padding:20px 0}.section p,.section li{font-size:13px}.panel{padding:16px}.nav{height:70px}}
+:root{--ink:#050914;--navy:#091426;--panel:#0d1b30;--gold:#d8b66c;--blue:#63c5f3;--white:#f4f6fb;--muted:#b5c1d1;--line:#263d58}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--ink);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding-bottom:76px}
+a{color:inherit;text-decoration:none}.wrap{width:min(1240px,calc(100% - 64px));margin:auto}
+header{height:76px;position:sticky;top:0;z-index:30;background:#050914ef;border-bottom:1px solid #d8b66c38;backdrop-filter:blur(18px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font:700 12px Georgia,serif;letter-spacing:.2em;line-height:1.5;color:#e7d5a8}.brand span{color:#8fb8d5!important}.back{font-size:10px;letter-spacing:.16em;color:var(--gold)}
+.hero{padding:30px 0 18px}.hero-panel{min-height:540px;position:relative;overflow:hidden;border:1px solid #45617d;background:radial-gradient(ellipse at 68% 42%,#1b4770 0%,#0b1b32 35%,#060d1b 75%);display:grid;grid-template-columns:1.04fr .96fr;align-items:stretch}
+.hero-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05091410 0%,#05091420 48%,#050914a8 100%),linear-gradient(0deg,#050914a8,transparent 55%);pointer-events:none}
+.hero-art{position:relative;min-height:540px;display:grid;place-items:center;background:radial-gradient(circle at 52% 48%,#397bb255,transparent 44%);border-right:1px solid #ffffff12}
+.hero-art .sigil{font:400 clamp(160px,23vw,290px) Georgia;color:#d8b66c;text-shadow:0 0 45px #58bdf688}
+.hero-copy{position:relative;z-index:1;align-self:center;padding:48px 52px 48px 34px}
+.kicker{font-size:10px;letter-spacing:.32em;color:var(--blue);text-transform:uppercase}
+.hero h1{font:500 clamp(42px,5vw,72px)/.98 Georgia,serif;letter-spacing:-.035em;color:var(--gold);margin:22px 0 14px}
+.subtitle{font:18px Georgia;letter-spacing:.2em;color:#edf3fa}.tagline{max-width:480px;color:#d5dfeb;font:italic 18px/1.75 Georgia;margin:26px 0}
+.badges{display:flex;flex-wrap:wrap;gap:9px}.badge{border:1px solid #b9944c;color:#f2d58f;padding:9px 13px;font-size:9px;letter-spacing:.15em;background:#091426a8}
+.section{padding:50px 0 22px}.section h2{font:500 clamp(27px,3.5vw,42px) Georgia;color:var(--gold);margin:0 0 24px;padding-bottom:15px;border-bottom:1px solid #38516c;position:relative}.section h2:after{content:"";position:absolute;bottom:-1px;left:0;width:90px;height:2px;background:var(--blue)}
+.section h3{font:600 18px Georgia;color:#e6d29e;margin:20px 0 12px}.section p,.section li{color:#d3deeb;line-height:1.85;font-size:14px}.section ul,.section ol{padding-left:22px}.section li{padding:2px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.panel{background:linear-gradient(145deg,#102039,#091426);border:1px solid #2b4562;padding:24px;border-radius:3px;box-shadow:0 16px 34px #0002}.panel p:last-child,.panel ul:last-child{margin-bottom:0}
+.table-wrap{overflow-x:auto;border:1px solid #2b4562}.data{width:100%;border-collapse:collapse;min-width:440px}.data th,.data td{text-align:left;padding:14px 17px;border-bottom:1px solid #263d58;font-size:13px;line-height:1.6}.data th{color:var(--gold);background:#12243b;letter-spacing:.1em;font-size:10px;text-transform:uppercase}.data td:first-child{color:#9fc8e6;width:36%}.data tr:nth-child(even) td{background:#0a1728}
+.navchips{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0 10px}.navchips a{border:1px solid #2d4b69;background:#0a1729;color:#c7d9e9;padding:10px 14px;font-size:10px;transition:.2s}.navchips a:hover{border-color:var(--gold);color:var(--gold)}
+.callout{border-left:3px solid var(--blue);background:#0a1a2d;padding:18px 20px;color:#d8e5f2;line-height:1.8;font-size:13px;margin:20px 0}
+.status{display:inline-block;color:#e5d49d;background:#332811;border:1px solid #8d6d2f;padding:6px 11px;font-size:10px;letter-spacing:.1em}
+footer{padding:32px 0;border-top:1px solid #ffffff18;color:#8795a7;font-size:10px;letter-spacing:.1em;margin-top:40px}
+.bottom{position:fixed;z-index:40;bottom:0;left:0;right:0;height:76px;background:#050914f5;border-top:1px solid #d8b66c38;display:grid;grid-template-columns:repeat(4,1fr);backdrop-filter:blur(18px)}
+.bottom a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:#c6b078;font-size:10px;letter-spacing:.08em}.bottom b{font-size:19px;font-weight:400}
+@media(max-width:760px){.wrap{width:calc(100% - 30px)}header{height:66px}.nav{height:66px}.brand{font-size:10px;letter-spacing:.15em}.back{font-size:9px;letter-spacing:.08em}.hero{padding:14px 0 8px}.hero-panel{min-height:0;grid-template-columns:1fr}.hero-art{min-height:260px;height:260px;border-right:0;border-bottom:1px solid #ffffff18}.hero-art .sigil{font-size:160px}.hero-copy{padding:26px 22px 30px}.hero h1{font-size:clamp(34px,10vw,48px);line-height:1.02;margin:14px 0 10px}.subtitle{font-size:14px;letter-spacing:.13em}.tagline{font-size:15px;margin:17px 0}.kicker{font-size:9px;letter-spacing:.2em}.badge{font-size:8px;padding:8px 10px}.navchips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:14px 0}.navchips a{text-align:center;padding:11px 6px;font-size:10px;line-height:1.35}.section{padding:32px 0 12px}.section h2{font-size:27px;margin-bottom:17px;padding-bottom:12px}.section h3{font-size:16px;margin-top:17px}.grid{grid-template-columns:1fr;gap:11px}.panel{padding:17px;border-radius:2px}.section p,.section li{font-size:13px;line-height:1.75}.data{min-width:0}.data th,.data td{padding:11px 9px;font-size:11px}.data td:first-child{width:38%}.callout{padding:14px;font-size:12px}.bottom{height:68px}.bottom a{font-size:9px}.bottom b{font-size:17px}body{padding-bottom:68px}}
 </style>
 </head>
 <body>
