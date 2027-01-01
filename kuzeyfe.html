@@ -5,31 +5,47 @@
 <meta name="description" content="VANGUARD EVRENİ — Kuzeyfe Kalafat, Aurelion Prensi. Karakter dosyası.">
 <title>Kuzeyfe Kalafat | VANGUARD EVRENİ — ASTRONA STUDIOS</title>
 <style>
-:root{--ink:#050914;--navy:#091426;--panel:#0d1b30;--gold:#d8b66c;--blue:#63c5f3;--white:#f4f6fb;--muted:#b5c1d1;--line:#263d58}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--ink);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding-bottom:76px}
-a{color:inherit;text-decoration:none}.wrap{width:min(1240px,calc(100% - 64px));margin:auto}
-header{height:76px;position:sticky;top:0;z-index:30;background:#050914ef;border-bottom:1px solid #d8b66c38;backdrop-filter:blur(18px)}
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font:700 12px Georgia,serif;letter-spacing:.2em;line-height:1.5;color:#e7d5a8}.brand span{color:#8fb8d5!important}.back{font-size:10px;letter-spacing:.16em;color:var(--gold)}
-.hero{padding:30px 0 18px}.hero-panel{min-height:540px;position:relative;overflow:hidden;border:1px solid #45617d;background:radial-gradient(ellipse at 68% 42%,#1b4770 0%,#0b1b32 35%,#060d1b 75%);display:grid;grid-template-columns:1.04fr .96fr;align-items:stretch}
-.hero-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05091410 0%,#05091420 48%,#050914a8 100%),linear-gradient(0deg,#050914a8,transparent 55%);pointer-events:none}
-.hero-art{position:relative;min-height:540px;display:grid;place-items:center;background:radial-gradient(circle at 52% 48%,#397bb255,transparent 44%);border-right:1px solid #ffffff12}
-.hero-art .sigil{font:400 clamp(160px,23vw,290px) Georgia;color:#d8b66c;text-shadow:0 0 45px #58bdf688}
-.hero-copy{position:relative;z-index:1;align-self:center;padding:48px 52px 48px 34px}
-.kicker{font-size:10px;letter-spacing:.32em;color:var(--blue);text-transform:uppercase}
-.hero h1{font:500 clamp(42px,5vw,72px)/.98 Georgia,serif;letter-spacing:-.035em;color:var(--gold);margin:22px 0 14px}
-.subtitle{font:18px Georgia;letter-spacing:.2em;color:#edf3fa}.tagline{max-width:480px;color:#d5dfeb;font:italic 18px/1.75 Georgia;margin:26px 0}
-.badges{display:flex;flex-wrap:wrap;gap:9px}.badge{border:1px solid #b9944c;color:#f2d58f;padding:9px 13px;font-size:9px;letter-spacing:.15em;background:#091426a8}
-.section{padding:50px 0 22px}.section h2{font:500 clamp(27px,3.5vw,42px) Georgia;color:var(--gold);margin:0 0 24px;padding-bottom:15px;border-bottom:1px solid #38516c;position:relative}.section h2:after{content:"";position:absolute;bottom:-1px;left:0;width:90px;height:2px;background:var(--blue)}
-.section h3{font:600 18px Georgia;color:#e6d29e;margin:20px 0 12px}.section p,.section li{color:#d3deeb;line-height:1.85;font-size:14px}.section ul,.section ol{padding-left:22px}.section li{padding:2px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.panel{background:linear-gradient(145deg,#102039,#091426);border:1px solid #2b4562;padding:24px;border-radius:3px;box-shadow:0 16px 34px #0002}.panel p:last-child,.panel ul:last-child{margin-bottom:0}
-.table-wrap{overflow-x:auto;border:1px solid #2b4562}.data{width:100%;border-collapse:collapse;min-width:440px}.data th,.data td{text-align:left;padding:14px 17px;border-bottom:1px solid #263d58;font-size:13px;line-height:1.6}.data th{color:var(--gold);background:#12243b;letter-spacing:.1em;font-size:10px;text-transform:uppercase}.data td:first-child{color:#9fc8e6;width:36%}.data tr:nth-child(even) td{background:#0a1728}
-.navchips{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0 10px}.navchips a{border:1px solid #2d4b69;background:#0a1729;color:#c7d9e9;padding:10px 14px;font-size:10px;transition:.2s}.navchips a:hover{border-color:var(--gold);color:var(--gold)}
-.callout{border-left:3px solid var(--blue);background:#0a1a2d;padding:18px 20px;color:#d8e5f2;line-height:1.8;font-size:13px;margin:20px 0}
-.status{display:inline-block;color:#e5d49d;background:#332811;border:1px solid #8d6d2f;padding:6px 11px;font-size:10px;letter-spacing:.1em}
-footer{padding:32px 0;border-top:1px solid #ffffff18;color:#8795a7;font-size:10px;letter-spacing:.1em;margin-top:40px}
-.bottom{position:fixed;z-index:40;bottom:0;left:0;right:0;height:76px;background:#050914f5;border-top:1px solid #d8b66c38;display:grid;grid-template-columns:repeat(4,1fr);backdrop-filter:blur(18px)}
-.bottom a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:#c6b078;font-size:10px;letter-spacing:.08em}.bottom b{font-size:19px;font-weight:400}
-@media(max-width:760px){.wrap{width:calc(100% - 30px)}header{height:66px}.nav{height:66px}.brand{font-size:10px;letter-spacing:.15em}.back{font-size:9px;letter-spacing:.08em}.hero{padding:14px 0 8px}.hero-panel{min-height:0;grid-template-columns:1fr}.hero-art{min-height:260px;height:260px;border-right:0;border-bottom:1px solid #ffffff18}.hero-art .sigil{font-size:160px}.hero-copy{padding:26px 22px 30px}.hero h1{font-size:clamp(34px,10vw,48px);line-height:1.02;margin:14px 0 10px}.subtitle{font-size:14px;letter-spacing:.13em}.tagline{font-size:15px;margin:17px 0}.kicker{font-size:9px;letter-spacing:.2em}.badge{font-size:8px;padding:8px 10px}.navchips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:14px 0}.navchips a{text-align:center;padding:11px 6px;font-size:10px;line-height:1.35}.section{padding:32px 0 12px}.section h2{font-size:27px;margin-bottom:17px;padding-bottom:12px}.section h3{font-size:16px;margin-top:17px}.grid{grid-template-columns:1fr;gap:11px}.panel{padding:17px;border-radius:2px}.section p,.section li{font-size:13px;line-height:1.75}.data{min-width:0}.data th,.data td{padding:11px 9px;font-size:11px}.data td:first-child{width:38%}.callout{padding:14px;font-size:12px}.bottom{height:68px}.bottom a{font-size:9px}.bottom b{font-size:17px}body{padding-bottom:68px}}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+:root{--black:#03060d;--deep:#07111f;--blue:#102b45;--ice:#8bd7ef;--gold:#c9a45b;--pale:#f2e3bd;--white:#f3f2ed;--muted:#9aa8b7;--line:#26394d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--black);color:var(--white);font-family:Manrope,Arial,sans-serif;padding-bottom:72px}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 10%,#15314a55,transparent 42%),radial-gradient(ellipse at 5% 55%,#0b254033,transparent 38%),linear-gradient(180deg,#050a13,#03060d 55%,#07111c)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1320px,calc(100% - 84px));margin:auto}
+header{height:78px;position:sticky;top:0;z-index:30;background:#03060de8;border-bottom:1px solid #c9a45b35;backdrop-filter:blur(20px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font:600 12px 'Cormorant Garamond',serif;letter-spacing:.28em;line-height:1.45;color:var(--pale)}.brand span{color:var(--ice)!important}.back{font-size:9px;letter-spacing:.2em;color:var(--gold)}
+.hero{padding:26px 0 8px}.hero-panel{min-height:610px;position:relative;overflow:hidden;border:1px solid #9eb4c329;background:linear-gradient(105deg,#07111d 0%,#0b1c2e 48%,#03070e 100%);display:grid;grid-template-columns:1.12fr .88fr;align-items:stretch;isolation:isolate}
+.hero-panel:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 28% 48%,#1c527555,transparent 43%),linear-gradient(90deg,transparent 35%,#03060d 100%)}
+.hero-panel:after{content:"VANGUARD";position:absolute;right:-24px;bottom:-75px;z-index:-1;font:700 clamp(100px,17vw,230px)/1 'Cormorant Garamond',serif;letter-spacing:.05em;color:#d7e7f006;white-space:nowrap}
+.hero-art{position:relative;min-height:610px;display:flex;align-items:flex-end;justify-content:flex-start;padding:44px;background:radial-gradient(ellipse at 48% 42%,#4a8cb533,transparent 38%);border-right:1px solid #d4e3f014;overflow:hidden}
+.hero-art:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #c9a45b66;border-radius:50%;left:50%;top:43%;transform:translate(-50%,-50%);box-shadow:0 0 0 22px #c9a45b08,0 0 0 60px #8bd7ef07,0 0 95px #55a9d955}
+.hero-art:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #8bd7ef55;border-radius:50%;left:50%;top:43%;transform:translate(-50%,-50%) rotate(-28deg) scaleX(.46);box-shadow:0 0 60px #8bd7ef22}
+.hero-art .sigil{position:relative;z-index:2;font:500 12px Manrope,sans-serif;letter-spacing:.32em;color:#d8c28e;text-transform:uppercase;border-top:1px solid #c9a45b88;padding-top:14px}
+.hero-copy{position:relative;z-index:2;align-self:center;padding:55px 7% 55px 8%}
+.kicker{font-size:9px;letter-spacing:.35em;color:var(--ice);text-transform:uppercase}
+.hero h1{font:500 clamp(48px,6vw,86px)/.83 'Cormorant Garamond',serif;letter-spacing:-.035em;color:var(--pale);margin:30px 0 20px}
+.subtitle{font:500 13px Manrope;letter-spacing:.34em;color:#dce7ee;text-transform:uppercase}
+.tagline{max-width:420px;color:#c5d0da;font:italic 19px/1.7 'Cormorant Garamond',serif;margin:30px 0}
+.badges{display:flex;flex-wrap:wrap;gap:8px}.badge{border:1px solid #c9a45b77;color:#e7d4a6;padding:10px 13px;font-size:8px;letter-spacing:.18em;background:#091522a8}
+.navchips{display:flex;gap:0;flex-wrap:wrap;margin:20px 0 0;border-top:1px solid #b89a5a44;border-bottom:1px solid #b89a5a44}
+.navchips a{padding:15px 17px;color:#aebbc8;font-size:9px;letter-spacing:.1em;border-right:1px solid #ffffff12;transition:.25s}.navchips a:hover{color:var(--pale);background:#10253a}
+.section{padding:78px 0 10px;position:relative}.section h2{font:500 clamp(34px,4vw,54px)/1 'Cormorant Garamond',serif;color:var(--pale);margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid #c9a45b4c;position:relative;letter-spacing:.01em}.section h2:before{content:"";display:inline-block;width:38px;height:1px;background:var(--ice);vertical-align:middle;margin-right:15px}
+.section h3{font:600 19px 'Cormorant Garamond',serif;color:#e5d2a4;margin:22px 0 13px;letter-spacing:.025em}
+.section p,.section li{color:#c3ced8;line-height:1.9;font-size:13px}.section ul,.section ol{padding-left:20px}.section li{padding:4px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#26394d;border:1px solid #26394d}
+.panel{position:relative;background:linear-gradient(145deg,#0c1b2b,#07111e 78%);padding:30px 32px;border:0;box-shadow:none;overflow:hidden}
+.panel:before{content:"";position:absolute;top:0;left:0;width:32px;height:1px;background:var(--gold);opacity:.8}
+.panel p:last-child,.panel ul:last-child{margin-bottom:0}
+.table-wrap{overflow-x:auto;border:1px solid #33485c;background:#07111c}.data{width:100%;border-collapse:collapse;min-width:440px}.data th,.data td{text-align:left;padding:16px 20px;border-bottom:1px solid #26394d;font-size:12px;line-height:1.65}.data th{color:var(--gold);background:#102236;letter-spacing:.2em;font-size:9px;text-transform:uppercase;font-weight:600}.data td:first-child{color:#91c9e2;width:34%;letter-spacing:.025em}.data tr:nth-child(even) td{background:#0a1724}
+.callout{border-left:1px solid var(--ice);background:linear-gradient(90deg,#12324a66,#0a182600);padding:20px 24px;color:#d8e4ec;line-height:1.9;font-size:12px;margin:24px 0}
+.status{display:inline-block;color:#e5d49d;background:#2b2417;border:1px solid #987b43;padding:7px 12px;font-size:9px;letter-spacing:.14em}
+footer{padding:35px 0;border-top:1px solid #c9a45b35;color:#7f8d9c;font-size:9px;letter-spacing:.18em;margin-top:70px}
+.bottom{position:fixed;z-index:40;bottom:0;left:0;right:0;height:70px;background:#03060df2;border-top:1px solid #c9a45b44;display:grid;grid-template-columns:repeat(4,1fr);backdrop-filter:blur(20px)}
+.bottom a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:#c7b27e;font-size:8px;letter-spacing:.16em}.bottom b{font-size:18px;font-weight:300}
+@media(max-width:760px){
+.wrap{width:calc(100% - 30px)}header{height:62px}.nav{height:62px}.brand{font-size:10px;letter-spacing:.2em}.back{font-size:8px;letter-spacing:.1em}
+.hero{padding:12px 0 4px}.hero-panel{min-height:0;grid-template-columns:1fr}.hero-art{min-height:360px;height:360px;padding:22px;border-right:0;border-bottom:1px solid #d4e3f014}.hero-art:before{width:270px;height:270px}.hero-art:after{width:190px;height:190px}.hero-art .sigil{font-size:9px}.hero-copy{padding:32px 24px 36px}.hero h1{font-size:clamp(48px,14vw,68px);line-height:.86;margin:23px 0 16px}.subtitle{font-size:10px;letter-spacing:.24em}.tagline{font-size:17px;margin:22px 0}.kicker{font-size:8px;letter-spacing:.25em}.badge{font-size:7px;padding:9px 10px}
+.navchips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:13px}.navchips a{text-align:center;padding:12px 5px;font-size:8px;line-height:1.3;border-bottom:1px solid #ffffff12}
+.section{padding:50px 0 3px}.section h2{font-size:35px;margin-bottom:20px;padding-bottom:13px}.section h2:before{width:20px;margin-right:9px}.section h3{font-size:18px;margin-top:18px}.grid{grid-template-columns:1fr;gap:1px}.panel{padding:22px 20px}.section p,.section li{font-size:12px;line-height:1.85}.data{min-width:0}.data th,.data td{padding:12px 9px;font-size:10px}.data td:first-child{width:37%}.callout{padding:15px 17px;font-size:11px}.bottom{height:64px}.bottom a{font-size:7px}.bottom b{font-size:16px}body{padding-bottom:64px}footer{margin-top:45px}
+}
 </style>
 </head>
 <body>
@@ -37,7 +53,7 @@ footer{padding:32px 0;border-top:1px solid #ffffff18;color:#8795a7;font-size:10p
 <main class="wrap">
 <section class="hero">
 <div class="hero-panel">
-<div class="hero-art" aria-label="Aurelion Kraliyet Amblemi için görsel alanı"><div class="sigil">✦</div></div>
+<div class="hero-art" aria-label="Kuzeyfe Kalafat karakter portresi için sinematik görsel alanı"><div class="sigil">AURELION ROYAL BLOODLINE</div></div>
 <div class="hero-copy"><div class="kicker">VANGUARD EVRENİ · KARAKTER DOSYASI</div><h1>KUZEYFE KALAFAT</h1><div class="subtitle">AURELION PRENSİ</div><p class="tagline">İki dünyanın evladı. Ailesine ve Aurelion Krallığı'na bağlı bir kahraman.</p><div class="badges"><span class="badge">ANA KARAKTER</span><span class="badge">LİDER</span><span class="badge">AURELION PRENSİ</span></div></div>
 </div>
 <div class="navchips"><a href="#temel">Genel bilgiler</a><a href="#kokeni">Köken ve hikâye</a><a href="#cekirdek">Yaşam Çekirdeği</a><a href="#guc">Güçler</a><a href="#aile">Aile</a><a href="#kostum">Kostüm ve amblem</a><a href="#film">Filmdeki yeri</a><a href="#notlar">Açık konular</a></div>
