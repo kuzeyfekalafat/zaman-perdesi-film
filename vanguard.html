@@ -100,6 +100,15 @@ header{height:78px;position:sticky;top:0;z-index:20;background:#050a12ed;border-
  .generation-cinematic .name{font-size:11px;padding:8px 10px}
 }
 
+
+/* Final mobile/desktop image-card spacing refinement */
+.generation-cinematic{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.generation-cinematic .gen-panel{min-height:0;height:auto;padding:0;display:block;overflow:hidden;border:0;background:transparent;box-shadow:none}
+.generation-cinematic .gen-panel:after{display:none}
+.generation-art{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0;border:1px solid #4bb8ff66;box-shadow:0 0 22px #1685e722}
+.gen-next .generation-art{border-color:#e89a5d88;box-shadow:0 0 22px #e27b2922}
+@media(max-width:760px){.generation-cinematic{grid-template-columns:1fr;gap:18px}.generation-cinematic .gen-panel{min-height:0}.generation-art{width:100%;height:auto}}
+
 </style>
 </head>
 <body>
@@ -155,10 +164,3 @@ header{height:78px;position:sticky;top:0;z-index:20;background:#050a12ed;border-
 <footer class="footer"><div class="wrap foot"><span>© 2027 ASTRONA STUDIOS · VANGUARD EVRENİ</span><span>ASTRONA STUDIOS · ZAMAN PERDESİ FİLM &amp; EVRENİ PLATFORMU</span></div></footer>
 <nav class="bottom-nav" aria-label="Alt gezinme"><a href="index.html"><span class="nav-icon">⌂</span><span>Ana Sayfa</span></a><a href="filmler.html"><span class="nav-icon">▣</span><span>Filmler</span></a><a href="evren.html"><span class="nav-icon">✧</span><span>Evrenimiz</span></a><a href="topluluk.html"><span class="nav-icon">♧</span><span>Topluluk</span></a><a href="uye.html"><span class="nav-icon">◎</span><span>Hesabım</span></a></nav>
 </body></html>
-
-/* Approved separate generation artwork */
-.generation-cinematic{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.generation-cinematic .gen-panel{min-height:0;padding:0;display:block;overflow:hidden;border:0;background:transparent;box-shadow:none}
-.generation-art{display:block;width:100%;height:auto;object-fit:contain;border:1px solid #4bb8ff66;box-shadow:0 0 22px #1685e722}
-.gen-next .generation-art{border-color:#e89a5d88;box-shadow:0 0 22px #e27b2922}
-@media(max-width:760px){.generation-cinematic{grid-template-columns:1fr;gap:18px}.generation-art{width:100%;height:auto}}
