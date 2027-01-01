@@ -39,6 +39,32 @@ header{height:78px;position:sticky;top:0;z-index:20;background:#050a12ed;border-
   .hero-inner{padding:220px 0 48px}
   .hero p{font-size:13px}
 }
+
+/* Mobile refinement: balanced hero copy, actions and fixed navigation */
+@media(max-width:760px){
+  body{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+  .hero{min-height:0;background-size:92% auto;background-position:center 18px;background-repeat:no-repeat}
+  .hero-inner{padding:220px 0 34px;max-width:none}
+  .hero p{max-width:100%;font-size:13px;line-height:1.72;margin:0}
+  .hero-meta{gap:8px 10px;margin-top:18px;font-size:8px;line-height:1.6;letter-spacing:.12em}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .actions .btn{min-width:0;min-height:48px;padding:12px 8px;text-align:center;font-size:9px;line-height:1.45;letter-spacing:.08em}
+  .stats{margin-top:0}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{min-width:0;padding:15px 8px}
+  .stat strong{font-size:25px}
+  .stat span{font-size:8px;line-height:1.45;letter-spacing:.1em}
+  .bottom-nav{height:calc(76px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+  .bottom-nav a{gap:5px;font-size:9px}
+  .nav-icon{font-size:21px}
+}
+@media(max-width:380px){
+  .hero-inner{padding-top:205px}
+  .actions{grid-template-columns:1fr}
+  .actions .btn{width:100%}
+  .hero-meta{font-size:7.5px}
+}
+
 </style>
 </head>
 <body>
