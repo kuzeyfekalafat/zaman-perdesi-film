@@ -51,10 +51,13 @@ header{height:78px;position:sticky;top:0;z-index:20;background:#050a12ed;border-
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
   .actions .btn{min-width:0;min-height:48px;padding:12px 8px;text-align:center;font-size:9px;line-height:1.45;letter-spacing:.08em}
   .stats{margin-top:0}
-  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat{min-width:0;padding:15px 8px}
-  .stat strong{font-size:25px}
-  .stat span{font-size:8px;line-height:1.45;letter-spacing:.1em}
+  .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stat{min-width:0;padding:13px 3px;border-right:1px solid #8ccaff20}
+  .stat:nth-child(2){border-right:1px solid #8ccaff20}
+  .stat:nth-child(-n+2){border-bottom:0}
+  .stat:last-child{border-right:0}
+  .stat strong{font-size:22px}
+  .stat span{font-size:7px;line-height:1.35;letter-spacing:.055em}
   .bottom-nav{height:calc(76px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
   .bottom-nav a{gap:5px;font-size:9px}
   .nav-icon{font-size:21px}
