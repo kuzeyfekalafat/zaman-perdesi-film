@@ -109,6 +109,22 @@ header{height:78px;position:sticky;top:0;z-index:20;background:#050a12ed;border-
 .gen-next .generation-art{border-color:#e89a5d88;box-shadow:0 0 22px #e27b2922}
 @media(max-width:760px){.generation-cinematic{grid-template-columns:1fr;gap:18px}.generation-cinematic .gen-panel{min-height:0}.generation-art{width:100%;height:auto}}
 
+
+/* Compact character cards on mobile only; desktop layout stays unchanged */
+@media(max-width:760px){
+  .hero-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hero-card{min-height:96px;padding:12px;gap:10px}
+  .hero-card .num{font-size:8px;letter-spacing:.13em}
+  .hero-card strong{font-size:18px;line-height:1.15}
+  .hero-card small{font-size:9px;line-height:1.35}
+}
+@media(max-width:380px){
+  .hero-grid{gap:8px}
+  .hero-card{min-height:88px;padding:10px}
+  .hero-card strong{font-size:17px}
+  .hero-card small{font-size:8px}
+}
+
 </style>
 </head>
 <body>
