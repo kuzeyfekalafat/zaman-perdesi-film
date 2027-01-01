@@ -1,71 +1,194 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d"><title>VANGUARD | Zaman Perdesi Film &amp; Evreni</title><style>
-:root{--bg:#08090d;--panel:#11131a;--gold:#c9a45d;--muted:#a7a9b2;--white:#f4f1e9;--line:#282a31}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1280px,calc(100% - 48px));margin:auto}
-header{height:78px;position:absolute;z-index:5;top:0;left:0;right:0;background:linear-gradient(#07080bd9,transparent);border-bottom:1px solid #ffffff16}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-size:12px;letter-spacing:.22em;font-weight:700}.crest{width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:26px Georgia;transform:rotate(45deg)}.crest span{transform:rotate(-45deg)}header nav{display:flex;gap:28px;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#e1e0dc}header nav a:hover{color:var(--gold)}.menu{display:none}
-.hero{min-height:760px;height:min(94vh,900px);position:relative;display:flex;align-items:center;background:linear-gradient(90deg,#07080df5 0%,#07080dc9 38%,#07080d30 75%),linear-gradient(0deg,var(--bg),transparent 28%),url('/file_000000001e2481f48929e23ac14c789a.png') center/cover}.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 44%,transparent 0%,#08090d22 58%,#08090d88 100%);pointer-events:none}.hero-in{position:relative;z-index:1;padding-top:75px;max-width:670px}.kicker{font-size:10px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase}.hero h1{font:500 clamp(48px,7vw,88px)/.98 Georgia,serif;letter-spacing:-.04em;margin:24px 0 18px}.hero h1 span{color:var(--gold)}.hero p{max-width:530px;color:#d0d0d2;line-height:1.8;font-size:15px}.meta{display:flex;gap:16px;align-items:center;color:#c3c4c9;font-size:11px;letter-spacing:.12em;margin-top:24px}.dot{width:4px;height:4px;background:var(--gold);border-radius:50%}.buttons{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;font-size:10px;font-weight:bold;letter-spacing:.15em;text-transform:uppercase;border:1px solid #ffffff70}.btn.gold{background:var(--gold);border-color:var(--gold);color:#15120b}.btn:hover{filter:brightness(1.12)}
-.quick{position:relative;z-index:2;margin-top:-48px}.quickin{display:grid;grid-template-columns:repeat(3,1fr);background:#11131aeF;border:1px solid #ffffff1b;backdrop-filter:blur(16px)}.quick a{padding:24px 28px;border-right:1px solid var(--line)}.quick a:last-child{border:0}.quick small{color:var(--gold);letter-spacing:.2em;font-size:9px}.quick strong{display:block;font:22px Georgia;margin-top:8px}.section{padding:90px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}.head h2{font:500 clamp(32px,4vw,48px) Georgia;margin:9px 0 0}.head p{max-width:410px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:16px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory}.poster{height:330px;position:relative;overflow:hidden;background:#151720;border:1px solid #ffffff18;scroll-snap-align:start}.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.72);transition:.45s}.poster:hover img{transform:scale(1.05);filter:brightness(.9)}.poster:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#07080df2)}.poster .label{position:absolute;z-index:1;left:20px;right:18px;bottom:20px}.poster small{color:var(--gold);font-size:9px;letter-spacing:.2em}.poster h3{font:25px Georgia;margin:8px 0 0}.poster p{font-size:11px;color:#c1c1c5;margin:7px 0 0;line-height:1.5}.poster.placeholder{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#29251d,#11131a 65%)}.poster.placeholder:before{content:"ZP";font:68px Georgia;color:#c9a45d55;letter-spacing:.1em}.poster.placeholder:after{background:linear-gradient(transparent,#07080df2)}.poster.placeholder .label{width:calc(100% - 38px)}
-.dark{background:#0d0f15;border-block:1px solid #ffffff0d}.universe{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.universe-art{height:420px;background:linear-gradient(0deg,#08090d88,#08090d22),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85') center/cover;border:1px solid #ffffff20;position:relative}.universe-art:after{content:"ZAMAN PERDESİ EVRENİ";position:absolute;bottom:22px;left:24px;font-size:10px;letter-spacing:.3em;color:var(--gold)}.copy h2{font:500 clamp(35px,4.5vw,58px)/1.05 Georgia;margin:15px 0 20px}.copy p{color:#b7b9c1;line-height:1.9;font-size:14px}.copy .quote{border-left:2px solid var(--gold);padding:12px 18px;color:#e2c98f;font:italic 21px Georgia;margin-top:25px}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:26px;background:linear-gradient(145deg,#171922,#101118);border:1px solid #ffffff16;min-height:185px}.feature small{color:var(--gold);letter-spacing:.2em;font-size:9px}.feature h3{font:24px Georgia;margin:14px 0 9px}.feature p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}.timeline{border-top:1px solid var(--line)}.time{display:grid;grid-template-columns:150px 1fr;gap:25px;padding:22px 0;border-bottom:1px solid var(--line)}.time b{color:var(--gold);font-size:10px;letter-spacing:.18em}.time span{color:#c6c7cc;font-size:13px}.closing{text-align:center;padding:100px 20px;background:linear-gradient(90deg,#08090deF,#08090d99),url('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1800&q=85') center/cover;border-block:1px solid #ffffff17}.closing h2{font:500 clamp(38px,6vw,66px) Georgia;margin:18px 0}.closing p{max-width:620px;margin:auto;color:#c3c4c9;line-height:1.8;font-size:13px}footer{padding:28px 0;color:#888b94;font-size:10px;letter-spacing:.1em}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-/* PORTAL MENU */
-.menu{display:block;background:transparent;color:#f4f1e9;border:1px solid #ffffff55;padding:12px 18px;font-size:13px;letter-spacing:.08em;cursor:pointer}
-.portal{display:none;position:fixed;z-index:20;inset:68px 0 0;background:rgba(5,7,12,.98);overflow-y:auto;border-top:1px solid #ffffff18}
-.portal.open{display:block}.portal-inner{width:min(760px,100%);margin:0 auto;background:linear-gradient(145deg,#111724,#0b0e17 65%);min-height:100%;border-inline:1px solid #ffffff13;box-shadow:0 20px 70px #0009}
-.portal-head{padding:26px 26px 20px;position:relative}.portal-brand{font-weight:800;color:#65c4f3;font-size:22px;letter-spacing:.17em}.portal-tag{color:#d4bd7e;font-size:12px;letter-spacing:.3em;margin-top:10px}.portal-close{position:absolute;right:24px;top:25px;width:54px;height:54px;border-radius:50%;border:1px solid #ffffff25;background:#1a2130;color:white;font-size:27px;cursor:pointer}
-.portal-search{margin:8px 26px 20px;display:flex;align-items:center;gap:12px;background:#080c15;border:1px solid #303846;border-radius:9px;padding:0 16px}.portal-search input{width:100%;background:transparent;border:0;outline:0;color:#fff;padding:17px 0;font-size:16px}.portal-shortcuts,.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 26px 20px}
-.portal-tile{display:flex;align-items:center;min-height:66px;padding:13px 16px;background:#171f2e;border:1px solid #354052;border-radius:11px;color:#d7dbe4;font-size:16px;line-height:1.35;transition:.2s}.portal-tile:hover{border-color:#c9a45d;background:#202a3a;color:#fff}
-.portal-group{border-top:1px solid #2a3342;padding:0 0 18px;margin-top:0}.portal-group-title{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:transparent;border:0;color:#70c7f2;padding:21px 26px 17px;font-size:18px;font-weight:800;letter-spacing:.12em;cursor:pointer}.portal-group-title span:last-child{color:#d5bd7a;font-size:22px}.portal-group.collapsed .portal-grid{display:none}.portal-account{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 26px;background:#0a0d14f5;border-top:1px solid #ffffff18}.portal-account a{padding:17px 10px;text-align:center;border:1px solid #353a43;color:#c4c5ca;letter-spacing:.16em;font-size:12px}.portal-account a:last-child{background:linear-gradient(110deg,#c9a45d,#e0c783);color:#17130b;border-color:#c9a45d;font-weight:bold}.portal-empty{display:none;color:#aeb6c4;padding:8px 26px 24px;font-size:13px}
-@media(max-width:760px){.portal{inset:68px 0 0}.portal-head{padding:26px 26px 20px}.portal-brand{font-size:20px}.portal-shortcuts,.portal-grid{gap:10px;padding-left:26px;padding-right:26px}.portal-tile{min-height:66px;padding:12px 14px;font-size:15px}.portal-group-title{font-size:17px}.portal-account{padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
-@media(max-width:760px){header{height:68px}.wrap{width:calc(100% - 34px)}header nav{display:none;position:absolute;top:68px;left:0;right:0;padding:24px;background:#0c0e14;flex-direction:column;gap:22px;border-bottom:1px solid var(--line)}header nav.open{display:flex}.menu{display:block;background:transparent;color:white;border:1px solid #ffffff55;padding:9px 12px}.hero{height:760px;min-height:680px;background-position:60% center}.hero-in{padding-top:65px}.hero p{font-size:13px}.quick{margin-top:-30px}.quickin{grid-template-columns:1fr}.quick a{padding:16px 20px;border-right:0;border-bottom:1px solid var(--line)}.quick strong{font-size:19px}.section{padding:68px 0}.head{display:block}.head p{margin-top:14px}.rail{grid-auto-columns:72%}.poster{height:300px}.universe{grid-template-columns:1fr;gap:25px}.universe-art{height:290px;order:2}.feature-grid{grid-template-columns:1fr}.time{grid-template-columns:1fr;gap:8px}.closing{padding:75px 18px}}
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07101d">
+<title>VANGUARD | ASTRONA STUDIOS</title>
+<meta name="description" content="ASTRONA STUDIOS tarafından geliştirilen VANGUARD süper kahraman evreni. Kahramanlar, nesiller, filmler ve evren kronolojisi.">
+<style>
+:root{--bg:#050a12;--panel:#0c1726;--panel2:#101e30;--blue:#6bbcff;--blue2:#a8d9ff;--silver:#dce8f4;--muted:#9baabd;--line:#29415c}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:#edf4fb;font-family:Arial,Helvetica,sans-serif;padding-bottom:78px}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+header{height:78px;position:sticky;top:0;z-index:20;background:#050a12ed;border-bottom:1px solid #9acfff24;backdrop-filter:blur(14px)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font:700 12px Georgia,serif;letter-spacing:.18em}.crest{width:42px;height:42px;display:grid;place-items:center;border:1px solid #8ccaff88;border-radius:50%;color:var(--blue2);font:26px Georgia;box-shadow:0 0 20px #409ce833}.navlinks{display:flex;gap:22px;align-items:center;color:#b9c8d9;font-size:10px;letter-spacing:.13em;text-transform:uppercase}.navlinks a:hover{color:var(--blue2)}.back{font-size:10px;letter-spacing:.1em;color:var(--blue2);white-space:nowrap}
+.hero{min-height:720px;display:flex;align-items:flex-end;position:relative;overflow:hidden;border-bottom:1px solid #9acfff22;background-color:#050a12}
+.hero:before{content:"V";position:absolute;right:8%;top:50%;transform:translateY(-52%);font:900 clamp(300px,45vw,650px)/.8 Georgia,serif;color:#8bcaff0a;text-shadow:0 0 70px #4ca8ff1c;pointer-events:none}.hero:after{content:"";position:absolute;width:580px;height:580px;border:1px solid #8bcaff24;border-radius:50%;right:7%;top:50%;transform:translateY(-50%);box-shadow:0 0 0 32px #8bcaff08,0 0 0 76px #8bcaff05;pointer-events:none}
+.hero-inner{position:relative;z-index:2;padding:390px 0 72px;max-width:760px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:.32em;text-transform:uppercase}.hero h1{font:500 clamp(64px,10vw,118px)/.88 Georgia,serif;letter-spacing:.06em;margin:24px 0 20px;color:var(--silver);text-shadow:0 5px 30px #65baff30}.hero h1 span{display:block;font:600 12px Arial,sans-serif;letter-spacing:.55em;color:var(--blue);margin-top:24px}.hero p{max-width:570px;color:#c0cede;font-size:15px;line-height:1.9}.hero-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;color:#a9c1d8;font-size:10px;letter-spacing:.16em;text-transform:uppercase}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 20px;min-height:46px;border:1px solid #8ccaff66;color:#dceeff;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.btn.primary{background:linear-gradient(110deg,#9ed5ff,#4c9bd9);border-color:#9ed5ff;color:#07101b}.btn:hover{filter:brightness(1.12)}
+.stats{position:relative;z-index:3;margin-top:-42px}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#0b1625;border:1px solid #8ccaff30;box-shadow:0 18px 50px #0006}.stat{padding:22px 18px;text-align:center;border-right:1px solid #8ccaff20}.stat:last-child{border:0}.stat strong{display:block;color:var(--blue2);font:32px Georgia}.stat span{display:block;margin-top:7px;color:#a9b9ca;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+.section{padding:86px 0}.section.alt{background:linear-gradient(180deg,#08111e,#0a1422 50%,#08111e);border-block:1px solid #8ccaff12}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}.section-head h2{font:500 clamp(34px,5vw,54px) Georgia;margin:10px 0 0}.section-head p{max-width:450px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}.generation{display:grid;grid-template-columns:1fr 1fr;gap:18px}.gen-panel{padding:28px;background:linear-gradient(145deg,#10233a,#0a1422);border:1px solid #6bbcff36;position:relative;overflow:hidden}.gen-panel:after{content:"";position:absolute;right:-35px;top:-65px;width:190px;height:190px;border:1px solid #8bcaff18;border-radius:50%;box-shadow:0 0 0 22px #8bcaff08,0 0 0 48px #8bcaff05}.gen-panel h3{position:relative;z-index:1;font:30px Georgia;margin:0 0 8px}.gen-panel p{position:relative;z-index:1;color:#9fb3c8;font-size:12px;line-height:1.7;margin:0 0 20px}.names{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px}.name{padding:9px 11px;border:1px solid #8ccaff30;background:#071321;color:#d8e8f7;font-size:12px}
+.hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.hero-card{min-height:145px;padding:18px;background:linear-gradient(145deg,#142943,#0a1421);border:1px solid #8ccaff28;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}.hero-card:hover{transform:translateY(-3px);border-color:#8ccaff9c}.hero-card .num{color:var(--blue);font-size:9px;letter-spacing:.2em}.hero-card strong{font:23px Georgia}.hero-card small{color:#91a8bf;font-size:10px;line-height:1.5}
+.film-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.film{display:grid;grid-template-columns:58px 1fr;gap:15px;align-items:center;padding:17px;background:linear-gradient(110deg,#101f31,#0a1420);border:1px solid #8ccaff24}.film-no{width:48px;height:48px;display:grid;place-items:center;border:1px solid #6bbcff55;color:var(--blue2);font:20px Georgia}.film h3{font:20px Georgia;margin:0 0 6px}.film p{margin:0;color:#9aadc1;font-size:11px;line-height:1.5}.villain{color:#c1d9ef!important}
+.principle{padding:28px 30px;border-left:2px solid var(--blue);background:linear-gradient(100deg,#102238,#0a1420);color:#c8d8e8;font:italic 21px Georgia;line-height:1.5}
+.footer{padding:28px 0;color:#8494a7;font-size:10px;letter-spacing:.1em}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;height:78px;background:#05080ff2;border-top:1px solid #ffffff20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));backdrop-filter:blur(14px)}.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#a99b70;font-size:10px;letter-spacing:.08em}.nav-icon{font-size:22px;line-height:1}
+@media(max-width:760px){.wrap{width:calc(100% - 34px)}header{height:68px}.brand{font-size:10px;letter-spacing:.12em}.crest{width:36px;height:36px}.navlinks{display:none}.hero{min-height:640px;background-position:center 34%}.hero-inner{padding:360px 0 58px}.hero h1{font-size:clamp(54px,15vw,82px)}.hero p{font-size:13px;max-width:95%}.hero:before{right:-15%;top:43%;font-size:330px}.hero:after{width:300px;height:300px;right:-20%;top:43%}.hero-meta{font-size:9px}.stats-grid{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #8ccaff20}.stat{padding:16px 8px}.stat strong{font-size:26px}.section{padding:64px 0}.section-head{display:block}.section-head p{margin-top:14px}.generation{grid-template-columns:1fr}.hero-grid{grid-template-columns:repeat(2,1fr)}.hero-card{min-height:125px;padding:14px}.hero-card strong{font-size:20px}.film-list{grid-template-columns:1fr}.film{grid-template-columns:48px 1fr;padding:13px}.film h3{font-size:17px}.principle{font-size:18px;padding:22px}.bottom-nav{height:78px}}
 
-/* APPROVED CINEMATIC HOME LAYOUT */
-body{padding-bottom:78px}
-header{height:82px;background:linear-gradient(#030509df,transparent)}
-.brand{font:700 13px Georgia,serif;letter-spacing:.22em;gap:14px}
-.crest{width:58px;height:58px;border:0;border-radius:50%;transform:none;background:transparent;box-shadow:0 0 22px #c9a45d35;overflow:hidden;display:block;flex:0 0 58px}
-.crest img{width:100%;height:100%;display:block;object-fit:contain;border-radius:50%}
-.hero{min-height:calc(100svh - 20px);height:880px;max-height:1050px;align-items:flex-end;justify-content:center;padding:105px 0 105px;background-position:center;background-image:linear-gradient(0deg,#050609 0%,#05060900 32%,#05060912 100%),url('/file_000000001e2481f48929e23ac14c789a.png')}
-.hero-in{max-width:none;width:min(1180px,calc(100% - 48px));text-align:center;padding:0}
-.hero h1,.hero p,.hero .kicker,.hero .meta{display:none}
-.buttons{justify-content:center;gap:16px;margin-top:0}
-.btn{justify-content:center;min-height:74px;min-width:260px;padding:18px 24px;font-size:13px;background:#080a10a6}
-.btn.gold{background:linear-gradient(110deg,#e3cf96,#c9a45d);color:#15120b}
-.quick{display:none}
-.bottom-nav{position:fixed!important;z-index:30!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%;height:78px;background:#07080df2;border-top:1px solid #ffffff20;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:0!important;padding:0!important;backdrop-filter:blur(16px);text-transform:none!important;letter-spacing:normal!important}
-.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#a99b70;font-size:11px;text-transform:none;letter-spacing:.08em;white-space:nowrap}
-.bottom-nav .nav-icon{font-size:22px;line-height:1}
-.portal{inset:0}
+/* VANGUARD cinematic cover: shared by both generations */
+.hero{
+  isolation:isolate;
+  background-image:linear-gradient(180deg,rgba(3,8,16,.02) 34%,rgba(3,8,16,.28) 57%,#050a12 100%),url('vanguard-universe-hero.png');
+  background-size:94% auto;
+  background-position:center 42%;
+  background-repeat:no-repeat;
+}
+.hero:before,.hero:after{display:none}
+.hero-inner{filter:drop-shadow(0 8px 28px #0008)}
+.hero-inner>.eyebrow{display:none}
+.hero h1{display:none}
+.hero p{max-width:650px;text-shadow:0 2px 12px #000}
+.hero .btn.primary{box-shadow:0 0 24px #5aaeff30,inset 0 1px #ffffff70}
+.hero .btn:not(.primary){background:#071321a8;backdrop-filter:blur(8px)}
 @media(max-width:760px){
-header{height:78px}.brand{font-size:12px;letter-spacing:.18em}.crest{width:54px;height:54px;flex-basis:54px}
-.hero{height:auto;min-height:0;max-height:none;padding:calc(90vw + 24px) 0 105px;background-position:center 24px;background-size:90% auto;background-repeat:no-repeat;background-color:#050609;align-items:flex-start}
-.hero-in{width:calc(100% - 34px);padding-top:0}.buttons{gap:12px}
-.btn{min-width:0;width:36%;min-height:44px;padding:8px 6px;font-size:9px;line-height:1.3;letter-spacing:.08em;justify-content:center;text-align:center}
-.bottom-nav{height:78px}.bottom-nav a{font-size:10px}.portal{inset:0}
+  .hero{min-height:500px;background-size:92% auto;background-position:center 18px;background-repeat:no-repeat}
+  .hero-inner{padding:220px 0 48px}
+  .hero p{font-size:13px}
 }
 
-/* COMPACT MOBILE PORTAL MENU */
+/* Mobile refinement: balanced hero copy, actions and fixed navigation */
 @media(max-width:760px){
-.portal-head{padding:14px 16px 10px}
-.portal-brand{font-size:14px;letter-spacing:.11em;max-width:calc(100% - 56px)}
-.portal-tag{font-size:9px;letter-spacing:.18em;margin-top:5px}
-.portal-close{right:14px;top:14px;width:38px;height:38px;font-size:19px}
-.portal-search{margin:4px 16px 10px;padding:0 10px}
-.portal-search input{padding:9px 0;font-size:12px}
-.portal-shortcuts,.portal-grid{gap:7px;padding:0 16px 10px}
-.portal-tile{min-height:44px;padding:7px 8px;font-size:11px;line-height:1.25;border-radius:8px}
-.portal-group-title{padding:13px 16px 9px;font-size:13px;letter-spacing:.09em}
-.portal-group-title span:last-child{font-size:17px}
-.portal-group{padding-bottom:9px}
-.portal-account{gap:8px;padding:9px 16px}
-.portal-account a{padding:10px 7px;font-size:9px;letter-spacing:.10em}
-.portal-empty{padding:6px 16px 14px}
+  body{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+  .hero{min-height:0;background-size:92% auto;background-position:center 18px;background-repeat:no-repeat}
+  .hero-inner{padding:220px 0 34px;max-width:none}
+  .hero p{max-width:100%;font-size:13px;line-height:1.72;margin:0}
+  .hero-meta{gap:8px 10px;margin-top:18px;font-size:8px;line-height:1.6;letter-spacing:.12em}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .actions .btn{min-width:0;min-height:48px;padding:12px 8px;text-align:center;font-size:9px;line-height:1.45;letter-spacing:.08em}
+  .stats{margin-top:0}
+  .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stat{min-width:0;padding:13px 3px;border-right:1px solid #8ccaff20}
+  .stat:nth-child(2){border-right:1px solid #8ccaff20}
+  .stat:nth-child(-n+2){border-bottom:0}
+  .stat:last-child{border-right:0}
+  .stat strong{font-size:22px}
+  .stat span{font-size:7px;line-height:1.35;letter-spacing:.055em}
+  .bottom-nav{height:calc(76px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+  .bottom-nav a{gap:5px;font-size:9px}
+  .nav-icon{font-size:21px}
+}
+@media(max-width:380px){
+  .hero-inner{padding-top:205px}
+  .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .actions .btn{width:100%;min-height:44px;padding:9px 5px;font-size:8px;letter-spacing:.035em}
+  .hero-meta{font-size:7.5px}
 }
 
-body{padding-bottom:78px}header{height:78px;position:sticky;background:#07080df2;border-bottom:1px solid #ffffff20}.nav{min-height:78px}.back-link{font-size:11px;letter-spacing:.12em;color:var(--gold);white-space:nowrap}.page-content{padding-top:34px;min-height:calc(100vh - 180px)}.page-content>.section:first-child{padding-top:24px}
-.bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;height:78px;background:#07080df2;border-top:1px solid #ffffff20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0}
-.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#a99b70;font-size:10px;letter-spacing:.08em}.nav-icon{font-size:22px;line-height:1}
-@media(max-width:760px){.wrap{width:calc(100% - 34px)}header{height:68px}.nav{min-height:68px}.brand{font-size:11px}.crest{width:48px;height:48px;flex-basis:48px}.page-content{padding-top:18px}}
-</style></head><body>
-<header><div class="wrap nav"><a class="brand" href="index.html"><span class="crest"><img src="/file_00000000967081f48d531156f3523d7c.png" alt="Zaman Perdesi Film ve Evreni özel logosu"></span><span>ZAMAN PERDESİ<br>FİLM &amp; EVRENİ</span></a><a class="back-link" href="index.html">← ANA SAYFA</a></div></header>
-<main class="page-content"><section class="section dark" id="vanguard"><div class="wrap"><div class="head"><div><div class="kicker">Birlikte daha güçlü</div><h2>VANGUARD</h2></div><p>Solo hikâyelerden ortak mücadeleye uzanan takım yapımları. VANGUARD, evrenin büyük kesişme noktalarından biri olacak.</p></div><div class="feature-grid"><article class="feature"><small>01 / SOLO HİKÂYELER</small><h3>Kahramanların yolu</h3><p>Takımın üyelerini kendi hikâyelerinde tanıyacağız.</p></article><article class="feature"><small>02 / KADERLERİN KESİŞMESİ</small><h3>Bir araya geliş</h3><p>Farklı yolculuklar ortak bir amaçta buluşacak.</p></article><article class="feature"><small>03 / TAKIM YAPIMI</small><h3>VANGUARD</h3><p>Evrenin ortak takım hikâyesi.</p></article></div></div></section></main>
-<footer><div class="wrap foot"><span>© 2026 ZAMAN PERDESİ FİLM. TÜM HAKLARI SAKLIDIR.</span><span>YAPIM ŞİRKETİ: ZAMAN PERDESİ PRODÜKSİYON</span></div></footer>
-<nav class="bottom-nav" aria-label="Alt gezinme"><a href="index.html"><span class="nav-icon">⌂</span><span>Ana Sayfa</span></a><a href="filmler.html"><span class="nav-icon">▣</span><span>Filmler</span></a><a href="evren.html"><span class="nav-icon">✧</span><span>Evrenimiz</span></a><a href="uye.html"><span class="nav-icon">♙</span><span>Üyelik</span></a><a href="uye-alan.html"><span class="nav-icon">◎</span><span>Hesabım</span></a></nav></body></html>
+
+/* Cinematic generation panels: blue legacy and amber new generation */
+.generation-cinematic{gap:20px;align-items:stretch}
+.generation-cinematic .gen-panel{min-height:330px;padding:0;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;border-radius:2px;overflow:hidden}
+.generation-cinematic .gen-panel:after{display:none}
+.generation-cinematic .gen-first{--gen-accent:#55baff;--gen-glow:#147bda;background:radial-gradient(ellipse at 50% 12%,#1768a5 0%,#102b49 34%,#091625 76%);border-color:#48b6ff9c;box-shadow:inset 0 0 42px #1685e733,0 0 22px #1685e722}
+.generation-cinematic .gen-next{--gen-accent:#ffb56e;--gen-glow:#d66a20;background:radial-gradient(ellipse at 50% 12%,#9b542a 0%,#38251f 38%,#111522 78%);border-color:#e89a5d9c;box-shadow:inset 0 0 42px #e27b2933,0 0 22px #e27b2922}
+.gen-atmosphere{height:145px;position:absolute;inset:0 0 auto;overflow:hidden;z-index:-1;background:linear-gradient(180deg,#07111c00,#07111c12 55%,#07111ce8 100%)}
+.gen-atmosphere:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;left:50%;top:-132px;transform:translateX(-50%);border:2px solid var(--gen-accent);box-shadow:0 0 18px var(--gen-accent),0 0 0 12px color-mix(in srgb,var(--gen-accent) 14%,transparent),0 0 0 30px color-mix(in srgb,var(--gen-accent) 8%,transparent)}
+.gen-atmosphere:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,transparent,#081321),radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--gen-glow) 60%,transparent),transparent 68%)}
+.team-silhouettes{position:absolute;left:8%;right:8%;bottom:4px;height:100px;display:flex;align-items:flex-end;justify-content:space-around;gap:8px}
+.team-silhouettes i{display:block;position:relative;width:22px;height:58px;border-radius:45% 45% 12% 12%;background:linear-gradient(180deg,#07101b,#03070d);filter:drop-shadow(0 0 8px var(--gen-accent));opacity:.95}
+.team-silhouettes i:before{content:"";position:absolute;width:17px;height:17px;left:2px;top:-14px;border-radius:50%;background:#050b13;border:1px solid color-mix(in srgb,var(--gen-accent) 35%,transparent)}
+.team-silhouettes i:nth-child(2),.team-silhouettes i:nth-child(6){height:68px;width:24px}
+.team-silhouettes i:nth-child(4){height:82px;width:28px}
+.gen-content{position:relative;z-index:1;padding:132px 24px 24px;background:linear-gradient(180deg,transparent 0%,#071321e8 24%,#071321 100%)}
+.gen-kicker{font-size:9px;letter-spacing:.24em;color:var(--gen-accent);margin-bottom:10px}
+.generation-cinematic .gen-panel h3{font-size:30px;margin-bottom:7px}
+.generation-cinematic .gen-panel p{margin-bottom:18px}
+.generation-cinematic .name{border-color:color-mix(in srgb,var(--gen-accent) 48%,transparent);background:#06101dcc;padding:9px 12px}
+.generation-cinematic .gen-next .name{color:#f3d5b8}
+@media(max-width:760px){
+ .generation-cinematic{grid-template-columns:1fr;gap:18px}
+ .generation-cinematic .gen-panel{min-height:290px}
+ .gen-atmosphere{height:132px}
+ .gen-content{padding:120px 18px 20px}
+ .generation-cinematic .gen-panel h3{font-size:28px}
+ .generation-cinematic .names{gap:7px}
+ .generation-cinematic .name{font-size:11px;padding:8px 10px}
+}
+
+
+/* Final mobile/desktop image-card spacing refinement */
+.generation-cinematic{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.generation-cinematic .gen-panel{min-height:0;height:auto;padding:0;display:block;overflow:hidden;border:0;background:transparent;box-shadow:none}
+.generation-cinematic .gen-panel:after{display:none}
+.generation-art{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0;border:1px solid #4bb8ff66;box-shadow:0 0 22px #1685e722}
+.gen-next .generation-art{border-color:#e89a5d88;box-shadow:0 0 22px #e27b2922}
+@media(max-width:760px){.generation-cinematic{grid-template-columns:1fr;gap:18px}.generation-cinematic .gen-panel{min-height:0}.generation-art{width:100%;height:auto}}
+
+
+/* Compact character cards on mobile only; desktop layout stays unchanged */
+@media(max-width:760px){
+  .hero-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hero-card{min-height:96px;padding:12px;gap:10px}
+  .hero-card .num{font-size:8px;letter-spacing:.13em}
+  .hero-card strong{font-size:18px;line-height:1.15}
+  .hero-card small{font-size:9px;line-height:1.35}
+}
+@media(max-width:380px){
+  .hero-grid{gap:8px}
+  .hero-card{min-height:88px;padding:10px}
+  .hero-card strong{font-size:17px}
+  .hero-card small{font-size:8px}
+}
+
+
+/* Fine adjustment: slightly smaller mobile character cards */
+@media(max-width:760px){
+  .hero-card{min-height:90px;padding:10px;gap:8px}
+  .hero-card strong{font-size:17px}
+  .hero-card small{font-size:8.5px}
+}
+@media(max-width:380px){
+  .hero-card{min-height:84px;padding:9px}
+  .hero-card strong{font-size:16px}
+}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="astrona.html"><span class="crest">A</span><span>ASTRONA STUDIOS<br><small style="color:#8abde8;letter-spacing:.22em">HERO UNIVERSES</small></span></a><nav class="navlinks"><a href="#evren">Evren</a><a href="#kahramanlar">Kahramanlar</a><a href="#filmler">Takım Filmleri</a><a href="#nesiller">Nesiller</a></nav><a class="back" href="astrona.html">← ASTRONA STUDIOS</a></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="hero-inner"><div class="eyebrow">ASTRONA STUDIOS SUNAR · İLK BÜYÜK SİNEMATİK EVREN</div><p>İki nesil kahraman. Birbirine bağlanan kişisel yolculuklar. Aynı evreni tehdit eden büyük güçlere karşı verilen ortak mücadele. VANGUARD, ASTRONA STUDIOS'un ilk büyük süper kahraman evrenidir.</p><div class="hero-meta"><span>14 Kahraman</span><span>•</span><span>14 Takım Filmi</span><span>•</span><span>28 Solo Film Planı</span></div><div class="actions"><a class="btn primary" href="#kahramanlar">KAHRAMANLARI KEŞFET →</a><a class="btn" href="#filmler">TAKIM FİLMLERİ</a></div></div></div></section>
+<section class="stats"><div class="wrap stats-grid"><div class="stat"><strong>14</strong><span>İki nesil kahraman</span></div><div class="stat"><strong>28</strong><span>Planlanan solo film</span></div><div class="stat"><strong>14</strong><span>Takım filmi</span></div><div class="stat"><strong>1</strong><span>Ortak evren</span></div></div></section>
+<section class="section" id="evren"><div class="wrap"><div class="section-head"><div><div class="eyebrow">ASTRONA STUDIOS · EVREN 01</div><h2>Bir evren. İki nesil.</h2></div><p>VANGUARD; ilk neslin temelleri üzerine kurulan, yeni neslin katılımıyla büyüyen geniş bir kahraman anlatısıdır. Her kahramanın kendi hikâyesi vardır; yolları gerektiğinde aynı mücadelede kesişir.</p></div><div class="principle">“Birlik, farklı güçlerin aynı amaç uğruna yan yana durmasıyla doğar.”</div></div></section>
+<section class="section alt" id="nesiller"><div class="wrap"><div class="section-head"><div><div class="eyebrow">KAHRAMAN KADROSU</div><h2>İki nesil, tek miras</h2></div><p>İlk nesil VANGUARD'ın temelini oluşturur. Yeni nesil ise bu mirası geleceğe taşır.</p></div><div class="generation generation-cinematic">
+<article class="gen-panel gen-first"><img class="generation-art" src="Vanguard-birinci-nesil.png" alt="VANGUARD Birinci Nesil: Kuzeyfe, Ares, Mira, Elif, Aras, Lara ve Hamza"></article>
+<article class="gen-panel gen-next"><img class="generation-art" src="vanguard-yeni-nesil.png" alt="VANGUARD Yeni Nesil: Kaan, Asya, Alp, İpek, Tuna, Derin ve Bora"></article>
+</div></div></section>
+<section class="section" id="kahramanlar"><div class="wrap"><div class="section-head"><div><div class="eyebrow">KARAKTER DOSYALARI</div><h2>VANGUARD kahramanları</h2></div><p>Her kahramanın geçmişi, yetenekleri ve kişisel yolculuğu kendi karakter dosyasında ayrıntılandırılacak.</p></div><div class="eyebrow" style="margin:0 0 16px">BİRİNCİ NESİL · KURUCU KAHRAMANLAR</div><div class="hero-grid">
+<a class="hero-card" href="karakterler.html"><span class="num">01 · BİRİNCİ NESİL</span><strong>Kuzeyfe</strong><small>Takım lideri · Aurelion Prensi</small></a>
+<a class="hero-card" href="karakterler.html"><span class="num">02 · BİRİNCİ NESİL</span><strong>Ares</strong><small>Tanrı oğlu</small></a>
+<a class="hero-card" href="karakterler.html"><span class="num">03 · BİRİNCİ NESİL</span><strong>Mira</strong><small>Kozmik güçler</small></a>
+<a class="hero-card" href="karakterler.html"><span class="num">04 · BİRİNCİ NESİL</span><strong>Elif</strong><small>Özel operasyon ajanı</small></a>
+<a class="hero-card" href="karakterler.html"><span class="num">05 · BİRİNCİ NESİL</span><strong>Aras</strong><small>Büyücü</small></a>
+<a class="hero-card" href="karakterler.html"><span class="num">06 · BİRİNCİ NESİL</span><strong>Lara</strong><small>Şifacı uzman</small></a>
+<a class="hero-card" href="karakterler.html"><span class="num">07 · BİRİNCİ NESİL</span><strong>Hamza</strong><small>Teknoloji uzmanı savaşçı</small></a>
+</div><div class="eyebrow" style="margin:38px 0 16px">YENİ NESİL · İKİNCİ KAHRAMAN EKİBİ</div><div class="hero-grid">
+<a class="hero-card" href="karakterler.html"><span class="num">08 · YENİ NESİL</span><strong>Kaan</strong><small>Yeni nesil kahraman</small></a>
+<a class="hero-card" href="karakterler.html"><span class="num">09 · YENİ NESİL</span><strong>Asya</strong><small>Yeni nesil kahraman</small></a>
+<a class="hero-card" href="karakterler.html"><span class="num">10 · YENİ NESİL</span><strong>Alp</strong><small>Yeni nesil kahraman</small></a>
+<a class="hero-card" href="karakterler.html"><span class="num">11 · YENİ NESİL</span><strong>İpek</strong><small>Yeni nesil kahraman</small></a>
+<a class="hero-card" href="karakterler.html"><span class="num">12 · YENİ NESİL</span><strong>Tuna</strong><small>Yeni nesil kahraman</small></a>
+<a class="hero-card" href="karakterler.html"><span class="num">13 · YENİ NESİL</span><strong>Derin</strong><small>Yeni nesil kahraman</small></a>
+<a class="hero-card" href="karakterler.html"><span class="num">14 · YENİ NESİL</span><strong>Bora</strong><small>Yeni nesil kahraman</small></a>
+</div></div></section>
+<section class="section alt" id="filmler"><div class="wrap"><div class="section-head"><div><div class="eyebrow">BİRİNCİ NESİL · VANGUARD ANA SERİSİ</div><h2>Birinci Nesil: Yedi büyük takım filmi</h2></div><p>İlk neslin kurduğu VANGUARD ekibinin yedi filmlik ana hikâyesi.</p></div><div class="film-list">
+<article class="film"><span class="film-no">01</span><div><h3>VANGUARD: İLK SAVUNMA HATTI</h3><p class="villain">Ana düşman: DRAKHOR</p></div></article>
+<article class="film"><span class="film-no">02</span><div><h3>VANGUARD 2: MEKANİK KIYAMET</h3><p class="villain">Ana düşman: ZARVEX</p></div></article>
+<article class="film"><span class="film-no">03</span><div><h3>VANGUARD 3: BOYUTLARIN EFENDİSİ</h3><p class="villain">Ana düşman: MORVAK</p></div></article>
+<article class="film"><span class="film-no">04</span><div><h3>VANGUARD 4: SON NEFES</h3><p class="villain">Ana düşman: VORGRATH</p></div></article>
+<article class="film"><span class="film-no">05</span><div><h3>VANGUARD 5: KIRILAN GERÇEKLİK</h3><p class="villain">Ana düşman: SELYRA</p></div></article>
+<article class="film"><span class="film-no">06</span><div><h3>VANGUARD 6: SONSUZ BOŞLUK</h3><p class="villain">Ana düşman: NEXAR</p></div></article>
+<article class="film"><span class="film-no">07</span><div><h3>VANGUARD 7: SONSUZLUĞUN GÖLGESİ</h3><p class="villain">Ana düşman: VAELTHOR</p></div></article>
+</div>
+<div class="section-head" style="margin-top:72px"><div><div class="eyebrow">YENİ NESİL · VANGUARD ANA SERİSİ</div><h2>Yeni Nesil: Yedi büyük takım filmi</h2></div><p>Yeni kahramanların kendi dönemlerinde üstleneceği yedi filmlik takım serisi.</p></div>
+<div class="film-list">
+<article class="film"><span class="film-no">01</span><div><h3>VANGUARD 1: YENİ KUŞAĞIN DOĞUŞU</h3><p class="villain">Yeni Nesil · Birinci film</p></div></article>
+<article class="film"><span class="film-no">02</span><div><h3>VANGUARD 2: GÖLGE TEHDİDİ</h3><p class="villain">Yeni Nesil · İkinci film</p></div></article>
+<article class="film"><span class="film-no">03</span><div><h3>VANGUARD 3: KAYIP BOYUT</h3><p class="villain">Yeni Nesil · Üçüncü film</p></div></article>
+<article class="film"><span class="film-no">04</span><div><h3>VANGUARD 4: KARANLIĞIN MİRASI</h3><p class="villain">Yeni Nesil · Dördüncü film</p></div></article>
+<article class="film"><span class="film-no">05</span><div><h3>VANGUARD 5: YENİ DÜZEN</h3><p class="villain">Yeni Nesil · Beşinci film</p></div></article>
+<article class="film"><span class="film-no">06</span><div><h3>VANGUARD 6: ZAMANIN KIRILMASI</h3><p class="villain">Yeni Nesil · Altıncı film</p></div></article>
+<article class="film"><span class="film-no">07</span><div><h3>VANGUARD 7: SON NESİL</h3><p class="villain">Yeni Nesil · Yedinci film</p></div></article>
+</div></div></section>
+<section class="section" id="solo"><div class="wrap"><div class="section-head"><div><div class="eyebrow">KİŞİSEL YOLCULUKLAR</div><h2>Solo yapımlar</h2></div><p>14 kahramanın her biri için iki solo film planlanıyor. Böylece takım hikâyelerinin ötesinde 28 bireysel filmle karakterlerin dünyaları derinleşecek.</p></div><a class="btn" href="filmler.html">FİLM ARŞİVİNİ GÖR →</a></div></section>
+<section class="section alt"><div class="wrap"><div class="section-head"><div><div class="eyebrow">EVRENİN BÜYÜK TEHDİDİ</div><h2>VAELTHOR</h2></div><p>VANGUARD'ın ana hikâyesinde en büyük tehdit olarak konumlanan VAELTHOR, yedi filmlik takım serisinin finalindeki büyük karşılaşmanın merkezindedir.</p></div><div class="principle">VANGUARD'ın hikâyesi yalnızca güçlerin çarpışması değil; miras, fedakârlık, sorumluluk ve birlikte ayakta kalma mücadelesidir.</div></div></section>
+<section class="section" style="padding-top:20px"><div class="wrap" style="text-align:center"><div class="eyebrow">ASTRONA STUDIOS EVREN 01</div><h2 style="font:500 clamp(32px,5vw,54px) Georgia;margin:14px 0 22px">Bu daha başlangıç.</h2><a class="btn primary" href="astrona.html">ASTRONA STUDIOS'A DÖN →</a></div></section>
+</main>
+<footer class="footer"><div class="wrap foot"><span>© 2027 ASTRONA STUDIOS · VANGUARD EVRENİ</span><span>ASTRONA STUDIOS · ZAMAN PERDESİ FİLM &amp; EVRENİ PLATFORMU</span></div></footer>
+<nav class="bottom-nav" aria-label="Alt gezinme"><a href="index.html"><span class="nav-icon">⌂</span><span>Ana Sayfa</span></a><a href="filmler.html"><span class="nav-icon">▣</span><span>Filmler</span></a><a href="evren.html"><span class="nav-icon">✧</span><span>Evrenimiz</span></a><a href="topluluk.html"><span class="nav-icon">♧</span><span>Topluluk</span></a><a href="uye.html"><span class="nav-icon">◎</span><span>Hesabım</span></a></nav>
+</body></html>
