@@ -137,6 +137,23 @@ header{height:78px;position:sticky;top:0;z-index:20;background:#050a12ed;border-
   .hero-card strong{font-size:16px}
 }
 
+
+/* Approved portrait card for Kuzeyfe; other heroes await their own approved portraits */
+.hero-card-featured{padding:0;overflow:hidden;min-height:245px;justify-content:flex-end;gap:0}
+.hero-card-featured img{display:block;width:100%;height:158px;object-fit:cover;object-position:center 28%;border-bottom:1px solid #8ccaff45;filter:saturate(.96)}
+.hero-card-featured .num,.hero-card-featured strong,.hero-card-featured small{margin-left:16px;margin-right:16px}
+.hero-card-featured .num{margin-top:13px}
+.hero-card-featured strong{margin-top:8px}
+.hero-card-featured small{margin-top:7px;margin-bottom:15px}
+@media(max-width:760px){
+ .hero-card-featured{min-height:0;padding:0}
+ .hero-card-featured img{height:clamp(112px,35vw,155px);object-position:center 25%}
+ .hero-card-featured .num,.hero-card-featured strong,.hero-card-featured small{margin-left:10px;margin-right:10px}
+ .hero-card-featured .num{margin-top:10px}
+ .hero-card-featured strong{margin-top:6px}
+ .hero-card-featured small{margin-top:5px;margin-bottom:11px}
+}
+
 </style>
 </head>
 <body>
@@ -150,7 +167,7 @@ header{height:78px;position:sticky;top:0;z-index:20;background:#050a12ed;border-
 <article class="gen-panel gen-next"><img class="generation-art" src="vanguard-yeni-nesil.png" alt="VANGUARD Yeni Nesil: Kaan, Asya, Alp, İpek, Tuna, Derin ve Bora"></article>
 </div></div></section>
 <section class="section" id="kahramanlar"><div class="wrap"><div class="section-head"><div><div class="eyebrow">KARAKTER DOSYALARI</div><h2>VANGUARD kahramanları</h2></div><p>Her kahramanın geçmişi, yetenekleri ve kişisel yolculuğu kendi karakter dosyasında ayrıntılandırılacak.</p></div><div class="eyebrow" style="margin:0 0 16px">BİRİNCİ NESİL · KURUCU KAHRAMANLAR</div><div class="hero-grid">
-<a class="hero-card" href="karakterler.html"><span class="num">01 · BİRİNCİ NESİL</span><strong>Kuzeyfe</strong><small>Takım lideri · Aurelion Prensi</small></a>
+<a class="hero-card hero-card-featured" href="kuzeyfe.html"><img src="images/kuzeyfe-profile.png" alt="Kuzeyfe Kalafat, Aurelion Prensi"><span class="num">01 · BİRİNCİ NESİL</span><strong>Kuzeyfe</strong><small>Takım lideri · Aurelion Prensi</small></a>
 <a class="hero-card" href="karakterler.html"><span class="num">02 · BİRİNCİ NESİL</span><strong>Ares</strong><small>Tanrı oğlu</small></a>
 <a class="hero-card" href="karakterler.html"><span class="num">03 · BİRİNCİ NESİL</span><strong>Mira</strong><small>Kozmik güçler</small></a>
 <a class="hero-card" href="karakterler.html"><span class="num">04 · BİRİNCİ NESİL</span><strong>Elif</strong><small>Özel operasyon ajanı</small></a>
