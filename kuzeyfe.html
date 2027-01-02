@@ -43,6 +43,15 @@ header{height:82px;position:sticky;top:0;z-index:30;background:#040811f2;border-
 footer{padding:38px 0;border-top:1px solid #c9a45b55;color:#a8b3be;font-size:12px;letter-spacing:.12em;margin-top:70px}
 .bottom{position:fixed;z-index:40;bottom:0;left:0;right:0;height:76px;background:#03070df5;border-top:1px solid #c9a45b55;display:grid;grid-template-columns:repeat(4,1fr);backdrop-filter:blur(20px)}
 .bottom a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:#d8c28f;font-size:11px;letter-spacing:.1em}.bottom b{font-size:20px;font-weight:400}
+/* Desktop reading-size refinement: keep mobile typography unchanged */
+@media(min-width:761px){
+ .section p,.section li{font-size:19px;line-height:1.9}
+ .section li{padding:7px 0}
+ .panel{padding:36px 40px}
+ .callout{font-size:18px;line-height:1.9;padding:24px 28px}
+ .data th,.data td{font-size:17px;line-height:1.75}
+ .data th{font-size:13px}
+}
 @media(max-width:760px){
  html{scroll-padding-top:62px}body{font-size:14px;padding-bottom:54px}.wrap{width:calc(100% - 24px)}
  header,.nav{height:54px}.brand{font-size:10px;letter-spacing:.14em}.brand span{font-size:7px!important}.back{font-size:8px;letter-spacing:.04em}
